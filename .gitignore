@@ -1,0 +1,12 @@
+# Fertige Pakete
+dist/
+
+# Kompiliertes Schema (scripts/build.sh)
+src/schemas/gschemas.compiled
+
+# Editor- und Sicherungsdateien
+*~
+*.swp
+*.bak
+.idea/
+.vscode/

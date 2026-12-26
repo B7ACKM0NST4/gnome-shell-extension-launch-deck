@@ -1,0 +1,8 @@
+{
+  "uuid": "launch-deck@andi.local",
+  "name": "Launch Deck",
+  "description": "Startmenü auf der Windows-Taste: oben die Arbeitsflächen, unten die Programme in Gruppen. Eine Leitung zeigt, wo das gewählte Programm aufgeht.",
+  "shell-version": ["46", "50"],
+  "settings-schema": "org.gnome.shell.extensions.launch-deck",
+  "version-name": "0.1"
+}

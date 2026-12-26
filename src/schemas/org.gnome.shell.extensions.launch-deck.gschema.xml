@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.launch-deck" path="/org/gnome/shell/extensions/launch-deck/">
+    <key name="groups" type="s"><default>''</default><summary>Programmgruppen als JSON; leer: Vorschlag nach Programmart</summary></key>
+    <key name="profile" type="s"><default>'Standard'</default><summary>Name des geladenen Profils</summary></key>
+    <key name="profiles" type="s"><default>'[]'</default><summary>Eigene Profile als JSON: Name und Programmgruppen</summary></key>
+    <key name="click" type="s"><choices><choice value="ziel"/><choice value="wechseln"/></choices><default>'ziel'</default><summary>Was ein Klick auf eine Arbeitsfläche tut</summary></key>
+    <key name="after-launch" type="s"><choices><choice value="wechseln"/><choice value="bleiben"/></choices><default>'wechseln'</default><summary>Nach dem Öffnen eines Programms zur Fläche wechseln oder im Launch Deck bleiben</summary></key>
+    <key name="loop" type="b"><default>false</default><summary>Gruppen endlos drehen</summary></key>
+    <key name="animation" type="s"><choices><choice value="aus"/><choice value="schnell"/><choice value="normal"/><choice value="langsam"/></choices><default>'normal'</default><summary>Tempo der Animationen</summary></key>
+    <key name="size" type="s"><choices><choice value="klein"/><choice value="mittel"/><choice value="gross"/></choices><default>'mittel'</default><summary>Größe der Programme</summary></key>
+    <key name="curve" type="i"><range min="0" max="200"/><default>50</default><summary>Krümmung: 0 flach, 200 Halbkreis</summary></key>
+    <key name="open-animation" type="s"><default>'wuerfeln'</default><summary>Animation beim Öffnen, „keine“ für keine</summary></key>
+    <key name="start-animation" type="s"><default>'flug'</default><summary>Animation beim Starten eines Programms, „keine“ für keine</summary></key>
+    <key name="animation-options" type="s"><default>'{}'</default><summary>Eingestellte Werte der Animationen als JSON</summary></key>
+    <key name="launch-wait" type="b"><default>false</default><summary>Beim Wechseln zur Fläche erst den Flug des Symbols abwarten</summary></key>
+    <key name="keep-numbers" type="b"><default>false</default><summary>Arbeitsflächen behalten ihre Nummer, wenn sie verschoben werden</summary></key>
+    <key name="workspace-numbers" type="ai"><default>[]</default><summary>Behaltene Nummern der Arbeitsflächen, der Lage nach</summary></key>
+    <key name="reverse-scroll" type="b"><default>false</default><summary>Richtung des Mausrads umkehren</summary></key>
+    <key name="folder-colors" type="as"><default>[]</default><summary>Selbst gemischte Hintergrundfarben für Ordner</summary></key>
+    <key name="sync-favorites" type="b"><default>false</default><summary>Änderungen am Favoriten-Ordner auch im Dashboard der Shell vornehmen</summary></key>
+    <key name="app-menu" type="b"><default>true</default><summary>Rechtsklick auf ein Programm öffnet das Menü zum Verschieben in einen Ordner</summary></key>
+    <key name="search-keywords" type="b"><default>true</default><summary>Suche findet Programme auch über ihre Suchbegriffe</summary></key>
+    <key name="show-search" type="b"><default>true</default><summary>Suchleiste mit Hinweisen im Launch Deck anzeigen</summary></key>
+    <key name="show-controls" type="b"><default>true</default><summary>Regler und Auswahl unten im Launch Deck anzeigen</summary></key>
+    <key name="side-fade" type="i"><range min="0" max="100"/><default>40</default><summary>Transparenz an den Seiten in Prozent, unabhängig von der Krümmung</summary></key>
+    <key name="show-line" type="b"><default>true</default><summary>Leitung vom Programm zur Arbeitsfläche anzeigen</summary></key>
+    <key name="line" type="s"><choices><choice value="versetzt"/><choice value="dahinter"/></choices><default>'versetzt'</default><summary>Leitung unter der Suchleiste vorbei oder dahinter</summary></key>
+    <key name="line-path" type="s"><choices><choice value="hinten"/><choice value="oben"/><choice value="luecken"/></choices><default>'hinten'</default><summary>Leitung hinter den Programmen, über ihnen oder durch die Lücken</summary></key>
+    <key name="pulse-speed" type="i"><range min="0" max="300"/><default>100</default><summary>Tempo der Punkte auf der Leitung in Prozent, 0: still</summary></key>
+    <key name="pulse-dots" type="i"><range min="0" max="30"/><default>6</default><summary>Anzahl der Punkte auf der Leitung</summary></key>
+    <key name="color-profile" type="s"><default>'Standard'</default><summary>Name des geladenen Farbprofils</summary></key>
+    <key name="color-profiles" type="s"><default>'[]'</default><summary>Eigene Farbprofile als JSON: Name und Farben</summary></key>
+    <key name="color-background" type="s"><default>'#14171c'</default><summary>Hintergrund</summary></key>
+    <key name="color-surface" type="s"><default>'#21262d'</default><summary>Kacheln und Flächen</summary></key>
+    <key name="color-border" type="s"><default>'#454d58'</default><summary>Rahmen</summary></key>
+    <key name="color-accent" type="s"><default>'#3daee9'</default><summary>Akzent und Leitung</summary></key>
+    <key name="color-dots" type="s"><default>'#b5e2fa'</default><summary>Punkte auf der Leitung</summary></key>
+    <key name="color-note" type="s"><default>'#ffa62b'</default><summary>Hinweis auf eine Vorgabe-Fläche</summary></key>
+    <key name="color-text" type="s"><default>'#f2f4f6'</default><summary>Text</summary></key>
+    <key name="color-muted" type="s"><default>'#a3adb8'</default><summary>Gedämpfter Text</summary></key>
+  </schema>
+</schemalist>

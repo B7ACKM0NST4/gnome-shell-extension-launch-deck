@@ -1,0 +1,237 @@
+// Programmgruppen des Launch Decks. Läuft in der Shell und im Einstellungsfenster, darum nur Gio.
+// Gespeichert wird JSON: [{"name": "Werkzeuge", "apps": ["gparted.desktop"], "hidden": false, "color": "#23508c"}, …]
+// Die Gruppe mit "favorites": true zeigt die angehefteten Programme der Shell. Ohne Abgleich merkt sie sich
+// eigene Änderungen: "apps" ist ihre Reihenfolge, "extra" kam hier dazu, "removed" wurde hier entfernt.
+import Gio from 'gi://Gio';
+
+/** Sammelt neu installierte und aus Ordnern entfernte Programme. Diesen Ordner gibt es immer. */
+export const NEW_GROUP = 'Unsortiert';
+const KNOWN = {
+    'Kontakt & Büro': 'dev.vencord.Vesktop com.rtosta.zapzap org.mozilla.thunderbird org.gnome.Contacts org.gnome.Calendar org.gnome.Evolution notion-snap-reborn_notion-snap-reborn io.github.billsecond.mailcraft ai.storyteller.deckcraft org.gnome.TextEditor org.gnome.Evince simple-scan webapp-manager',
+    'Medien & Spiele': 'com.spotify.Client org.gnome.eog org.gnome.Snapshot org.gnome.SoundRecorder com.valvesoftware.Steam spacegame-launcher',
+    'Entwickeln & Gestalten': 'com.visualstudio.code io.github.shiftey.Desktop com.github.amezin.ddterm ai.storyteller.artcraft-launcher ai.storyteller.cadcraft org.virt_manager.virt-manager virt-manager remote-viewer org.remmina.Remmina',
+    'Werkzeuge': 'org.gnome.Calculator org.gnome.clocks quick-select-menu org.gnome.Characters org.gnome.font-viewer org.gnome.FileRoller veracrypt org.gnome.seahorse.Application org.gnome.DejaDup timeshift-gtk org.gnome.DiskUtility gparted org.gnome.baobab org.angryip.ipscan io.github.linx_systems.ClamUI',
+    'System': 'org.gnome.Extensions org.freedesktop.Piper polychromatic org.gnome.Tour yelp',
+};
+const SYSTEM = 'System';
+const BY_ID = new Map(Object.entries(KNOWN).flatMap(([name, ids]) => ids.split(' ').map(id => [`${id}.desktop`, name])));
+// Reihenfolge zählt: die erste passende Kategorie gewinnt
+const BY_CATEGORY = [
+    [/\b(Settings|System|PackageManager)\b/, SYSTEM], [/\b(Game|AudioVideo|Audio|Video)\b/, 'Medien & Spiele'],
+    [/\b(Development|Graphics)\b/, 'Entwickeln & Gestalten'], [/\b(Office|Email|Chat|InstantMessaging|WebBrowser|Network)\b/, 'Kontakt & Büro'],
+];
+
+const isColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+const MAX_SAVED = 20;
+
+/** Alle sichtbaren Programme als Map von Kennung zu Gio.AppInfo. */
+export const installed = () => new Map(Gio.AppInfo.get_all().filter(app => app.should_show() && app.get_id()).map(app => [app.get_id(), app]));
+
+export const favorites = () => new Gio.Settings({schema_id: 'org.gnome.shell'}).get_strv('favorite-apps');
+
+/** Was im Favoriten-Ordner liegt, in seiner Reihenfolge. */
+export function favoriteApps(settings, group) {
+    const pinned = favorites();
+    if (settings.get_boolean('sync-favorites'))
+        return pinned;
+    const {apps = [], extra = [], removed = []} = group;
+    const known = apps.filter(id => pinned.includes(id) || extra.includes(id));
+    return [...known, ...pinned.filter(id => !known.includes(id) && !removed.includes(id))];
+}
+
+function suggest(app) {
+    const categories = app.get_categories() ?? '';
+    return BY_ID.get(app.get_id()) ?? BY_CATEGORY.find(([pattern]) => pattern.test(categories))?.[1] ?? 'Werkzeuge';
+}
+
+const byName = apps => (a, b) => apps.get(a).get_name().localeCompare(apps.get(b).get_name(), 'de');
+
+function defaults(apps) {
+    const groups = Object.keys(KNOWN).map(name => ({name, apps: [], hidden: false}));
+    for (const [id, app] of apps)
+        groups.find(group => group.name === suggest(app)).apps.push(id);
+    groups.forEach(group => group.apps.sort(byName(apps)));
+    return [{name: 'Favoriten', favorites: true, apps: [], hidden: false}, ...groups, {name: NEW_GROUP, apps: [], hidden: false}];
+}
+
+/** Gespeicherte Gruppen; eine leere Liste ist gültig, dann liegt alles in „Unsortiert“. Fehlen sie oder sind sie unlesbar, der Vorschlag nach Programmart. */
+export function load(settings, apps = installed()) {
+    let stored;
+    try {
+        stored = JSON.parse(settings.get_string('groups') || 'null');
+    } catch {
+        console.warn('Launch Deck: Die Gruppen sind unlesbar, der Vorschlag wird verwendet.');
+    }
+    if (!Array.isArray(stored))
+        return defaults(apps);
+    const seen = new Set();
+    const ids = value => (Array.isArray(value) ? value : []).filter(id => typeof id === 'string');
+    const groups = stored.filter(group => typeof group?.name === 'string').map(group => {
+        const favorites = group.favorites === true;
+        return {
+            name: group.name.slice(0, 40), favorites, hidden: group.hidden === true, color: isColor(group.color) ? group.color : '',
+            // Favoriten liegen zusätzlich in ihrem gewöhnlichen Ordner
+            apps: favorites ? ids(group.apps) : ids(group.apps).filter(id => !seen.has(id) && seen.add(id)),
+            ...favorites && {extra: ids(group.extra), removed: ids(group.removed)},
+        };
+    });
+    // Neu installierte Programme sammeln, damit keines verschwindet
+    const fresh = [...apps.keys()].filter(id => !seen.has(id)).sort(byName(apps));
+    let unsorted = groups.find(({name, favorites: pinned}) => name === NEW_GROUP && !pinned);
+    if (!unsorted) {
+        unsorted = {name: NEW_GROUP, apps: [], hidden: false};
+        groups.push(unsorted);
+    }
+    unsorted.apps.push(...fresh);
+    return groups;
+}
+
+export function save(settings, groups) {
+    settings.set_string('groups', JSON.stringify(groups));
+}
+
+/** Ein noch freier Name, bei Bedarf mit Nummer. */
+export function freeName(groups, wanted) {
+    const taken = name => name === NEW_GROUP || groups.some(group => group.name === name);
+    let name = wanted;
+    for (let i = 2; taken(name); i++)
+        name = `${wanted} ${i}`;
+    return name;
+}
+
+/** Legt einen leeren Ordner vor „Unsortiert“ an und gibt seinen Namen zurück. */
+export function add(settings, wanted = 'Neuer Ordner') {
+    const groups = load(settings);
+    const name = freeName(groups, wanted);
+    const last = groups.findIndex(group => group.name === NEW_GROUP && !group.favorites);
+    groups.splice(last < 0 ? groups.length : last, 0, {name, apps: [], hidden: false, color: ''});
+    save(settings, groups);
+    return name;
+}
+
+/** Löscht einen Ordner; seine Programme landen in „Unsortiert“. Die Favoriten gehören zum Dashboard und bleiben. */
+export function remove(settings, name) {
+    const groups = load(settings);
+    const group = groups.find(other => other.name === name);
+    if (!group || group.favorites || name === NEW_GROUP)
+        return false;
+    const unsorted = groups.find(other => other.name === NEW_GROUP && !other.favorites);
+    unsorted.apps.push(...group.apps);
+    save(settings, groups.filter(other => other !== group));
+    return true;
+}
+
+/** Hintergrundfarbe eines Ordners; leer: keine eigene. */
+export function setColor(settings, name, color) {
+    const groups = load(settings);
+    const group = groups.find(other => other.name === name);
+    if (!group)
+        return;
+    group.color = color;
+    save(settings, groups);
+}
+
+/** Selbst gemischte Farben, die neueste zuletzt. */
+export const savedColors = settings => settings.get_strv('folder-colors').filter(isColor);
+
+export function saveColor(settings, color) {
+    settings.set_strv('folder-colors', [...savedColors(settings).filter(other => other !== color), color].slice(-MAX_SAVED));
+}
+
+export function forgetColor(settings, color) {
+    settings.set_strv('folder-colors', savedColors(settings).filter(other => other !== color));
+}
+
+/** Gruppen, in die man Programme legen kann: alle außer den ausgeblendeten. */
+export const targets = settings => load(settings).filter(({hidden}) => !hidden);
+
+/**
+ * Legt Programme in eine Gruppe. Mit Abgleich heftet das Verschieben zu den Favoriten in der Shell an
+ * und das Verschieben von dort löst; ohne Abgleich ändert sich nur der Ordner im Launch Deck.
+ * before: Kennung des Programms, vor dem sie landen; ohne Angabe ans Ende.
+ * unpin: aus den Favoriten nehmen, wenn sie woanders hinkommen.
+ */
+export function move(settings, ids, name, {before = null, unpin = true} = {}) {
+    const groups = load(settings);
+    const target = groups.find(group => group.name === name);
+    if (!target)
+        return false;
+    const shell = new Gio.Settings({schema_id: 'org.gnome.shell'});
+    const synced = settings.get_boolean('sync-favorites');
+    const without = list => list.filter(id => !ids.includes(id));
+    const insert = list => {
+        const rest = without(list);
+        const at = rest.indexOf(before);
+        rest.splice(at < 0 ? rest.length : at, 0, ...ids);
+        return rest;
+    };
+    if (target.favorites) {
+        const next = insert(favoriteApps(settings, target));
+        if (synced) {
+            shell.set_strv('favorite-apps', next);
+        } else {
+            const pinned = favorites();
+            Object.assign(target, {apps: next, extra: next.filter(id => !pinned.includes(id)), removed: without(target.removed ?? [])});
+            save(settings, groups);
+        }
+        return true;
+    }
+    for (const group of groups) {
+        if (!group.favorites)
+            group.apps = without(group.apps);
+    }
+    target.apps = insert(target.apps);
+    // Nur herausnehmen, wenn es die Favoriten hier gibt, sonst liegt das Programm ohnehin schon in seiner Gruppe
+    const from = unpin && groups.find(group => group.favorites && !group.hidden);
+    const leaving = from ? favoriteApps(settings, from).filter(id => ids.includes(id)) : [];
+    if (leaving.length && !synced)
+        Object.assign(from, {apps: without(favoriteApps(settings, from)), extra: without(from.extra ?? []), removed: [...without(from.removed ?? []), ...leaving]});
+    save(settings, groups);
+    if (leaving.length && synced)
+        shell.set_strv('favorite-apps', without(favorites()));
+    return true;
+}
+
+/** Heftet Programme im Dashboard der Shell an oder löst sie dort. Ihr gewöhnlicher Ordner bleibt gemerkt. */
+export function pin(settings, ids, on) {
+    const shell = new Gio.Settings({schema_id: 'org.gnome.shell'});
+    const pinned = favorites();
+    if (on) {
+        // Neu angeheftet heißt auch: wieder im Favoriten-Ordner zeigen, selbst wenn es dort einmal entfernt wurde
+        const groups = load(settings);
+        const starred = groups.find(group => group.favorites);
+        if (starred?.removed?.some(id => ids.includes(id))) {
+            starred.removed = starred.removed.filter(id => !ids.includes(id));
+            save(settings, groups);
+        }
+        shell.set_strv('favorite-apps', [...pinned, ...ids.filter(id => !pinned.includes(id))]);
+    } else {
+        shell.set_strv('favorite-apps', pinned.filter(id => !ids.includes(id)));
+    }
+}
+
+/** Warum eine Gruppe nicht so heißen darf; leer: sie darf. */
+export function nameProblem(groups, group, name) {
+    if (!name)
+        return 'Die Gruppe braucht einen Namen.';
+    if (group.name === NEW_GROUP && !group.favorites && name !== NEW_GROUP)
+        return `„${NEW_GROUP}“ ist fest und behält seinen Namen.`;
+    const taken = name !== group.name && (name === NEW_GROUP || groups.some(other => other.name === name));
+    return taken ? `„${name}“ gibt es schon.` : '';
+}
+
+/**
+ * Nur was angezeigt wird: ohne ausgeblendete Gruppen; Favoriten stehen nicht doppelt da.
+ * Ein leerer Ordner bleibt sichtbar, damit man ihn füllen kann, „Unsortiert“ und die Favoriten nicht.
+ */
+export function visible(settings) {
+    const apps = installed();
+    const groups = load(settings, apps).filter(group => !group.hidden);
+    const starred = groups.find(group => group.favorites);
+    const pinned = starred ? favoriteApps(settings, starred).filter(id => apps.has(id)) : [];
+    return groups.map(group => {
+        const own = group.apps.filter(id => apps.has(id));
+        const shown = group.favorites ? pinned : own.filter(id => !pinned.includes(id));
+        return {name: group.name, color: group.color ?? '', apps: shown, empty: !own.length && !group.favorites && group.name !== NEW_GROUP};
+    }).filter(group => group.apps.length || group.empty);
+}
