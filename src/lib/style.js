@@ -1,19 +1,20 @@
 // Farben und Stylesheet des Launch Decks. Läuft in der Shell und im Einstellungsfenster.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import {_} from './i18n.js';
 
 /** Größte Krümmung: Programme und Arbeitsflächen füllen je einen Halbkreis. */
 export const CURVE_MAX = 200;
 
 export const COLORS = {
-    background: 'Hintergrund', surface: 'Kacheln und Flächen', border: 'Rahmen', accent: 'Akzent und Leitung',
-    dots: 'Punkte auf der Leitung', note: 'Hinweis auf eine Vorgabe-Fläche', text: 'Text', muted: 'Gedämpfter Text',
+    background: _('Background'), surface: _('Tiles and surfaces'), border: _('Border'), accent: _('Accent and line'),
+    dots: _('Dots on the line'), note: _('Fixed workspace notice'), text: _('Text'), muted: _('Muted text'),
 };
 
 /** Feste Hintergrundfarben für Ordner. */
 export const FOLDER_COLORS = [
-    ['Rot', '#7f2d33'], ['Orange', '#8a4b1f'], ['Gelb', '#7a6418'], ['Grün', '#2f6b3f'], ['Türkis', '#1f6b6b'],
-    ['Blau', '#23508c'], ['Violett', '#5a3d8f'], ['Rosa', '#8a3566'], ['Braun', '#5c4433'], ['Grau', '#4a5561'],
+    [_('Red'), '#7f2d33'], [_('Orange'), '#8a4b1f'], [_('Yellow'), '#7a6418'], [_('Green'), '#2f6b3f'], [_('Teal'), '#1f6b6b'],
+    [_('Blue'), '#23508c'], [_('Purple'), '#5a3d8f'], [_('Pink'), '#8a3566'], [_('Brown'), '#5c4433'], [_('Gray'), '#4a5561'],
 ];
 
 /** Farbton 0 bis 360, Sättigung und Helligkeit 0 bis 1. */
@@ -71,8 +72,8 @@ function contrast(a, b) {
 
 /** Schwächster Kontrast der Paare, die wirklich als Text vorkommen. */
 export function weakestContrast(c) {
-    return [['Text auf Kacheln', c.text, c.surface], ['Text auf dem Hintergrund', c.text, c.background],
-        ['Gedämpfter Text auf Flächen', c.muted, c.surface], ['Gedämpfter Text auf dem Hintergrund', c.muted, c.background], ['Schrift auf der Akzentfarbe', c.background, c.accent]]
+    return [[_('Text on tiles'), c.text, c.surface], [_('Text on the background'), c.text, c.background],
+        [_('Muted text on surfaces'), c.muted, c.surface], [_('Muted text on the background'), c.muted, c.background], [_('Text on the accent color'), c.background, c.accent]]
         .map(([label, a, b]) => ({label, value: contrast(a, b)})).sort((a, b) => a.value - b.value)[0];
 }
 

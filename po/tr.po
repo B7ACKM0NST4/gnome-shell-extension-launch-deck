@@ -1,0 +1,842 @@
+# Turkish translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck duraklatıldı"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD, Windows tuşunu kendi başlat menüsü için kullanıyor. Orada kapatın "
+"ve yeniden oturum açın."
+
+msgid "Click on a workspace"
+msgstr "Çalışma alanına tıklama"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "Tıklama seçim yapıyorsa çift tıklama geçiş yapar."
+
+msgid "Select as target"
+msgstr "Hedef olarak seç"
+
+msgid "Switch right away"
+msgstr "Hemen geç"
+
+msgid "After clicking an app"
+msgstr "Bir uygulamaya tıkladıktan sonra"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter bunu bir kereliğine tersine çevirir."
+
+msgid "Go to workspace"
+msgstr "Çalışma alanına git"
+
+msgid "Stay in Launch Deck"
+msgstr "Launch Deck'te kal"
+
+msgid "Search bar and line"
+msgstr "Arama çubuğu ve çizgi"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Kaydırılmış: çubuk daha yukarıda, çizgi altında görünür"
+
+msgid "Offset"
+msgstr "Kaydırılmış"
+
+msgid "Same height"
+msgstr "Aynı yükseklikte"
+
+msgid "App size"
+msgstr "Uygulama boyutu"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Path near the apps"
+msgstr "Uygulamaların yanındaki yol"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "“Aralardan” çizgiyi uygulamaların arasından geçirir."
+
+msgid "Behind"
+msgstr "Arkada"
+
+msgid "On top"
+msgstr "Üstte"
+
+msgid "Through the gaps"
+msgstr "Aralardan"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "“Kapalı”, aşağıda seçilenler dahil tüm animasyonları kapatır."
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Fast"
+msgstr "Hızlı"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slow"
+msgstr "Yavaş"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Line"
+msgstr "Çizgi"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "Çizgi, seçilen uygulamadan çalışma alanına uzanır."
+
+msgid "Show line"
+msgstr "Çizgiyi göster"
+
+msgid "Speed of the dots"
+msgstr "Noktaların hızı"
+
+msgid "In percent, at 0 they stand still"
+msgstr "Yüzde olarak, 0'da hareketsiz dururlar"
+
+msgid "still"
+msgstr "hareketsiz"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "fast"
+msgstr "hızlı"
+
+msgid "Number of dots"
+msgstr "Nokta sayısı"
+
+msgid "At 0 only the line remains"
+msgstr "0'da yalnızca çizgi kalır"
+
+msgid "Workspace numbers"
+msgstr "Çalışma alanı numaraları"
+
+msgid "Keep numbers when moving"
+msgstr "Taşırken numaraları koru"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Kapalı: çalışma alanları her zaman sırayla 1'den x'e numaralandırılır."
+
+msgid "Reset numbers"
+msgstr "Numaraları sıfırla"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "Çalışma alanları yerinde kalır ve yeniden 1'den x'e sayılır."
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Appearance and controls"
+msgstr "Görünüm ve kullanım"
+
+msgid "Curvature"
+msgstr "Eğrilik"
+
+msgid "flat"
+msgstr "düz"
+
+msgid "Transparency at the sides"
+msgstr "Yanlarda saydamlık"
+
+msgid "Independent of the curvature"
+msgstr "Eğrilikten bağımsız"
+
+msgid "none"
+msgstr "yok"
+
+msgid "strong"
+msgstr "güçlü"
+
+msgid "Rotate groups endlessly"
+msgstr "Grupları sonsuz döndür"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "Son gruptan sonra her iki yönde de yeniden ilki gelir."
+
+msgid "Reverse scroll direction"
+msgstr "Kaydırma yönünü ters çevir"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr ""
+"Uygulamaların ve çalışma alanlarının üzerindeki fare tekerleği için "
+"geçerlidir."
+
+msgid "Show search bar"
+msgstr "Arama çubuğunu göster"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Gizliyken yalnızca arama, yeniden adlandırma ve seçim sırasında görünür. Sağ "
+"üstteki göz de aynısını yapar."
+
+msgid "Find related apps"
+msgstr "İlgili uygulamaları bul"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"Arama, uygulamaların anahtar sözcüklerini de kullanır: “Discord” Vesktop'u "
+"bulur. Kapalı: yalnızca ad önemlidir."
+
+msgid "Show settings in Launch Deck"
+msgstr "Ayarları Launch Deck'te göster"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Altta kaydırıcılar ve seçenekler, klasörlerde dişliler; bunun anahtarı her "
+"zaman görünür kalır."
+
+msgid "Folder menu"
+msgstr "Klasör menüsü"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Bir uygulamaya sağ tıklamak onu başka bir klasöre taşır veya Dash'e ekler."
+
+msgid "The name (name) is missing."
+msgstr "Ad (name) eksik."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when, “oeffnen” veya “starten” olmalıdır."
+
+msgid "The function frame is missing."
+msgstr "frame işlevi eksik."
+
+msgid "“dauer” is missing in options."
+msgstr "options içinde “dauer” eksik."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "“{name}” seçeneği key, name, min, max ve value gerektirir."
+
+msgid "{message} (line {line})"
+msgstr "{message} (satır {line})"
+
+msgid "Background color"
+msgstr "Arka plan rengi"
+
+msgid "{name}, selected"
+msgstr "{name}, seçili"
+
+msgid "No color"
+msgstr "Renk yok"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Özel renk {color}, sağ tıklama onu seçimden kaldırır"
+
+msgid "Choose and remember a custom color"
+msgstr "Özel renk seç ve hatırla"
+
+msgid "Background color of the folder"
+msgstr "Klasörün arka plan rengi"
+
+msgid "Colors"
+msgstr "Renkler"
+
+msgid "Current colors"
+msgstr "Geçerli renkler"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Yalnızca Launch Deck için geçerlidir ve hemen etki eder."
+
+msgid "Default colors"
+msgstr "Varsayılan renkler"
+
+msgid "Hard to read"
+msgstr "Okunması zor"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: karşıtlık {value}, en az {minimum} önerilir."
+
+msgid "Color profiles"
+msgstr "Renk profilleri"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Tüm renkleri tek bir adla kaydeder. Kendi profillerinizde her değişiklik "
+"hemen kaydedilir."
+
+msgid "Compatible extensions"
+msgstr "Uyumlu uzantılar"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr ""
+"Çalışma alanlarını sürükleyerek taşır, Launch Deck'te de. İsteğe bağlıdır."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Uygulamalara sabit çalışma alanları atar. Launch Deck onları orada açar ve "
+"bunu gösterir. İsteğe bağlıdır."
+
+msgid "Extensions"
+msgstr "Uzantılar"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Bu uzantılar Launch Deck'i genişletir. Ayrı olarak kurulurlar."
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search apps"
+msgstr "Uygulama ara"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Side fade"
+msgstr "Yan saydamlık"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Uygulamaya sağ tıklayın: taşıyın veya Dash'e ekleyin"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Hide search bar"
+msgstr "Arama çubuğunu gizle"
+
+msgid "Stay here"
+msgstr "Burada kal"
+
+msgid "After the click: {action}"
+msgstr "Tıklamadan sonra: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "{name} klasörünün ayarları"
+
+msgid "Drag apps here"
+msgstr "Uygulamaları buraya sürükleyin"
+
+msgid "Add to dashboard"
+msgstr "Dash'e ekle"
+
+msgid "Remove from dashboard"
+msgstr "Dash'ten kaldır"
+
+msgid "Move {what} to"
+msgstr "Şuraya taşı: {what}"
+
+msgid "{name} (already here)"
+msgstr "{name} (zaten burada)"
+
+msgid "also changes the dashboard"
+msgstr "Dash'i de değiştirir"
+
+msgid "New folder …"
+msgstr "Yeni klasör…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: artık Dash'te"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: artık Dash'te değil"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} uygulama"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Custom color"
+msgstr "Özel renk"
+
+msgid "Mix custom color …"
+msgstr "Özel renk karıştır…"
+
+msgid "Delete folder"
+msgstr "Klasörü sil"
+
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+msgid "The folder is empty."
+msgstr "Klasör boş."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "İçindeki {count} uygulama “Sıralanmamış” klasörüne gider."
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Folder “{name}” deleted"
+msgstr "“{name}” klasörü silindi"
+
+msgid "Color for “{name}”"
+msgstr "“{name}” için renk"
+
+msgid "Hue"
+msgstr "Ton"
+
+msgid "Saturation"
+msgstr "Doygunluk"
+
+msgid "Lightness"
+msgstr "Açıklık"
+
+msgid "Apply and remember color"
+msgstr "Uygula ve rengi hatırla"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: artık “{name}” içinde"
+
+msgid "Group name"
+msgstr "Grup adı"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter kaydeder, Esc iptal eder"
+
+msgid "This group no longer exists."
+msgstr "Bu grup artık yok."
+
+msgid "Workspace {number}"
+msgstr "Alan {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter hepsini açar, Esc seçimi kaldırır"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Hedefi değiştir: 1–{last} veya bir alana tıklayın"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Hedefi değiştir: 1–{last}, tıklama geçiş yapar"
+
+msgid "Window"
+msgstr "Pencere"
+
+msgid "move to"
+msgstr "taşı:"
+
+msgid "open on"
+msgstr "aç:"
+
+msgid "Switch"
+msgstr "Geç"
+
+msgid "to"
+msgstr "hedef:"
+
+msgid "No app found"
+msgstr "Uygulama bulunamadı"
+
+msgid "Empty folder"
+msgstr "Boş klasör"
+
+msgid "already running on"
+msgstr "zaten açık:"
+
+msgid "running, jump to"
+msgstr "açık, git:"
+
+msgid "bring to"
+msgstr "getir:"
+
+msgid "sort into"
+msgstr "yerleştir:"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} için sabit çalışma alanı: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(ve {count} tane daha)"
+
+msgid "{app} could not be started: {message}"
+msgstr "{app} başlatılamadı: {message}"
+
+msgid "Release to place it here"
+msgstr "Buraya yerleştirmek için bırakın"
+
+msgid "Favorites"
+msgstr "Favoriler"
+
+msgid "Unsorted"
+msgstr "Sıralanmamış"
+
+msgid "Contact & Office"
+msgstr "İletişim ve ofis"
+
+msgid "Media & Games"
+msgstr "Medya ve oyunlar"
+
+msgid "Develop & Design"
+msgstr "Geliştirme ve tasarım"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "New folder"
+msgstr "Yeni klasör"
+
+msgid "The group needs a name."
+msgstr "Grubun bir ada ihtiyacı var."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "“{name}” sabittir ve adını korur."
+
+msgid "“{name}” already exists."
+msgstr "“{name}” zaten var."
+
+msgid "Groups"
+msgstr "Gruplar"
+
+msgid "App groups"
+msgstr "Uygulama grupları"
+
+msgid "Expand to rename and sort."
+msgstr "Yeniden adlandırmak ve sıralamak için genişletin."
+
+msgid "Add favorites"
+msgstr "Favorileri ekle"
+
+msgid "Group profiles"
+msgstr "Grup profilleri"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Tüm grupların adlarını, sırasını ve uygulamalarını kaydeder. Kendi "
+"profillerinizde her değişiklik hemen kaydedilir. Dash'iniz olduğu gibi kalır."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Favorileri Dash ile eşitle"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Kapalı: favoriler klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız "
+"her şey Dash'te değişmeden kalır."
+
+msgid "Current groups"
+msgstr "Geçerli gruplar"
+
+msgid "hidden"
+msgstr "gizli"
+
+msgid "Show {name}"
+msgstr "{name} grubunu göster"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Order"
+msgstr "Sıra"
+
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+msgid "Delete group"
+msgstr "Grubu sil"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "Uygulamaları “Sıralanmamış” klasörüne gider."
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Dash'ten de kaldır ve “Sıralanmamış” klasörüne koy"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Klasörden kaldır ve “Sıralanmamış” klasörüne koy"
+
+msgid "Folder name"
+msgstr "Klasör adı"
+
+msgid "Create"
+msgstr "Oluştur"
+
+msgid "Info"
+msgstr "Bilgi"
+
+msgid "Version {version}"
+msgstr "Sürüm {version}"
+
+msgid "Developer"
+msgstr "Geliştirici"
+
+msgid "When opening"
+msgstr "Açılırken"
+
+msgid "This is how the apps appear."
+msgstr "Uygulamalar böyle görünür."
+
+msgid "When launching an app"
+msgstr "Uygulama başlatılırken"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Launch Deck açık kaldığında veya animasyonu beklediğinde görünür."
+
+msgid "Animation"
+msgstr "Animasyon"
+
+msgid "Custom"
+msgstr "Özel"
+
+msgid "No animation"
+msgstr "Animasyon yok"
+
+msgid "Wait for the animation before switching"
+msgstr "Geçmeden önce animasyonu bekle"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Kapalı: “Çalışma alanına git” animasyon olmadan hemen geçer."
+
+msgid "Use this animation"
+msgstr "Bu animasyonu kullan"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Custom animations"
+msgstr "Özel animasyonlar"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Her biri animasyon klasörünüzdeki bir dosyadır ve yukarıda kendi sekmesini "
+"alır. Başkalarının dosyalarını önce inceleyin: sizin izinlerinizle "
+"çalışırlar."
+
+msgid "New animation"
+msgstr "Yeni animasyon"
+
+msgid "Creates a commented template and opens it"
+msgstr "Açıklamalı bir şablon oluşturur ve açar"
+
+msgid "Animations folder"
+msgstr "Animasyon klasörü"
+
+msgid "Animations from other people go here too"
+msgstr "Başkalarının animasyonları da buraya konur"
+
+msgid "Reload"
+msgstr "Yeniden yükle"
+
+msgid "{file} does not work"
+msgstr "{file} çalışmıyor"
+
+msgid "Save as …"
+msgstr "Farklı kaydet…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Yüklendi, sonra değiştirildi ve henüz kaydedilmedi"
+
+msgid "Loaded"
+msgstr "Yüklendi"
+
+msgid "Template"
+msgstr "Şablon"
+
+msgid "Discard changes"
+msgstr "Değişiklikleri at"
+
+msgid "Load"
+msgstr "Yükle"
+
+msgid "Load “{name}”?"
+msgstr "“{name}” yüklensin mi?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "Değişiklikleriniz henüz hiçbir profile kaydedilmedi ve kaybolacak."
+
+msgid "Delete profile “{name}”?"
+msgstr "“{name}” profili silinsin mi?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "Ardından “Varsayılan” yüklenir."
+
+msgid "The current state stays unchanged."
+msgstr "Geçerli durum değişmeden kalır."
+
+msgid "Profile “{name}” saved"
+msgstr "“{name}” profili kaydedildi"
+
+msgid "Profile name"
+msgstr "Profil adı"
+
+msgid "Save as a new profile"
+msgstr "Yeni profil olarak kaydet"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Empty"
+msgstr "Boş"
+
+msgid "Background"
+msgstr "Arka plan"
+
+msgid "Tiles and surfaces"
+msgstr "Kutucuklar ve yüzeyler"
+
+msgid "Border"
+msgstr "Kenarlık"
+
+msgid "Accent and line"
+msgstr "Vurgu ve çizgi"
+
+msgid "Dots on the line"
+msgstr "Çizgideki noktalar"
+
+msgid "Fixed workspace notice"
+msgstr "Sabit alan bildirimi"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "Muted text"
+msgstr "Soluk metin"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Teal"
+msgstr "Turkuaz"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Brown"
+msgstr "Kahverengi"
+
+msgid "Gray"
+msgstr "Gri"
+
+msgid "Text on tiles"
+msgstr "Kutucuklardaki metin"
+
+msgid "Text on the background"
+msgstr "Arka plandaki metin"
+
+msgid "Muted text on surfaces"
+msgstr "Yüzeylerdeki soluk metin"
+
+msgid "Muted text on the background"
+msgstr "Arka plandaki soluk metin"
+
+msgid "Text on the accent color"
+msgstr "Vurgu rengindeki metin"
+
+msgid "Icon flies to the workspace"
+msgstr "Simge çalışma alanına uçar"
+
+msgid "Icon flight"
+msgstr "Simge uçuşu"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "Simge, uygulamadan çalışma alanına kadar çizgiyi izler."
+
+msgid "Duration"
+msgstr "Süre"
+
+msgid "In milliseconds, less is faster"
+msgstr "Milisaniye olarak, az olan daha hızlıdır"
+
+msgid "slow"
+msgstr "yavaş"
+
+msgid "Flip up"
+msgstr "Açılma"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "Uygulamalar ortadan dışarıya doğru birbiri ardına açılır."
+
+msgid "In milliseconds"
+msgstr "Milisaniye olarak"
+
+msgid "short"
+msgstr "kısa"
+
+msgid "long"
+msgstr "uzun"
+
+msgid "Shuffle"
+msgstr "Karıştırma"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "Uygulamalar ekranda savrulur ve sonra yerlerini bulur."
+
+msgid "Spread"
+msgstr "Dağılım"
+
+msgid "How far the apps fly around"
+msgstr "Uygulamaların ne kadar uzağa uçtuğu"
+
+msgid "a little"
+msgstr "az"
+
+msgid "whole screen"
+msgstr "tüm ekran"
+
+msgid "Rotation"
+msgstr "Dönüş"
+
+msgid "How much they turn while flying"
+msgstr "Uçarken ne kadar döndükleri"
+
+msgid "wild"
+msgstr "çılgın"

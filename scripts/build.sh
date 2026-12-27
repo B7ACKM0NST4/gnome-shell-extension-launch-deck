@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
 OUT=$PWD/dist/launch-deck@andi.local.zip
-glib-compile-schemas --strict src/schemas
+./scripts/compile.sh src
 mkdir -p dist
 rm -f "$OUT"
 (cd src && zip -qr "$OUT" .)

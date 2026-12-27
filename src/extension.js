@@ -5,6 +5,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {Deck} from './lib/deck.js';
+import {_} from './lib/i18n.js';
 import * as Style from './lib/style.js';
 
 const NEXUS = 'nexus-hud@andi.local';
@@ -18,7 +19,7 @@ export default class LaunchDeckExtension extends Extension {
         this.settings = settings ??= this.getSettings();
         this._loadStyle();
         this.colorSignals = Object.keys(Style.COLORS).map(name => this.settings.connect(`changed::color-${name}`, () => this._styleSoon()));
-        this.nexusSignal = Main.extensionManager.connect('extension-state-changed', (_, extension) => {
+        this.nexusSignal = Main.extensionManager.connect('extension-state-changed', (manager, extension) => {
             if (extension.uuid === NEXUS)
                 this._sync();
         });
@@ -46,7 +47,7 @@ export default class LaunchDeckExtension extends Extension {
             this.deck?.destroy();
             this.deck = null;
             if (!this.warned)
-                Main.notify('Launch Deck pausiert', 'Der Leitstand von NexusHUD belegt die Windows-Taste. Schalte ihn dort aus und melde dich neu an.');
+                Main.notify(_('Launch Deck paused'), _('NexusHUD is using the Windows key for its own start menu. Turn it off there and log in again.'));
             this.warned = true;
         } else {
             this.deck ??= new Deck(this.settings);

@@ -5,6 +5,7 @@ import GLib from 'gi://GLib';
 import flug from './animations/flug.js';
 import hochklappen from './animations/hochklappen.js';
 import wuerfeln from './animations/wuerfeln.js';
+import {_, fill} from './i18n.js';
 
 /** Zeitpunkte, für die es Animationen gibt: Schlüssel der Auswahl je Zeitpunkt. */
 export const KEYS = {oeffnen: 'open-animation', starten: 'start-animation'};
@@ -15,15 +16,15 @@ export const FOLDER = GLib.build_filenamev([GLib.get_user_data_dir(), 'launch-de
 /** Was an einer Animation nicht stimmt; leer: sie ist in Ordnung. */
 function problem(animation) {
     if (typeof animation?.name !== 'string' || !animation.name.trim())
-        return 'Der Name (name) fehlt.';
+        return _('The name (name) is missing.');
     if (!Object.hasOwn(KEYS, animation.when))
-        return 'when muss „oeffnen“ oder „starten“ sein.';
+        return _('when must be “oeffnen” or “starten”.');
     if (typeof animation.frame !== 'function')
-        return 'Die Funktion frame fehlt.';
+        return _('The function frame is missing.');
     if (!Array.isArray(animation.options) || !animation.options.some(option => option?.key === 'dauer'))
-        return 'In options fehlt „dauer“.';
+        return _('“dauer” is missing in options.');
     const broken = animation.options.find(option => typeof option?.key !== 'string' || typeof option.name !== 'string' || ![option.min, option.max, option.value].every(Number.isFinite) || option.min >= option.max);
-    return broken ? `Die Einstellung „${broken?.key ?? '?'}“ braucht key, name, min, max und value.` : '';
+    return broken ? fill(_('The option “{name}” needs key, name, min, max and value.'), {name: broken?.key ?? '?'}) : '';
 }
 
 export class Animations {
@@ -42,7 +43,7 @@ export class Animations {
                 animation = (await import(this._copy(file, version))).default;
                 reason = problem(animation);
             } catch (error) {
-                reason = `${error.message}${error.lineNumber ? ` (Zeile ${error.lineNumber})` : ''}`;
+                reason = error.lineNumber ? fill(_('{message} (line {line})'), {message: error.message, line: error.lineNumber}) : error.message;
             }
             if (reason)
                 broken.push([file, reason]);
@@ -66,7 +67,7 @@ export class Animations {
         } catch {
             return []; // ohne Ordner gibt es keine eigenen
         }
-        return files.sort(([a], [b]) => a.localeCompare(b, 'de'));
+        return files.sort(([a], [b]) => a.localeCompare(b));
     }
 
     /** GJS lädt jede Adresse nur einmal. Eine Kopie mit der Änderungszeit im Pfad lädt die geänderte Datei trotzdem neu. */
@@ -116,11 +117,13 @@ export class Animations {
     /** Legt eine Kopie der Vorlage in den eigenen Ordner und gibt ihren Pfad zurück. */
     addTemplate() {
         GLib.mkdir_with_parents(FOLDER, 0o755);
-        const source = Gio.File.new_for_uri(import.meta.url).get_parent().resolve_relative_path('animations/vorlage.js');
+        const german = GLib.get_language_names()[0].startsWith('de');
+        const base = german ? 'meine-animation' : 'my-animation';
+        const source = Gio.File.new_for_uri(import.meta.url).get_parent().resolve_relative_path(german ? 'animations/vorlage.js' : 'animations/template.js');
         const folder = Gio.File.new_for_path(FOLDER);
-        let target = folder.get_child('meine-animation.js');
+        let target = folder.get_child(`${base}.js`);
         for (let i = 2; target.query_exists(null); i++)
-            target = folder.get_child(`meine-animation-${i}.js`);
+            target = folder.get_child(`${base}-${i}.js`);
         source.copy(target, Gio.FileCopyFlags.TARGET_DEFAULT_PERMS, null, null);
         return target.get_path();
     }

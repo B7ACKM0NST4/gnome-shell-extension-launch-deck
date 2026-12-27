@@ -1,16 +1,18 @@
 // Die Programme wirbeln wild durcheinander und finden dann ihren Platz.
+import {_} from '../i18n.js';
+
 const between = (a, b) => a + (b - a) * Math.random();
 const either = () => Math.random() < 0.5 ? -1 : 1;
 const smooth = share => share * share * (3 - 2 * share);
 
 export default {
-    name: 'Durcheinanderwürfeln',
-    description: 'Die Programme wirbeln über den Bildschirm und finden dann ihren Platz.',
+    name: _('Shuffle'),
+    description: _('The apps whirl across the screen and then find their places.'),
     when: 'oeffnen',
     options: [
-        {key: 'dauer', name: 'Dauer', note: 'In Millisekunden', min: 400, max: 4000, step: 100, value: 1400, marks: [[400, 'kurz'], [4000, 'lang']]},
-        {key: 'streuung', name: 'Streuung', note: 'Wie weit die Programme herumfliegen', min: 10, max: 100, step: 5, value: 80, marks: [[10, 'wenig'], [100, 'ganzer Bildschirm']]},
-        {key: 'drehung', name: 'Drehung', note: 'Wie stark sie sich dabei drehen', min: 0, max: 100, step: 5, value: 50, marks: [[0, 'keine'], [100, 'wild']]},
+        {key: 'dauer', name: _('Duration'), note: _('In milliseconds'), min: 400, max: 4000, step: 100, value: 1400, marks: [[400, _('short')], [4000, _('long')]]},
+        {key: 'streuung', name: _('Spread'), note: _('How far the apps fly around'), min: 10, max: 100, step: 5, value: 80, marks: [[10, _('a little')], [100, _('whole screen')]]},
+        {key: 'drehung', name: _('Rotation'), note: _('How much they turn while flying'), min: 0, max: 100, step: 5, value: 50, marks: [[0, _('none')], [100, _('wild')]]},
     ],
     prepare(tile, {width, height, options}) {
         const pull = options.streuung / 100;

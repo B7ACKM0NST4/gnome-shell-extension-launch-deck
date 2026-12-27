@@ -1,0 +1,843 @@
+# Japanese translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck を一時停止しました"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD が独自のスタートメニューに Windows キーを使用しています。NexusHUD 側"
+"で無効にして、ログインし直してください。"
+
+msgid "Click on a workspace"
+msgstr "ワークスペースのクリック"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "クリックで選択する場合は、ダブルクリックで切り替えます。"
+
+msgid "Select as target"
+msgstr "対象として選択"
+
+msgid "Switch right away"
+msgstr "すぐに切り替える"
+
+msgid "After clicking an app"
+msgstr "アプリをクリックした後"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter で一度だけ逆の動作になります。"
+
+msgid "Go to workspace"
+msgstr "ワークスペースへ移動"
+
+msgid "Stay in Launch Deck"
+msgstr "Launch Deck に留まる"
+
+msgid "Search bar and line"
+msgstr "検索バーと線"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "ずらす: バーを上に配置し、その下に線を表示"
+
+msgid "Offset"
+msgstr "ずらす"
+
+msgid "Same height"
+msgstr "同じ高さ"
+
+msgid "App size"
+msgstr "アプリのサイズ"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Path near the apps"
+msgstr "アプリ付近の経路"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "「すき間を通る」では、線がアプリの間を通ります。"
+
+msgid "Behind"
+msgstr "背面"
+
+msgid "On top"
+msgstr "前面"
+
+msgid "Through the gaps"
+msgstr "すき間を通る"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr ""
+"「オフ」にすると、下で選んだものも含めてすべてのアニメーションが無効になりま"
+"す。"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Fast"
+msgstr "速い"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "Slow"
+msgstr "遅い"
+
+msgid "General"
+msgstr "全般"
+
+msgid "Line"
+msgstr "線"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "線は選択したアプリからそのワークスペースへ伸びます。"
+
+msgid "Show line"
+msgstr "線を表示"
+
+msgid "Speed of the dots"
+msgstr "点の速度"
+
+msgid "In percent, at 0 they stand still"
+msgstr "パーセント単位、0 で静止します"
+
+msgid "still"
+msgstr "静止"
+
+msgid "normal"
+msgstr "標準"
+
+msgid "fast"
+msgstr "速い"
+
+msgid "Number of dots"
+msgstr "点の数"
+
+msgid "At 0 only the line remains"
+msgstr "0 にすると線だけが残ります"
+
+msgid "Workspace numbers"
+msgstr "ワークスペースの番号"
+
+msgid "Keep numbers when moving"
+msgstr "移動しても番号を維持"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "オフ: ワークスペースは常に順番に 1 から x まで番号が付きます。"
+
+msgid "Reset numbers"
+msgstr "番号をリセット"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "ワークスペースの位置はそのままで、番号を 1 から x まで振り直します。"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Appearance and controls"
+msgstr "外観と操作"
+
+msgid "Curvature"
+msgstr "湾曲"
+
+msgid "flat"
+msgstr "平ら"
+
+msgid "Transparency at the sides"
+msgstr "両端の透明度"
+
+msgid "Independent of the curvature"
+msgstr "湾曲とは独立"
+
+msgid "none"
+msgstr "なし"
+
+msgid "strong"
+msgstr "強い"
+
+msgid "Rotate groups endlessly"
+msgstr "グループを無限に回転"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "どちらの方向でも、最後のグループの次は最初に戻ります。"
+
+msgid "Reverse scroll direction"
+msgstr "スクロール方向を反転"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "アプリとワークスペースの上でのマウスホイールに適用されます。"
+
+msgid "Show search bar"
+msgstr "検索バーを表示"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"非表示の場合は、検索、名前の変更、選択のときだけ表示されます。右上の目のアイ"
+"コンでも切り替えられます。"
+
+msgid "Find related apps"
+msgstr "関連アプリを検索"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"検索にはアプリのキーワードも使われます: 「Discord」で Vesktop が見つかりま"
+"す。オフ: 名前だけが対象です。"
+
+msgid "Show settings in Launch Deck"
+msgstr "Launch Deck に設定を表示"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"下部のスライダーと選択肢、フォルダーの歯車です。この切り替えスイッチは常に表"
+"示されます。"
+
+msgid "Folder menu"
+msgstr "フォルダーメニュー"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"アプリを右クリックすると、別のフォルダーへの移動や Dash への追加ができます。"
+
+msgid "The name (name) is missing."
+msgstr "名前 (name) がありません。"
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when は「oeffnen」または「starten」にしてください。"
+
+msgid "The function frame is missing."
+msgstr "関数 frame がありません。"
+
+msgid "“dauer” is missing in options."
+msgstr "options に「dauer」がありません。"
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "オプション「{name}」には key、name、min、max、value が必要です。"
+
+msgid "{message} (line {line})"
+msgstr "{message}（{line} 行目）"
+
+msgid "Background color"
+msgstr "背景色"
+
+msgid "{name}, selected"
+msgstr "{name}、選択中"
+
+msgid "No color"
+msgstr "色なし"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "カスタム色 {color}、右クリックで候補から削除"
+
+msgid "Choose and remember a custom color"
+msgstr "カスタム色を選んで記憶"
+
+msgid "Background color of the folder"
+msgstr "フォルダーの背景色"
+
+msgid "Colors"
+msgstr "色"
+
+msgid "Current colors"
+msgstr "現在の色"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Launch Deck だけに適用され、すぐに反映されます。"
+
+msgid "Default colors"
+msgstr "既定の色"
+
+msgid "Hard to read"
+msgstr "読みにくい"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: コントラスト {value}、{minimum} 以上を推奨します。"
+
+msgid "Color profiles"
+msgstr "色のプロファイル"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"すべての色を 1 つの名前で保存します。自分のプロファイルでは、変更がすぐに保存"
+"されます。"
+
+msgid "Compatible extensions"
+msgstr "対応する拡張機能"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr "Launch Deck でも、ドラッグでワークスペースを移動できます。任意です。"
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"アプリに固定のワークスペースを割り当てます。Launch Deck はそこで開き、その旨"
+"を表示します。任意です。"
+
+msgid "Extensions"
+msgstr "拡張機能"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr ""
+"これらの拡張機能は Launch Deck を拡張します。個別にインストールします。"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search apps"
+msgstr "アプリを検索"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Side fade"
+msgstr "両端の透明度"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "アプリを右クリック: 移動または Dash に追加"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Hide search bar"
+msgstr "検索バーを隠す"
+
+msgid "Stay here"
+msgstr "ここに留まる"
+
+msgid "After the click: {action}"
+msgstr "クリック後: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "フォルダー {name} の設定"
+
+msgid "Drag apps here"
+msgstr "アプリをここにドラッグ"
+
+msgid "Add to dashboard"
+msgstr "Dash に追加"
+
+msgid "Remove from dashboard"
+msgstr "Dash から削除"
+
+msgid "Move {what} to"
+msgstr "{what} の移動先"
+
+msgid "{name} (already here)"
+msgstr "{name}（現在の場所）"
+
+msgid "also changes the dashboard"
+msgstr "Dash も変更されます"
+
+msgid "New folder …"
+msgstr "新しいフォルダー…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: Dash に追加しました"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: Dash から削除しました"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} 個のアプリ"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Custom color"
+msgstr "カスタム色"
+
+msgid "Mix custom color …"
+msgstr "カスタム色を作成…"
+
+msgid "Delete folder"
+msgstr "フォルダーを削除"
+
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+msgid "The folder is empty."
+msgstr "フォルダーは空です。"
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "中の {count} 個のアプリは「未分類」に移動します。"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Folder “{name}” deleted"
+msgstr "フォルダー「{name}」を削除しました"
+
+msgid "Color for “{name}”"
+msgstr "「{name}」の色"
+
+msgid "Hue"
+msgstr "色相"
+
+msgid "Saturation"
+msgstr "彩度"
+
+msgid "Lightness"
+msgstr "明度"
+
+msgid "Apply and remember color"
+msgstr "適用して色を記憶"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: 「{name}」に移動しました"
+
+msgid "Group name"
+msgstr "グループ名"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter で保存、Esc でキャンセル"
+
+msgid "This group no longer exists."
+msgstr "このグループはもう存在しません。"
+
+msgid "Workspace {number}"
+msgstr "ワークスペース {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter ですべて開く、Esc で選択解除"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "対象を変更: 1–{last} またはワークスペースをクリック"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "対象を変更: 1–{last}、クリックで切り替え"
+
+msgid "Window"
+msgstr "ウィンドウ"
+
+msgid "move to"
+msgstr "移動先:"
+
+msgid "open on"
+msgstr "開く場所:"
+
+msgid "Switch"
+msgstr "切り替え"
+
+msgid "to"
+msgstr "→"
+
+msgid "No app found"
+msgstr "アプリが見つかりません"
+
+msgid "Empty folder"
+msgstr "空のフォルダー"
+
+msgid "already running on"
+msgstr "すでに実行中:"
+
+msgid "running, jump to"
+msgstr "実行中、移動先:"
+
+msgid "bring to"
+msgstr "呼び寄せ先:"
+
+msgid "sort into"
+msgstr "挿入先:"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} には固定のワークスペースがあります: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "（他 {count} 件）"
+
+msgid "{app} could not be started: {message}"
+msgstr "{app} を起動できませんでした: {message}"
+
+msgid "Release to place it here"
+msgstr "離すとここに配置します"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "Unsorted"
+msgstr "未分類"
+
+msgid "Contact & Office"
+msgstr "連絡とオフィス"
+
+msgid "Media & Games"
+msgstr "メディアとゲーム"
+
+msgid "Develop & Design"
+msgstr "開発とデザイン"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "System"
+msgstr "システム"
+
+msgid "New folder"
+msgstr "新しいフォルダー"
+
+msgid "The group needs a name."
+msgstr "グループには名前が必要です。"
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "「{name}」は固定フォルダーのため、名前を変更できません。"
+
+msgid "“{name}” already exists."
+msgstr "「{name}」はすでに存在します。"
+
+msgid "Groups"
+msgstr "グループ"
+
+msgid "App groups"
+msgstr "アプリのグループ"
+
+msgid "Expand to rename and sort."
+msgstr "展開すると名前の変更や並べ替えができます。"
+
+msgid "Add favorites"
+msgstr "お気に入りを追加"
+
+msgid "Group profiles"
+msgstr "グループのプロファイル"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"すべてのグループの名前、順序、アプリを保存します。自分のプロファイルでは、変"
+"更がすぐに保存されます。Dash はそのままです。"
+
+msgid "Sync favorites with the dashboard"
+msgstr "お気に入りを Dash と同期"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"オフ: お気に入りフォルダーでの削除、移動、並べ替えは Dash に反映されません。"
+
+msgid "Current groups"
+msgstr "現在のグループ"
+
+msgid "hidden"
+msgstr "非表示"
+
+msgid "Show {name}"
+msgstr "{name} を表示"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Order"
+msgstr "順序"
+
+msgid "Move up"
+msgstr "上へ"
+
+msgid "Move down"
+msgstr "下へ"
+
+msgid "Delete group"
+msgstr "グループを削除"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "中のアプリは「未分類」に移動します。"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Dash からも外して「未分類」に入れる"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "フォルダーから外して「未分類」に入れる"
+
+msgid "Folder name"
+msgstr "フォルダー名"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Version {version}"
+msgstr "バージョン {version}"
+
+msgid "Developer"
+msgstr "開発者"
+
+msgid "When opening"
+msgstr "開くとき"
+
+msgid "This is how the apps appear."
+msgstr "アプリの現れ方です。"
+
+msgid "When launching an app"
+msgstr "アプリの起動時"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr ""
+"Launch Deck が開いたままのとき、またはアニメーションを待つときに表示されま"
+"す。"
+
+msgid "Animation"
+msgstr "アニメーション"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "No animation"
+msgstr "アニメーションなし"
+
+msgid "Wait for the animation before switching"
+msgstr "切り替える前にアニメーションを待つ"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr ""
+"オフ: 「ワークスペースへ移動」はアニメーションなしですぐに切り替わります。"
+
+msgid "Use this animation"
+msgstr "このアニメーションを使用"
+
+msgid "Default"
+msgstr "既定"
+
+msgid "Custom animations"
+msgstr "カスタムアニメーション"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"それぞれがアニメーションフォルダー内のファイルで、上に専用のタブが付きます。"
+"他の人のファイルは先に確認してください。あなたの権限で実行されます。"
+
+msgid "New animation"
+msgstr "新しいアニメーション"
+
+msgid "Creates a commented template and opens it"
+msgstr "説明付きのテンプレートを作成して開きます"
+
+msgid "Animations folder"
+msgstr "アニメーションフォルダー"
+
+msgid "Animations from other people go here too"
+msgstr "他の人のアニメーションもここに置きます"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "{file} does not work"
+msgstr "{file} は動作しません"
+
+msgid "Save as …"
+msgstr "名前を付けて保存…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "読み込み後に変更され、まだ保存されていません"
+
+msgid "Loaded"
+msgstr "読み込み済み"
+
+msgid "Template"
+msgstr "テンプレート"
+
+msgid "Discard changes"
+msgstr "変更を破棄"
+
+msgid "Load"
+msgstr "読み込む"
+
+msgid "Load “{name}”?"
+msgstr "「{name}」を読み込みますか？"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "変更はまだどのプロファイルにも保存されておらず、失われます。"
+
+msgid "Delete profile “{name}”?"
+msgstr "プロファイル「{name}」を削除しますか？"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "その後「既定」が読み込まれます。"
+
+msgid "The current state stays unchanged."
+msgstr "現在の状態は変わりません。"
+
+msgid "Profile “{name}” saved"
+msgstr "プロファイル「{name}」を保存しました"
+
+msgid "Profile name"
+msgstr "プロファイル名"
+
+msgid "Save as a new profile"
+msgstr "新しいプロファイルとして保存"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Tiles and surfaces"
+msgstr "タイルと面"
+
+msgid "Border"
+msgstr "枠"
+
+msgid "Accent and line"
+msgstr "アクセントと線"
+
+msgid "Dots on the line"
+msgstr "線上の点"
+
+msgid "Fixed workspace notice"
+msgstr "固定ワークスペースの通知"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Muted text"
+msgstr "控えめな文字"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Yellow"
+msgstr "黄"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Teal"
+msgstr "青緑"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Purple"
+msgstr "紫"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Brown"
+msgstr "茶"
+
+msgid "Gray"
+msgstr "グレー"
+
+msgid "Text on tiles"
+msgstr "タイル上の文字"
+
+msgid "Text on the background"
+msgstr "背景上の文字"
+
+msgid "Muted text on surfaces"
+msgstr "面上の控えめな文字"
+
+msgid "Muted text on the background"
+msgstr "背景上の控えめな文字"
+
+msgid "Text on the accent color"
+msgstr "アクセント色上の文字"
+
+msgid "Icon flies to the workspace"
+msgstr "アイコンがワークスペースへ飛ぶ"
+
+msgid "Icon flight"
+msgstr "アイコンの飛行"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "アイコンがアプリからワークスペースまで線をたどります。"
+
+msgid "Duration"
+msgstr "長さ"
+
+msgid "In milliseconds, less is faster"
+msgstr "ミリ秒単位、小さいほど速い"
+
+msgid "slow"
+msgstr "遅い"
+
+msgid "Flip up"
+msgstr "起き上がり"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "アプリが中央から外側へ順番に起き上がります。"
+
+msgid "In milliseconds"
+msgstr "ミリ秒単位"
+
+msgid "short"
+msgstr "短い"
+
+msgid "long"
+msgstr "長い"
+
+msgid "Shuffle"
+msgstr "シャッフル"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "アプリが画面上を舞い、それぞれの位置に収まります。"
+
+msgid "Spread"
+msgstr "広がり"
+
+msgid "How far the apps fly around"
+msgstr "アプリが飛び回る範囲"
+
+msgid "a little"
+msgstr "少し"
+
+msgid "whole screen"
+msgstr "画面全体"
+
+msgid "Rotation"
+msgstr "回転"
+
+msgid "How much they turn while flying"
+msgstr "飛びながら回転する強さ"
+
+msgid "wild"
+msgstr "激しい"

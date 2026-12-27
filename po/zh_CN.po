@@ -1,0 +1,826 @@
+# Chinese (simplified) translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck 已暂停"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD 正在将 Windows 键用于它自己的开始菜单。请在那里关闭它，然后重新登"
+"录。"
+
+msgid "Click on a workspace"
+msgstr "点击工作区"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "当点击用于选择时，双击会切换。"
+
+msgid "Select as target"
+msgstr "选为目标"
+
+msgid "Switch right away"
+msgstr "直接切换"
+
+msgid "After clicking an app"
+msgstr "点击应用后"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter 可临时反转一次。"
+
+msgid "Go to workspace"
+msgstr "转到工作区"
+
+msgid "Stay in Launch Deck"
+msgstr "留在 Launch Deck"
+
+msgid "Search bar and line"
+msgstr "搜索栏和连线"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "错开：搜索栏更靠上，连线显示在其下方"
+
+msgid "Offset"
+msgstr "错开"
+
+msgid "Same height"
+msgstr "同一高度"
+
+msgid "App size"
+msgstr "应用大小"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Path near the apps"
+msgstr "应用附近的路径"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "“穿过间隙”会让连线从应用之间穿过。"
+
+msgid "Behind"
+msgstr "在后面"
+
+msgid "On top"
+msgstr "在上面"
+
+msgid "Through the gaps"
+msgstr "穿过间隙"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "“关闭”会停用所有动画，包括下面选择的动画。"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Fast"
+msgstr "快"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Slow"
+msgstr "慢"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Line"
+msgstr "连线"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "连线从所选应用指向它的工作区。"
+
+msgid "Show line"
+msgstr "显示连线"
+
+msgid "Speed of the dots"
+msgstr "圆点速度"
+
+msgid "In percent, at 0 they stand still"
+msgstr "以百分比表示，0 时静止"
+
+msgid "still"
+msgstr "静止"
+
+msgid "normal"
+msgstr "正常"
+
+msgid "fast"
+msgstr "快"
+
+msgid "Number of dots"
+msgstr "圆点数量"
+
+msgid "At 0 only the line remains"
+msgstr "为 0 时只保留线条"
+
+msgid "Workspace numbers"
+msgstr "工作区编号"
+
+msgid "Keep numbers when moving"
+msgstr "移动时保留编号"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "关闭：工作区始终按顺序编号为 1 到 x。"
+
+msgid "Reset numbers"
+msgstr "重置编号"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "工作区位置不变，重新从 1 到 x 编号。"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Appearance and controls"
+msgstr "外观和操作"
+
+msgid "Curvature"
+msgstr "弯曲度"
+
+msgid "flat"
+msgstr "平直"
+
+msgid "Transparency at the sides"
+msgstr "两侧透明度"
+
+msgid "Independent of the curvature"
+msgstr "与弯曲度无关"
+
+msgid "none"
+msgstr "无"
+
+msgid "strong"
+msgstr "强"
+
+msgid "Rotate groups endlessly"
+msgstr "循环旋转分组"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "最后一组之后又回到第一组，两个方向都是如此。"
+
+msgid "Reverse scroll direction"
+msgstr "反转滚动方向"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "适用于在应用和工作区上方使用鼠标滚轮。"
+
+msgid "Show search bar"
+msgstr "显示搜索栏"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr "隐藏后，仅在搜索、重命名和选择时出现。右上角的眼睛图标也可切换。"
+
+msgid "Find related apps"
+msgstr "查找相关应用"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"搜索也会使用应用的关键词：“Discord”可以找到 Vesktop。关闭：只匹配名称。"
+
+msgid "Show settings in Launch Deck"
+msgstr "在 Launch Deck 中显示设置"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr "底部的滑块和选项，以及文件夹上的齿轮；对应的开关始终可见。"
+
+msgid "Folder menu"
+msgstr "文件夹菜单"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr "右键点击应用可将其移动到其他文件夹或添加到 Dash。"
+
+msgid "The name (name) is missing."
+msgstr "缺少名称 (name)。"
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when 必须是“oeffnen”或“starten”。"
+
+msgid "The function frame is missing."
+msgstr "缺少函数 frame。"
+
+msgid "“dauer” is missing in options."
+msgstr "options 中缺少“dauer”。"
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "选项“{name}”需要 key、name、min、max 和 value。"
+
+msgid "{message} (line {line})"
+msgstr "{message}（第 {line} 行）"
+
+msgid "Background color"
+msgstr "背景颜色"
+
+msgid "{name}, selected"
+msgstr "{name}，已选中"
+
+msgid "No color"
+msgstr "无颜色"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "自定义颜色 {color}，右键点击可将其从选项中移除"
+
+msgid "Choose and remember a custom color"
+msgstr "选择并记住自定义颜色"
+
+msgid "Background color of the folder"
+msgstr "文件夹的背景颜色"
+
+msgid "Colors"
+msgstr "颜色"
+
+msgid "Current colors"
+msgstr "当前颜色"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "仅适用于 Launch Deck，立即生效。"
+
+msgid "Default colors"
+msgstr "默认颜色"
+
+msgid "Hard to read"
+msgstr "难以辨认"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}：对比度 {value}，建议至少为 {minimum}。"
+
+msgid "Color profiles"
+msgstr "颜色方案"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr "将所有颜色保存为一个名称。在您自己的方案中，每次更改都会立即保存。"
+
+msgid "Compatible extensions"
+msgstr "兼容的扩展"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr "通过拖动来移动工作区，在 Launch Deck 中也可以。可选。"
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr "为应用指定固定的工作区。Launch Deck 会在那里打开它们并给出提示。可选。"
+
+msgid "Extensions"
+msgstr "扩展"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "这些扩展为 Launch Deck 增加功能，需要单独安装。"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search apps"
+msgstr "搜索应用"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Side fade"
+msgstr "两侧透明"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "右键点击应用：移动或添加到 Dash"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Hide search bar"
+msgstr "隐藏搜索栏"
+
+msgid "Stay here"
+msgstr "留在这里"
+
+msgid "After the click: {action}"
+msgstr "点击后：{action}"
+
+msgid "Settings for the folder {name}"
+msgstr "文件夹 {name} 的设置"
+
+msgid "Drag apps here"
+msgstr "将应用拖到这里"
+
+msgid "Add to dashboard"
+msgstr "添加到 Dash"
+
+msgid "Remove from dashboard"
+msgstr "从 Dash 移除"
+
+msgid "Move {what} to"
+msgstr "将 {what} 移动到"
+
+msgid "{name} (already here)"
+msgstr "{name}（已在此处）"
+
+msgid "also changes the dashboard"
+msgstr "也会更改 Dash"
+
+msgid "New folder …"
+msgstr "新建文件夹…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}：已在 Dash 中"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}：已从 Dash 移除"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} 个应用"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Custom color"
+msgstr "自定义颜色"
+
+msgid "Mix custom color …"
+msgstr "调配自定义颜色…"
+
+msgid "Delete folder"
+msgstr "删除文件夹"
+
+msgid "Delete “{name}”?"
+msgstr "删除“{name}”？"
+
+msgid "The folder is empty."
+msgstr "文件夹是空的。"
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "其中的 {count} 个应用将移到“未分类”。"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Folder “{name}” deleted"
+msgstr "文件夹“{name}”已删除"
+
+msgid "Color for “{name}”"
+msgstr "“{name}”的颜色"
+
+msgid "Hue"
+msgstr "色相"
+
+msgid "Saturation"
+msgstr "饱和度"
+
+msgid "Lightness"
+msgstr "亮度"
+
+msgid "Apply and remember color"
+msgstr "应用并记住颜色"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}：已移到“{name}”"
+
+msgid "Group name"
+msgstr "分组名称"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter 保存，Esc 取消"
+
+msgid "This group no longer exists."
+msgstr "此分组已不存在。"
+
+msgid "Workspace {number}"
+msgstr "工作区 {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter 全部打开，Esc 取消选择"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "更改目标：1–{last} 或点击工作区"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "更改目标：1–{last}，点击即切换"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "move to"
+msgstr "移动到"
+
+msgid "open on"
+msgstr "打开于"
+
+msgid "Switch"
+msgstr "切换"
+
+msgid "to"
+msgstr "到"
+
+msgid "No app found"
+msgstr "未找到应用"
+
+msgid "Empty folder"
+msgstr "空文件夹"
+
+msgid "already running on"
+msgstr "已运行于"
+
+msgid "running, jump to"
+msgstr "正在运行，跳转到"
+
+msgid "bring to"
+msgstr "移来到"
+
+msgid "sort into"
+msgstr "排入"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} 有固定的工作区：{workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "（还有 {count} 个）"
+
+msgid "{app} could not be started: {message}"
+msgstr "无法启动 {app}：{message}"
+
+msgid "Release to place it here"
+msgstr "松开即可放在这里"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Unsorted"
+msgstr "未分类"
+
+msgid "Contact & Office"
+msgstr "联系与办公"
+
+msgid "Media & Games"
+msgstr "媒体与游戏"
+
+msgid "Develop & Design"
+msgstr "开发与设计"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "System"
+msgstr "系统"
+
+msgid "New folder"
+msgstr "新建文件夹"
+
+msgid "The group needs a name."
+msgstr "分组需要一个名称。"
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "“{name}”是固定的，名称不可更改。"
+
+msgid "“{name}” already exists."
+msgstr "“{name}”已存在。"
+
+msgid "Groups"
+msgstr "分组"
+
+msgid "App groups"
+msgstr "应用分组"
+
+msgid "Expand to rename and sort."
+msgstr "展开以重命名和排序。"
+
+msgid "Add favorites"
+msgstr "添加收藏"
+
+msgid "Group profiles"
+msgstr "分组方案"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"保存所有分组的名称、顺序和应用。在您自己的方案中，每次更改都会立即保存。您的 "
+"Dash 保持不变。"
+
+msgid "Sync favorites with the dashboard"
+msgstr "将收藏与 Dash 同步"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr "关闭：您在收藏文件夹中移除、移动或排序的内容不会影响 Dash。"
+
+msgid "Current groups"
+msgstr "当前分组"
+
+msgid "hidden"
+msgstr "已隐藏"
+
+msgid "Show {name}"
+msgstr "显示 {name}"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Order"
+msgstr "顺序"
+
+msgid "Move up"
+msgstr "上移"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Delete group"
+msgstr "删除分组"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "其中的应用将移到“未分类”。"
+
+msgid "Move"
+msgstr "移动"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "同时从 Dash 移除并放入“未分类”"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "从文件夹移除并放入“未分类”"
+
+msgid "Folder name"
+msgstr "文件夹名称"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+msgid "Developer"
+msgstr "开发者"
+
+msgid "When opening"
+msgstr "打开时"
+
+msgid "This is how the apps appear."
+msgstr "应用以这种方式出现。"
+
+msgid "When launching an app"
+msgstr "启动应用时"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "当 Launch Deck 保持打开或等待动画时可见。"
+
+msgid "Animation"
+msgstr "动画"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "No animation"
+msgstr "无动画"
+
+msgid "Wait for the animation before switching"
+msgstr "切换前等待动画"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "关闭：“转到工作区”会立即切换，没有动画。"
+
+msgid "Use this animation"
+msgstr "使用此动画"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Custom animations"
+msgstr "自定义动画"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"每个动画都是动画文件夹中的一个文件，并在上方拥有自己的标签页。请先检查他人的"
+"文件：它们会以您的权限运行。"
+
+msgid "New animation"
+msgstr "新建动画"
+
+msgid "Creates a commented template and opens it"
+msgstr "创建带注释的模板并打开"
+
+msgid "Animations folder"
+msgstr "动画文件夹"
+
+msgid "Animations from other people go here too"
+msgstr "他人的动画也放在这里"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "{file} does not work"
+msgstr "{file} 无法使用"
+
+msgid "Save as …"
+msgstr "另存为…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "已加载，之后有更改且尚未保存"
+
+msgid "Loaded"
+msgstr "已加载"
+
+msgid "Template"
+msgstr "模板"
+
+msgid "Discard changes"
+msgstr "放弃更改"
+
+msgid "Load"
+msgstr "加载"
+
+msgid "Load “{name}”?"
+msgstr "加载“{name}”？"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "您的更改尚未保存到任何方案中，将会丢失。"
+
+msgid "Delete profile “{name}”?"
+msgstr "删除方案“{name}”？"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "之后将加载“默认”。"
+
+msgid "The current state stays unchanged."
+msgstr "当前状态保持不变。"
+
+msgid "Profile “{name}” saved"
+msgstr "方案“{name}”已保存"
+
+msgid "Profile name"
+msgstr "方案名称"
+
+msgid "Save as a new profile"
+msgstr "保存为新方案"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Tiles and surfaces"
+msgstr "磁贴和表面"
+
+msgid "Border"
+msgstr "边框"
+
+msgid "Accent and line"
+msgstr "强调色和连线"
+
+msgid "Dots on the line"
+msgstr "连线上的圆点"
+
+msgid "Fixed workspace notice"
+msgstr "固定工作区提示"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Muted text"
+msgstr "弱化文字"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Teal"
+msgstr "青色"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Brown"
+msgstr "棕色"
+
+msgid "Gray"
+msgstr "灰色"
+
+msgid "Text on tiles"
+msgstr "磁贴上的文字"
+
+msgid "Text on the background"
+msgstr "背景上的文字"
+
+msgid "Muted text on surfaces"
+msgstr "表面上的弱化文字"
+
+msgid "Muted text on the background"
+msgstr "背景上的弱化文字"
+
+msgid "Text on the accent color"
+msgstr "强调色上的文字"
+
+msgid "Icon flies to the workspace"
+msgstr "图标飞向工作区"
+
+msgid "Icon flight"
+msgstr "图标飞行"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "图标沿连线从应用移动到它的工作区。"
+
+msgid "Duration"
+msgstr "时长"
+
+msgid "In milliseconds, less is faster"
+msgstr "以毫秒为单位，越小越快"
+
+msgid "slow"
+msgstr "慢"
+
+msgid "Flip up"
+msgstr "翻起"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "应用从中间向外依次翻起。"
+
+msgid "In milliseconds"
+msgstr "以毫秒为单位"
+
+msgid "short"
+msgstr "短"
+
+msgid "long"
+msgstr "长"
+
+msgid "Shuffle"
+msgstr "打乱"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "应用在屏幕上飞旋，然后各就各位。"
+
+msgid "Spread"
+msgstr "散布"
+
+msgid "How far the apps fly around"
+msgstr "应用飞散的距离"
+
+msgid "a little"
+msgstr "少许"
+
+msgid "whole screen"
+msgstr "整个屏幕"
+
+msgid "Rotation"
+msgstr "旋转"
+
+msgid "How much they turn while flying"
+msgstr "飞行时旋转的幅度"
+
+msgid "wild"
+msgstr "狂野"

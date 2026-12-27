@@ -16,6 +16,7 @@ import {ControlsState} from 'resource:///org/gnome/shell/ui/overviewControls.js'
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 import * as Groups from './groups.js';
+import {_, fill, n_} from './i18n.js';
 import {Numbers} from './numbers.js';
 import {groupProfiles} from './profiles.js';
 import {Animations} from './animations.js';
@@ -257,7 +258,7 @@ export class Deck {
         this.pulse = 0;
         this._buildDots();
 
-        this.entry = new St.Entry({hint_text: 'Suchen', can_focus: true, y_align: Clutter.ActorAlign.CENTER, accessible_name: 'Programme suchen'});
+        this.entry = new St.Entry({hint_text: _('Search'), can_focus: true, y_align: Clutter.ActorAlign.CENTER, accessible_name: _('Search apps')});
         // Kein Strich im Suchfeld; St schaltet ihn bei jedem Fokus wieder ein. Tippen sucht trotzdem sofort.
         const text = this.entry.clutter_text;
         text.connect('notify::cursor-visible', () => text.cursor_visible && text.set_cursor_visible(false));
@@ -269,7 +270,7 @@ export class Deck {
         [this.appLabel, this.verbLabel, this.targetLabel].forEach(child => message.add_child(child));
         this.hint = label('', 'ld-hint', {y_expand: true});
         this.say = new St.BoxLayout({style_class: 'ld-say', reactive: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
-        this.go = new St.Button({label: 'Öffnen', style_class: 'ld-go', can_focus: false, visible: false, y_align: Clutter.ActorAlign.CENTER});
+        this.go = new St.Button({label: _('Open'), style_class: 'ld-go', can_focus: false, visible: false, y_align: Clutter.ActorAlign.CENTER});
         this.go.connect('clicked', () => this._launchPicked(this._stays(0)));
         [this.entry, message, this.go, this.hint].forEach(child => this.say.add_child(child));
         this.sayRow = new St.Bin({child: this.say, x_expand: true});
@@ -283,7 +284,7 @@ export class Deck {
         this.footRow = new St.Widget({layout_manager: new Clutter.BinLayout()});
         [this.modeSwitch, this.foot].forEach(child => this.footRow.add_child(child));
         this.slider = new Slider(this.settings.get_int('curve') / Style.CURVE_MAX);
-        this.slider.accessible_name = 'Krümmung';
+        this.slider.accessible_name = _('Curvature');
         this.slider.y_align = Clutter.ActorAlign.CENTER;
         this.slider.connect('notify::value', () => {
             if (this.sliderFollows)
@@ -293,19 +294,20 @@ export class Deck {
         });
         this.degreeLabel = label('', '', {width: 40});
         this.fadeSlider = new Slider(this.settings.get_int('side-fade') / 100);
-        this.fadeSlider.accessible_name = 'Transparenz an den Seiten';
+        this.fadeSlider.accessible_name = _('Transparency at the sides');
         this.fadeSlider.y_align = Clutter.ActorAlign.CENTER;
         this.fadeSlider.connect('notify::value', () => {
             if (!this.sliderFollows)
                 this.settings.set_int('side-fade', Math.round(this.fadeSlider.value * 100));
         });
         this.controls = new St.BoxLayout({style_class: 'ld-foot', y_align: Clutter.ActorAlign.CENTER});
-        for (const child of [label('Seiten durchsichtig'), this.fadeSlider, label('Krümmung'), label('flach'), this.slider, this.degreeLabel])
+        this.flatLabel = label(_('flat'));
+        for (const child of [label(_('Side fade')), this.fadeSlider, label(_('Curvature')), this.flatLabel, this.slider, this.degreeLabel])
             this.controls.add_child(child);
         this.foot.add_child(this.controls);
-        this.menuToggle = this._toggle('Ordnermenü', 'app-menu', 'Rechtsklick auf ein Programm: verschieben oder zum Dashboard hinzufügen');
+        this.menuToggle = this._toggle(_('Folder menu'), 'app-menu', _('Right-click an app: move it or add it to the dashboard'));
         this.controls.add_child(this.menuToggle);
-        this.toggle = this._toggle('Einstellungen', 'show-controls', 'Einstellungen im Launch Deck anzeigen');
+        this.toggle = this._toggle(_('Settings'), 'show-controls', _('Show settings in Launch Deck'));
         this.foot.add_child(this.toggle);
         this._syncControls();
 
@@ -352,7 +354,7 @@ export class Deck {
     _syncSay() {
         const wanted = this.settings.get_boolean('show-search');
         this.eye.child.icon_name = wanted ? 'view-reveal-symbolic' : 'view-conceal-symbolic';
-        this.eye.accessible_name = wanted ? 'Suchleiste ausblenden' : 'Suchleiste einblenden';
+        this.eye.accessible_name = wanted ? _('Hide search bar') : _('Show search bar');
         const shown = wanted || this.query !== '' || !!this.renamer || this.picked.size > 0;
         if (shown === this.sayShown)
             return;
@@ -373,17 +375,20 @@ export class Deck {
                 part.show();
             part.ease({opacity: shown ? 255 : 0, duration, mode: EASE_OUT_CUBIC, onComplete: () => (part.visible = shown)});
         }
+        if (this.opened && shown)
+            this._fitFoot();
         this._wake(); // die Zahnräder an den Ordnern gehören dazu
     }
 
     /** Schalter unten links: nach dem Öffnen zur Fläche wechseln oder im Launch Deck bleiben. */
     _buildModeSwitch() {
         this.modeSwitch = new St.BoxLayout({style_class: 'ld-foot', reactive: true, x_expand: true, x_align: Clutter.ActorAlign.START, y_align: Clutter.ActorAlign.CENTER});
-        this.modeSwitch.add_child(label('Nach dem Klick auf ein Programm'));
+        this.modeLabel = label(_('After clicking an app'));
+        this.modeSwitch.add_child(this.modeLabel);
         const box = new St.BoxLayout({style_class: 'ld-switch'});
         this.modeSwitch.add_child(box);
-        this.modeButtons = [['wechseln', 'Zur Fläche wechseln'], ['bleiben', 'Hier bleiben']].map(([mode, text]) => {
-            const button = new St.Button({label: text, style_class: 'ld-switch-item', can_focus: false, accessible_name: `Nach dem Klick: ${text}`});
+        this.modeButtons = [['wechseln', _('Go to workspace')], ['bleiben', _('Stay here')]].map(([mode, text]) => {
+            const button = new St.Button({label: text, style_class: 'ld-switch-item', can_focus: false, accessible_name: fill(_('After the click: {action}'), {action: text})});
             button.connect('clicked', () => this.settings.set_string('after-launch', mode));
             box.add_child(button);
             return {mode, button};
@@ -434,11 +439,11 @@ export class Deck {
             const cols = Math.max(3, Math.ceil(apps.length / ROWS));
             const rows = Math.ceil(apps.length / cols);
             const group = {name, color: '', x0: x, cols, mid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
-            group.actor = new Schrift(name, 'ld-group', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 0.5})});
+            group.actor = new Schrift(Groups.title(name), 'ld-group', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 0.5})});
             group.actor.group = group;
             this.ring.add_child(group.actor);
             // Dreht sich um dieselbe Kante wie der Titel und liegt darum mit ihm in einer Ebene
-            group.gear = new St.Bin({style_class: 'ld-folder-gear', reactive: true, track_hover: true, width: 32, height: 32, x: -34, pivot_point: new Graphene.Point({x: 34 / 32, y: 0.5}), child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 20}), accessible_name: `Einstellungen für den Ordner ${name}`});
+            group.gear = new St.Bin({style_class: 'ld-folder-gear', reactive: true, track_hover: true, width: 32, height: 32, x: -34, pivot_point: new Graphene.Point({x: 34 / 32, y: 0.5}), child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 20}), accessible_name: fill(_('Settings for the folder {name}'), {name: Groups.title(name)})});
             group.gear.group = group.gear.settingsOf = group;
             this.ring.add_child(group.gear);
             apps.forEach((app, i) => this.tiles.push(this._tile(app, group, x + i % cols, group.top + Math.floor(i / cols))));
@@ -455,7 +460,7 @@ export class Deck {
     _emptyFolder(group) {
         const {t} = this.g;
         const [width, height] = [Math.round(t * 2.9), Math.round(t * 0.9)];
-        const field = new St.Bin({style_class: 'ld-empty', reactive: true, width, height, x: -width / 2, y: -height / 2, pivot_point: new Graphene.Point({x: 0.5, y: 0.5}), child: label('Programme hierher ziehen')});
+        const field = new St.Bin({style_class: 'ld-empty', reactive: true, width, height, x: -width / 2, y: -height / 2, pivot_point: new Graphene.Point({x: 0.5, y: 0.5}), child: label(_('Drag apps here'))});
         field.group = group;
         this.ring.add_child(field);
         return field;
@@ -500,7 +505,7 @@ export class Deck {
     }
 
     _rulerItem(group) {
-        const item = new St.Button({label: group.name, style_class: 'ld-ruler-item', x_expand: true, can_focus: false});
+        const item = new St.Button({label: Groups.title(group.name), style_class: 'ld-ruler-item', x_expand: true, can_focus: false});
         item.get_child()?.clutter_text?.set_ellipsize(Pango.EllipsizeMode.END);
         item.group = group;
         item.connect('clicked', () => {
@@ -526,11 +531,11 @@ export class Deck {
         const menu = new St.BoxLayout({style_class: 'ld-menu', vertical: true, reactive: true});
         const pinned = Groups.favorites();
         const add = tiles.some(({app}) => !pinned.includes(app.get_id()));
-        menu.add_child(this._menuItem(add ? 'Zum Dashboard hinzufügen' : 'Aus dem Dashboard entfernen', () => this._pinToDash(tiles, add)));
-        menu.add_child(label(`${tiles.length === 1 ? tile.app.get_name() : `${tiles.length} Programme`} verschieben nach`, 'ld-menu-title'));
+        menu.add_child(this._menuItem(add ? _('Add to dashboard') : _('Remove from dashboard'), () => this._pinToDash(tiles, add)));
+        menu.add_child(label(fill(_('Move {what} to'), {what: this._what(tiles)}), 'ld-menu-title'));
         for (const {name, favorites} of targets) {
             const here = tiles.every(({group}) => group.name === name);
-            const item = new St.Button({label: here ? `${name} (liegt hier)` : name, style_class: 'ld-menu-item', x_expand: true, can_focus: false, reactive: !here});
+            const item = new St.Button({label: here ? fill(_('{name} (already here)'), {name: Groups.title(name)}) : Groups.title(name), style_class: 'ld-menu-item', x_expand: true, can_focus: false, reactive: !here});
             item.get_child().x_align = Clutter.ActorAlign.START;
             item.get_child().x_expand = true;
             if (here)
@@ -538,9 +543,9 @@ export class Deck {
             item.connect('clicked', () => this._moveTo(tiles, name));
             menu.add_child(item);
             if (favorites && this.settings.get_boolean('sync-favorites'))
-                menu.add_child(label('ändert auch das Dashboard', 'ld-menu-note'));
+                menu.add_child(label(_('also changes the dashboard'), 'ld-menu-note'));
         }
-        menu.add_child(this._menuItem('Neuer Ordner …', () => this._newFolder(tiles)));
+        menu.add_child(this._menuItem(_('New folder …'), () => this._newFolder(tiles)));
         this._showMenu(menu, x, y);
         this.selected = tile;
         this.row = 'apps';
@@ -549,11 +554,16 @@ export class Deck {
 
     _pinToDash(tiles, add) {
         this._closeMenu();
-        const text = tiles.length === 1 ? tiles[0].app.get_name() : `${tiles.length} Programme`;
+        const what = this._what(tiles);
         Groups.pin(this.settings, tiles.map(({app}) => app.get_id()), add);
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
-        this.hint.text = add ? `${text}: jetzt im Dashboard` : `${text}: nicht mehr im Dashboard`;
+        this.hint.text = fill(add ? _('{what}: now in the dashboard') : _('{what}: no longer in the dashboard'), {what});
+    }
+
+    /** Name des Programms oder ihre Anzahl. */
+    _what(tiles) {
+        return tiles.length === 1 ? tiles[0].app.get_name() : n_('{count} app', '{count} apps', tiles.length);
     }
 
     _menuItem(text, action) {
@@ -586,17 +596,17 @@ export class Deck {
     }
 
     _openFolderMenu(group, x, y) {
-        const menu = this._newMenu(group.name);
+        const menu = this._newMenu(Groups.title(group.name));
         if (group.name !== Groups.NEW_GROUP) {
-            menu.add_child(this._menuItem('Umbenennen', () => {
+            menu.add_child(this._menuItem(_('Rename'), () => {
                 this._closeMenu();
                 this._rename(group);
             }));
         }
-        menu.add_child(this._menuItem('Neuer Ordner …', () => this._newFolder()));
-        menu.add_child(label('Hintergrundfarbe', 'ld-menu-title'));
-        const own = Groups.savedColors(this.settings).map(color => ['Eigene Farbe', color]);
-        const choices = [['Keine Farbe', ''], ...Style.FOLDER_COLORS, ...own];
+        menu.add_child(this._menuItem(_('New folder …'), () => this._newFolder()));
+        menu.add_child(label(_('Background color'), 'ld-menu-title'));
+        const own = Groups.savedColors(this.settings).map(color => [_('Custom color'), color]);
+        const choices = [[_('No color'), ''], ...Style.FOLDER_COLORS, ...own];
         for (let i = 0; i < choices.length; i += 7) {
             const row = new St.BoxLayout({style_class: 'ld-swatches'});
             for (const [name, color] of choices.slice(i, i + 7)) {
@@ -609,18 +619,18 @@ export class Deck {
             }
             menu.add_child(row);
         }
-        menu.add_child(this._menuItem('Eigene Farbe mischen …', () => this._openMixer(group, x, y)));
+        menu.add_child(this._menuItem(_('Mix custom color …'), () => this._openMixer(group, x, y)));
         const stored = Groups.load(this.settings).find(({name}) => name === group.name);
         if (stored && !stored.favorites && stored.name !== Groups.NEW_GROUP)
-            menu.add_child(this._menuItem('Ordner löschen', () => this._confirmDelete(group, stored.apps.length, x, y)));
+            menu.add_child(this._menuItem(_('Delete folder'), () => this._confirmDelete(group, stored.apps.length, x, y)));
         this._showMenu(menu, x, y);
     }
 
     _confirmDelete(group, count, x, y) {
-        const menu = this._newMenu(`„${group.name}“ löschen?`);
-        menu.add_child(label(count === 0 ? 'Der Ordner ist leer.' : count === 1 ? 'Das Programm darin kommt in „Unsortiert“.' : `Die ${count} Programme darin kommen in „Unsortiert“.`, 'ld-menu-note'));
-        menu.add_child(this._menuItem('Löschen', () => this._deleteFolder(group)));
-        menu.add_child(this._menuItem('Abbrechen', () => this._closeMenu()));
+        const menu = this._newMenu(fill(_('Delete “{name}”?'), {name: Groups.title(group.name)}));
+        menu.add_child(label(count === 0 ? _('The folder is empty.') : n_('The app in it goes to “Unsorted”.', 'The {count} apps in it go to “Unsorted”.', count), 'ld-menu-note'));
+        menu.add_child(this._menuItem(_('Delete'), () => this._deleteFolder(group)));
+        menu.add_child(this._menuItem(_('Cancel'), () => this._closeMenu()));
         this._showMenu(menu, x, y);
     }
 
@@ -630,7 +640,7 @@ export class Deck {
             return;
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
-        this.hint.text = `Ordner „${group.name}“ gelöscht`;
+        this.hint.text = fill(_('Folder “{name}” deleted'), {name: Groups.title(group.name)});
     }
 
     /** Drei Regler; der Ordner zeigt die Farbe sofort, gespeichert wird sie erst mit „Übernehmen“. */
@@ -638,10 +648,10 @@ export class Deck {
         const before = group.color;
         const [hue, saturation, light] = Style.toHsl(before || Style.FOLDER_COLORS[5][1]);
         const parts = [hue / 360, saturation, light];
-        const menu = this._newMenu(`Farbe für „${group.name}“`);
+        const menu = this._newMenu(fill(_('Color for “{name}”'), {name: Groups.title(group.name)}));
         const now = () => Style.fromHsl([parts[0] * 359.9, parts[1], parts[2]]);
         const code = label(now(), 'ld-menu-title');
-        ['Farbton', 'Sättigung', 'Helligkeit'].forEach((name, i) => {
+        [_('Hue'), _('Saturation'), _('Lightness')].forEach((name, i) => {
             const slider = new Slider(parts[i]);
             slider.accessible_name = name;
             slider.connect('notify::value', () => {
@@ -653,14 +663,14 @@ export class Deck {
             menu.add_child(slider);
         });
         menu.add_child(code);
-        menu.add_child(this._menuItem('Übernehmen und Farbe merken', () => {
+        menu.add_child(this._menuItem(_('Apply and remember color'), () => {
             const color = now();
             menu.undo = null;
             this._closeMenu();
             Groups.saveColor(this.settings, color);
             this._setFolderColor(group, color);
         }));
-        menu.add_child(this._menuItem('Abbrechen', () => this._closeMenu()));
+        menu.add_child(this._menuItem(_('Cancel'), () => this._closeMenu()));
         this._showMenu(menu, x, y);
         menu.undo = () => this._paintFolder(group, before);
         this._paintFolder(group, now());
@@ -706,12 +716,12 @@ export class Deck {
     _moveTo(tiles, name, before = null) {
         this._closeMenu();
         const ids = tiles.map(({app}) => app.get_id());
-        const text = ids.length === 1 ? tiles[0].app.get_name() : `${ids.length} Programme`;
+        const what = this._what(tiles);
         if (!Groups.move(this.settings, ids, name, {before}))
             return;
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
-        this.hint.text = `${text}: jetzt in „${name}“`;
+        this.hint.text = fill(_('{what}: now in “{name}”'), {what, name: Groups.title(name)});
     }
 
     /** Baut Kacheln und Leiste bei offenem Launch Deck neu auf und bleibt bei derselben Gruppe stehen. */
@@ -750,7 +760,7 @@ export class Deck {
             return;
         const {x, y, w, h} = this._bounds(group.item);
         const width = Math.max(w, 240);
-        const field = new St.Entry({text: group.name, style_class: 'ld-rename', can_focus: true, accessible_name: 'Name der Gruppe', width, x: clamp(x, 8, this.g.W - width - 8), y, height: Math.max(h, 36)});
+        const field = new St.Entry({text: Groups.title(group.name), style_class: 'ld-rename', can_focus: true, accessible_name: _('Group name'), width, x: clamp(x, 8, this.g.W - width - 8), y, height: Math.max(h, 36)});
         const text = field.clutter_text;
         text.max_length = 40;
         this.renamer = {group, field};
@@ -774,7 +784,7 @@ export class Deck {
         field.grab_key_focus();
         text.set_selection(0, -1);
         text.connect('key-focus-out', () => this._endRename());
-        this.hint.text = 'Enter speichert, Esc bricht ab';
+        this.hint.text = _('Enter saves, Esc cancels');
     }
 
     _endRename(keep = true) {
@@ -793,20 +803,21 @@ export class Deck {
 
     /** Speichert den Namen und gibt sonst den Hinderungsgrund zurück. */
     _saveName(shown, text) {
-        const name = text.trim();
+        const name = Groups.key(text.trim());
         if (name === shown.name)
             return '';
         const groups = Groups.load(this.settings);
         const group = groups.find(other => other.name === shown.name);
         if (!group)
-            return 'Die Gruppe gibt es nicht mehr.';
+            return _('This group no longer exists.');
         const problem = Groups.nameProblem(groups, group, name);
         if (problem)
             return problem;
         group.name = name;
         Groups.save(this.settings, groups);
         groupProfiles.keep(this.settings);
-        shown.name = shown.actor.text = shown.item.label = name;
+        shown.name = name;
+        shown.actor.text = shown.item.label = Groups.title(name);
         return '';
     }
 
@@ -886,7 +897,24 @@ export class Deck {
         this.hall.set_child_transform(matrix);
     }
 
+    /** Wie lang die Texte sind, hängt von der Sprache ab. Wird es eng, schrumpfen erst die Regler, dann entfallen die entbehrlichen Beschriftungen. Erst sichtbar hat der Text seine Schriftgröße. */
+    _fitFoot() {
+        const room = this.footRow.width;
+        const wide = actor => actor.get_preferred_width(-1)[1];
+        for (const [texts, width] of [[2, 190], [2, 150], [2, 110], [1, 150], [1, 110], [0, 110], [0, 80], [0, 50]]) {
+            this.modeLabel.visible = texts > 0;
+            this.flatLabel.visible = texts > 1;
+            [this.slider, this.fadeSlider].forEach(slider => (slider.style = `width: ${width}px;`));
+            if (wide(this.modeSwitch) + wide(this.controls) + wide(this.toggle) + 48 <= room)
+                return;
+        }
+    }
+
     // ---------- Arbeitsflächen ----------
+    _plateName(index) {
+        return fill(_('Workspace {number}'), {number: this.numbers.of(index)});
+    }
+
     _buildPlates() {
         this.arc.destroy_all_children();
         const {W, H, monitor, count, pw} = this.g;
@@ -902,7 +930,7 @@ export class Deck {
             [paper, windows].forEach(child => body.add_child(child));
             const flash = new St.Widget({style_class: 'ld-flash', visible: false, width: frame.width, height: frame.height, x: frame.x, y: frame.y, scale_x: zoom, scale_y: zoom});
             [body, frame, flash].forEach(child => actor.add_child(child));
-            const title = new Schrift(`Fläche ${this.numbers.of(index)}`, 'ld-plate-name', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 1})});
+            const title = new Schrift(this._plateName(index), 'ld-plate-name', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 1})});
             this.arc.add_child(actor);
             this.arc.add_child(title);
             // Diese Werte gehören anderen Extensions: slide und slideGoal sind der Versatz in Plätzen, slideTime die Dauer
@@ -920,7 +948,7 @@ export class Deck {
         const manager = global.workspace_manager;
         for (const plate of this.plates) {
             plate.windows.destroy_all_children();
-            plate.title.text = `Fläche ${this.numbers.of(plate.index)}`;
+            plate.title.text = this._plateName(plate.index);
             const workspace = manager.get_workspace_by_index(plate.index);
             plate.workspace = workspace;
             if (!workspace)
@@ -931,6 +959,8 @@ export class Deck {
                     continue;
                 const clone = new Clutter.Clone({source, reactive: true, x: source.x - monitor.x, y: source.y - monitor.y});
                 clone.window = window;
+                if (window === this.lifted)
+                    clone.opacity = 0;
                 plate.windows.add_child(clone);
             }
         }
@@ -948,6 +978,11 @@ export class Deck {
         this.current = global.workspace_manager.get_active_workspace_index();
         this._fillPlates();
         this._mark();
+    }
+
+    /** Für den Grid Workspace Mover: Ziehen ohne Taste gehört den Fenstern, Arbeitsflächen brauchen die Taste. */
+    get windowsFirst() {
+        return this.settings.get_string('plain-drag') === 'programme';
     }
 
     /** Vergisst einen gedrückten Mausknopf, wenn eine andere Extension das Ziehen übernimmt. */
@@ -1037,6 +1072,7 @@ export class Deck {
 
         this.actor.opacity = 0;
         this.actor.show();
+        this._fitFoot();
         Main.uiGroup.set_child_above_sibling(this.actor, null);
         this.grab = Main.pushModal(this.actor, {actionMode: Shell.ActionMode.OVERVIEW});
         // Bis GNOME 48 get_seat_state, danach is_revoked
@@ -1313,7 +1349,7 @@ export class Deck {
     _hint() {
         if (!this.g)
             return;
-        this.hint.text = this.picked.size ? 'Enter öffnet alle, Esc hebt die Auswahl auf' : this.settings.get_string('click') === 'ziel' ? `Ziel ändern: 1–${Math.min(9, this.g.count)} oder Fläche anklicken` : `Ziel ändern: 1–${Math.min(9, this.g.count)}, Klick wechselt`;
+        this.hint.text = this.picked.size ? _('Enter opens all, Esc clears the selection') : this.settings.get_string('click') === 'ziel' ? fill(_('Change target: 1–{last} or click a workspace'), {last: Math.min(9, this.g.count)}) : fill(_('Change target: 1–{last}, click switches'), {last: Math.min(9, this.g.count)});
     }
 
     // ---------- Mehrere Programme ----------
@@ -1413,23 +1449,23 @@ export class Deck {
         let name = '', verb = '';
         const batch = this._batch();
         if (this.drag?.window) {
-            [name, verb] = [this.drag.window.get_title() ?? 'Fenster', 'verschieben nach'];
+            [name, verb] = [this.drag.window.get_title() ?? _('Window'), _('move to')];
         } else if (batch.length) {
-            [name, verb] = [batch.length === 1 ? batch[0].app.get_name() : `${batch.length} Programme`, 'öffnen auf'];
+            [name, verb] = [this._what(batch), _('open on')];
         } else if (this.row === 'flaechen') {
-            [name, verb] = ['Wechseln', 'zu'];
+            [name, verb] = [_('Switch'), _('to')];
         } else if (!this.selected) {
-            name = this.query ? 'Kein Programm gefunden' : 'Leerer Ordner';
+            name = this.query ? _('No app found') : _('Empty folder');
         } else {
             const {app} = this.selected;
             name = app.get_name();
-            verb = this._windowsOf(app, aim).length && !this.drag ? this._stays(0) ? 'läuft schon auf' : 'läuft, springen zu' : this._mustMove(app) ? 'herholen nach' : 'öffnen auf';
+            verb = this._windowsOf(app, aim).length && !this.drag ? this._stays(0) ? _('already running on') : _('running, jump to') : this._mustMove(app) ? _('bring to') : _('open on');
         }
         this.appLabel.text = name;
         this.verbLabel.text = verb;
-        this.targetLabel.text = `Fläche ${this.numbers.of(aim)}`;
+        this.targetLabel.text = this._plateName(aim);
         if (this.drag?.slot)
-            [this.verbLabel.text, this.targetLabel.text] = ['einsortieren in', this.drag.slot.group.name];
+            [this.verbLabel.text, this.targetLabel.text] = [_('sort into'), Groups.title(this.drag.slot.group.name)];
         this.verbLabel.visible = this.targetLabel.visible = verb !== '';
         this._wake();
     }
@@ -1814,7 +1850,7 @@ export class Deck {
 
     /** Lässt die Vorgabe-Flächen dreimal blinken und hängt je Programm eine Zeile wie in einem Verzeichnisbaum darunter. */
     _showNotes(diverted) {
-        const text = ({app, land}) => `${app.get_name()} hat eine Vorgabe-Arbeitsfläche: Fläche ${this.numbers.of(land)}`;
+        const text = ({app, land}) => fill(_('{app} has a fixed workspace: {workspace}'), {app: app.get_name(), workspace: this._plateName(land)});
         const shown = diverted.filter(({land}) => this.plates[land]);
         // Auto Move Windows legt fehlende Flächen erst an, die haben hier noch kein Bild
         diverted.filter(entry => !shown.includes(entry)).forEach(entry => Main.notify('Launch Deck', text(entry)));
@@ -1827,7 +1863,7 @@ export class Deck {
             const note = {
                 index: entry.land, row, left: left(entry),
                 trunk: new St.Widget({style_class: 'ld-note-line'}), branch: new St.Widget({style_class: 'ld-note-line'}),
-                text: label(text(entry) + (rest ? ` (und ${rest} weitere)` : ''), 'ld-note'),
+                text: label(text(entry) + (rest ? ` ${n_('(and {count} more)', '(and {count} more)', rest)}` : ''), 'ld-note'),
             };
             [note.trunk, note.branch, note.text].forEach(part => this.actor.add_child(part));
             return note;
@@ -1887,7 +1923,7 @@ export class Deck {
             else
                 app.open_new_window(target);
         } catch (error) {
-            Main.notifyError('Launch Deck', `${app.get_name()} ließ sich nicht starten: ${error.message}`);
+            Main.notifyError('Launch Deck', fill(_('{app} could not be started: {message}'), {app: app.get_name(), message: error.message}));
         }
         return null;
     }
@@ -1933,8 +1969,39 @@ export class Deck {
     _ghost(child) {
         this._dropGhost();
         this.ghost = new St.Bin({style_class: 'ld-ghost', width: 72, height: 72, child, pivot_point: new Graphene.Point({x: 0.5, y: 0.5})});
+        this.ghost.grip = {x: 36, y: 36};
         this.actor.add_child(this.ghost);
         return this.ghost;
+    }
+
+    /** Hebt das Fenster von seiner Fläche ab: seine Vorschau hängt an der gegriffenen Stelle an der Maus. */
+    _liftWindow({window, plate, x, y}) {
+        const origin = plate?.windows.get_children().find(clone => clone.window === window);
+        const {x: left, y: top, w, h} = origin ? this._bounds(origin) : {};
+        if (!(w > 0 && h > 0))
+            return false;
+        this._dropGhost();
+        // Schräg stehende Flächen sind nur in der Breite gestaucht, darum gibt die Höhe die Größe vor
+        const width = origin.width * h / origin.height;
+        this.ghost = new Clutter.Clone({source: origin.source, width, height: h, opacity: 210});
+        this.ghost.grip = {x: (x - left) / w * width, y: y - top};
+        this.actor.add_child(this.ghost);
+        this.lifted = window;
+        origin.opacity = 0;
+        return true;
+    }
+
+    /** Zeigt das abgehobene Fenster wieder auf seiner Fläche. */
+    _putBack() {
+        if (!this.lifted)
+            return;
+        for (const {windows} of this.plates) {
+            for (const clone of windows.get_children()) {
+                if (clone.window === this.lifted)
+                    clone.opacity = 255;
+            }
+        }
+        this.lifted = null;
     }
 
     _dropGhost() {
@@ -1945,6 +2012,7 @@ export class Deck {
         const {ghost} = this;
         this.ghost = null;
         ghost?.destroy();
+        this._putBack();
     }
 
     // ---------- Fenster zuteilen ----------
@@ -2151,7 +2219,7 @@ export class Deck {
         }
         if (this.drag) {
             Object.assign(this.drag, {x, y});
-            this.ghost?.set_position(x - 36, y - 36);
+            this.ghost?.set_position(x - this.ghost.grip.x, y - this.ghost.grip.y);
             const over = press.sort ? -1 : this.plates.findIndex(({actor}) => {
                 const {x: left, y: top, w, h} = this._bounds(actor);
                 return actor.visible && x > left && x < left + w && y > top - 24 && y < top + h + 16;
@@ -2225,7 +2293,7 @@ export class Deck {
         const {x, y, w, h} = this._bounds(slot.face);
         this.slotMark.set_position(Math.round(slot.after ? x + w + 1 : x - 5), Math.round(y));
         this.slotMark.set_size(4, Math.round(h));
-        this.hint.text = 'Loslassen sortiert hier ein';
+        this.hint.text = _('Release to place it here');
     }
 
     _addSlotMark() {
@@ -2257,7 +2325,8 @@ export class Deck {
             this.row = 'apps';
         }
         this.drag = {window: press.tile ? null : press.window, x: press.x, y: press.y, over: null};
-        this._ghost(app?.create_icon_texture(48) ?? new St.Icon({icon_name: 'window-symbolic', icon_size: 48}));
+        if (!this.drag.window || !this._liftWindow(press))
+            this._ghost(app?.create_icon_texture(48) ?? new St.Icon({icon_name: 'window-symbolic', icon_size: 48}));
         this._mark();
     }
 
@@ -2279,6 +2348,7 @@ export class Deck {
             if (drag.over !== null) {
                 if (drag.window) {
                     drag.window.change_workspace_by_index(drag.over, false);
+                    this._fillPlates(); // sofort, sonst blitzt das Fenster kurz am alten Platz auf
                     this._refillSoon();
                 } else {
                     const from = {x: drag.x, y: drag.y};

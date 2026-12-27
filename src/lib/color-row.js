@@ -3,6 +3,7 @@ import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gtk from 'gi://Gtk';
 import {forgetColor, saveColor, savedColors} from './groups.js';
+import {_, fill} from './i18n.js';
 import {FOLDER_COLORS} from './style.js';
 
 const styled = new Set();
@@ -22,7 +23,7 @@ function styleClass(color) {
 /** current: jetzige Farbe, leer für keine. changed(Farbe): nach einer Auswahl. */
 export function colorRow(window, settings, current, changed) {
     const box = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 6, margin_top: 10, margin_bottom: 10, margin_start: 12, margin_end: 12});
-    box.append(new Gtk.Label({label: 'Hintergrundfarbe', xalign: 0}));
+    box.append(new Gtk.Label({label: _('Background color'), xalign: 0}));
     const list = new Gtk.FlowBox({selection_mode: Gtk.SelectionMode.NONE, min_children_per_line: 7, max_children_per_line: 12, column_spacing: 2, row_spacing: 4});
     box.append(list);
 
@@ -33,15 +34,15 @@ export function colorRow(window, settings, current, changed) {
             widget.icon_name = here ? 'object-select-symbolic' : 'edit-clear-symbolic';
         if (color)
             widget.add_css_class(styleClass(color));
-        widget.update_property([Gtk.AccessibleProperty.LABEL], [here ? `${name}, ausgewählt` : name]);
+        widget.update_property([Gtk.AccessibleProperty.LABEL], [here ? fill(_('{name}, selected'), {name}) : name]);
         widget.connect('clicked', () => here || changed(color));
         list.append(widget);
         return widget;
     };
-    swatch('Keine Farbe', '');
+    swatch(_('No color'), '');
     FOLDER_COLORS.forEach(([name, color]) => swatch(name, color));
     for (const color of savedColors(settings)) {
-        const widget = swatch(`Eigene Farbe ${color}, Rechtsklick entfernt sie aus der Auswahl`, color);
+        const widget = swatch(fill(_('Custom color {color}, right-click removes it from the selection'), {color}), color);
         const right = new Gtk.GestureClick({button: Gdk.BUTTON_SECONDARY});
         right.connect('released', () => {
             forgetColor(settings, color);
@@ -50,11 +51,11 @@ export function colorRow(window, settings, current, changed) {
         widget.add_controller(right);
     }
 
-    const add = new Gtk.Button({icon_name: 'list-add-symbolic', tooltip_text: 'Eigene Farbe wählen und merken', css_classes: ['circular'], valign: Gtk.Align.CENTER});
+    const add = new Gtk.Button({icon_name: 'list-add-symbolic', tooltip_text: _('Choose and remember a custom color'), css_classes: ['circular'], valign: Gtk.Align.CENTER});
     add.connect('clicked', () => {
         const start = new Gdk.RGBA();
         start.parse(current || FOLDER_COLORS[5][1]);
-        new Gtk.ColorDialog({title: 'Hintergrundfarbe des Ordners', with_alpha: false}).choose_rgba(window, start, null, (dialog, result) => {
+        new Gtk.ColorDialog({title: _('Background color of the folder'), with_alpha: false}).choose_rgba(window, start, null, (dialog, result) => {
             let rgba;
             try {
                 rgba = dialog.choose_rgba_finish(result);
@@ -67,5 +68,5 @@ export function colorRow(window, settings, current, changed) {
         });
     });
     list.append(add);
-    return new Adw.PreferencesRow({title: 'Hintergrundfarbe', child: box, activatable: false});
+    return new Adw.PreferencesRow({title: _('Background color'), child: box, activatable: false});
 }

@@ -1,8 +1,10 @@
 {
   "uuid": "launch-deck@andi.local",
   "name": "Launch Deck",
-  "description": "Startmenü auf der Windows-Taste: oben die Arbeitsflächen, unten die Programme in Gruppen. Eine Leitung zeigt, wo das gewählte Programm aufgeht.",
+  "description": "A start menu on the Windows key: workspaces at the top, apps in groups below. A line shows where the selected app will open. Available in English, German, French, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Ukrainian, Russian, Turkish, Czech, Swedish, Japanese and Chinese (simplified).",
   "shell-version": ["46", "50"],
   "settings-schema": "org.gnome.shell.extensions.launch-deck",
-  "version-name": "0.1"
+  "version-name": "0.1",
+  "url": "https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck",
+  "gettext-domain": "launch-deck"
 }

@@ -4,16 +4,41 @@
 
 A start menu for GNOME on the Windows key: workspaces at the top, apps in groups below. A line with moving dots shows on which workspace the selected app will open. Your theme, taskbar and apps stay unchanged.
 
-**Compatible with Grid Workspace Mover:** this separate extension lets you move workspaces inside Launch Deck too. It is not required.
+![Launch Deck: five workspaces at the top, apps in groups below, a line connects the selected app with workspace 5](screenshots/launch-deck.png)
 
-**Language:** the interface is currently available in German only.
+**Compatible extensions (both optional):**
+
+- [Grid Workspace Mover](https://github.com/B7ACKM0NST4/gnome-shell-extension-grid-workspace-mover) lets you move workspaces inside Launch Deck too. Version 1.5 or later also moves single windows.
+- **Auto Move Windows** assigns fixed workspaces to apps. Launch Deck opens them there and shows it.
+
+**Available in 15 languages:** English, German, French, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Ukrainian, Russian, Turkish, Czech, Swedish, Japanese and Chinese (simplified).
 
 Tested with GNOME Shell 46 (Ubuntu 24.04, base of Zorin OS 18) and GNOME Shell 50 (Ubuntu 26.04).
 
+## Requirements
+
+GNOME Shell 46 or 50. Installing from source also needs `python3`, `msgfmt` and `glib-compile-schemas` (Debian/Ubuntu: packages `python3`, `gettext` and `libglib2.0-bin`).
+
 ## Installation
 
+**With the ZIP file:** download `launch-deck@andi.local.zip` from the [latest release](https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck/releases/latest), then run in the download folder:
+
 ```bash
-./scripts/install.sh      # without sudo, then log out and back in
+gnome-extensions install --force launch-deck@andi.local.zip
+```
+
+Log out and back in, then enable the extension:
+
+```bash
+gnome-extensions enable launch-deck@andi.local
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck.git
+cd gnome-shell-extension-launch-deck
+./scripts/install.sh      # without sudo, enables Launch Deck; then log out and back in
 ```
 
 ## Controls
@@ -27,7 +52,7 @@ Tested with GNOME Shell 46 (Ubuntu 24.04, base of Zorin OS 18) and GNOME Shell 5
 | `Ctrl`+click | select individual apps, also across groups |
 | `Shift`+click | select all apps from the last clicked one to this one, within a group |
 | `Ctrl`+`Shift`+click | add another range to the selection |
-| `Enter`, "Öffnen", click a selected app | open the whole selection on the selected workspace; dragging onto a workspace works too |
+| `Enter`, "Open", click a selected app | open the whole selection on the selected workspace; dragging onto a workspace works too |
 | Right-click an app | move it, or the whole selection, to another folder |
 | Eye at the top right | show or hide the search bar; typing still searches |
 | Click a workspace, `1` to `9` | choose the target |
@@ -46,22 +71,26 @@ If "Auto Move Windows" assigns a fixed workspace to an app, the app always opens
 gnome-extensions prefs launch-deck@andi.local
 ```
 
-- **Allgemein (General):** line, dots, workspace numbers, curvature, transparency at the sides, size, search and scrolling
+- **General:** line, dots, workspace numbers, curvature, transparency at the sides, size, search and scrolling
 - **Animation:** animations for opening and launching, each with its own controls
-- **Farben (Colors)** and **Gruppen (Groups):** current values and profiles you can save and load
-- **Erweiterungen (Extensions):** turn compatible extensions on and off
+- **Colors** and **Groups:** current values and profiles you can save and load
+- **Extensions:** lists the compatible extensions
 - **Info:** version, developer, links and compatible extensions
 
 ## Custom animations
 
-In the settings under "Animation", tab "Eigene", click "Anlegen". This creates a commented template in `~/.local/share/launch-deck/animations/`. Every file there gets its own tab. Check files from other people first: they run with your permissions.
+In the settings under "Animation", tab "Custom", click "Create". This creates a commented template in `~/.local/share/launch-deck/animations/`. Every file there gets its own tab. Check files from other people first: they run with your permissions.
 
 ## Uninstall
 
+In the project folder:
+
 ```bash
-./scripts/uninstall.sh                  # keeps your settings
-./scripts/uninstall.sh --einstellungen  # also deletes colors and groups
+./scripts/uninstall.sh             # keeps your settings
+./scripts/uninstall.sh --settings  # also deletes colors and groups
 ```
+
+Without the project folder: `gnome-extensions uninstall launch-deck@andi.local`
 
 ## Project structure
 
@@ -74,9 +103,17 @@ In the settings under "Animation", tab "Eigene", click "Anlegen". This creates a
 │   ├── lib/                 Start menu, groups, profiles, settings pages
 │   │   └── animations/          Built-in animations and the template
 │   └── schemas/             Setting keys, ranges and defaults
-├── scripts/             Build, install and uninstall
+├── po/                  Translations (source files)
+├── scripts/             Build, install, uninstall and update translations
+├── screenshots/         Images for this page
 └── LICENSE
 ```
+
+## Translations
+
+Launch Deck uses the system language and falls back to English. The translations were created with AI and have not been reviewed by native speakers yet.
+
+To add a language, run `msginit -i po/launch-deck.pot -l <code> -o po/<code>.po`, translate the texts, add the code to `po/LINGUAS` and run `./scripts/build.sh`. After changing texts in the code, run `./scripts/update-translations.sh`.
 
 ## License
 

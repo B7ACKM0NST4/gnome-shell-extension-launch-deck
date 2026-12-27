@@ -2,6 +2,7 @@
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gtk from 'gi://Gtk';
+import {_, fill} from './i18n.js';
 import {ProfileList, addTabs} from './profile-list.js';
 import {colorProfiles} from './profiles.js';
 import * as Style from './style.js';
@@ -12,12 +13,13 @@ const toRgba = hex => {
     return color;
 };
 const toHex = color => `#${[color.red, color.green, color.blue].map(c => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`;
+const decimal = value => value.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1});
 
 export class ColorsPage {
     constructor(window, settings) {
-        this.page = new Adw.PreferencesPage({title: 'Farben', icon_name: 'applications-graphics-symbolic'});
-        const group = new Adw.PreferencesGroup({title: 'Aktuelle Farben', description: 'Gelten nur für das Launch Deck und wirken sofort.'});
-        const reset = new Gtk.Button({label: 'Standardfarben', valign: Gtk.Align.CENTER});
+        this.page = new Adw.PreferencesPage({title: _('Colors'), icon_name: 'applications-graphics-symbolic'});
+        const group = new Adw.PreferencesGroup({title: _('Current colors'), description: _('Only apply to Launch Deck and take effect immediately.')});
+        const reset = new Gtk.Button({label: _('Default colors'), valign: Gtk.Align.CENTER});
         reset.connect('clicked', () => {
             Object.keys(Style.COLORS).forEach(name => settings.reset(`color-${name}`));
             changed();
@@ -27,7 +29,7 @@ export class ColorsPage {
             colorProfiles.keep(settings);
             profiles.show();
         };
-        const warning = new Adw.ActionRow({title: 'Schlecht lesbar', icon_name: 'dialog-warning-symbolic'});
+        const warning = new Adw.ActionRow({title: _('Hard to read'), icon_name: 'dialog-warning-symbolic'});
         const buttons = {};
         const sync = () => {
             const now = Style.colors(settings);
@@ -37,7 +39,7 @@ export class ColorsPage {
             }
             const {label, value} = Style.weakestContrast(now);
             warning.visible = value < 4.5;
-            warning.subtitle = `${label}: Kontrast ${value.toFixed(1).replace('.', ',')}, empfohlen sind mindestens 4,5.`;
+            warning.subtitle = fill(_('{pair}: contrast {value}, at least {minimum} is recommended.'), {pair: label, value: decimal(value), minimum: decimal(4.5)});
         };
         for (const [name, title] of Object.entries(Style.COLORS)) {
             const button = new Gtk.ColorDialogButton({dialog: new Gtk.ColorDialog({title, with_alpha: false}), rgba: toRgba(Style.colors(settings)[name]), valign: Gtk.Align.CENTER});
@@ -57,8 +59,8 @@ export class ColorsPage {
         group.add(warning);
         sync();
         const profiles = new ProfileList(window, settings, colorProfiles, {
-            title: 'Farbprofile', description: 'Speichert alle Farben unter einem Namen. In eigenen Profilen wird jede Änderung sofort mitgespeichert.', loaded: sync,
+            title: _('Color profiles'), description: _('Saves all colors under one name. In your own profiles, every change is saved immediately.'), loaded: sync,
         });
-        addTabs(this.page, [['Aktuelle Farben', [group]], ['Farbprofile', [profiles.group]]]);
+        addTabs(this.page, [[_('Current colors'), [group]], [_('Color profiles'), [profiles.group]]]);
     }
 }

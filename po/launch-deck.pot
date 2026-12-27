@@ -1,0 +1,830 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the launch-deck package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid "Launch Deck paused"
+msgstr ""
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+
+msgid "Click on a workspace"
+msgstr ""
+
+msgid "When clicking selects, a double-click switches."
+msgstr ""
+
+msgid "Select as target"
+msgstr ""
+
+msgid "Switch right away"
+msgstr ""
+
+msgid "After clicking an app"
+msgstr ""
+
+msgid "Shift+Enter reverses this once."
+msgstr ""
+
+msgid "Go to workspace"
+msgstr ""
+
+msgid "Stay in Launch Deck"
+msgstr ""
+
+msgid "Search bar and line"
+msgstr ""
+
+msgid "Offset: bar further up, line visible below it"
+msgstr ""
+
+msgid "Offset"
+msgstr ""
+
+msgid "Same height"
+msgstr ""
+
+msgid "App size"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Path near the apps"
+msgstr ""
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr ""
+
+msgid "Behind"
+msgstr ""
+
+msgid "On top"
+msgstr ""
+
+msgid "Through the gaps"
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Slow"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "The line leads from the selected app to its workspace."
+msgstr ""
+
+msgid "Show line"
+msgstr ""
+
+msgid "Speed of the dots"
+msgstr ""
+
+msgid "In percent, at 0 they stand still"
+msgstr ""
+
+msgid "still"
+msgstr ""
+
+msgid "normal"
+msgstr ""
+
+msgid "fast"
+msgstr ""
+
+msgid "Number of dots"
+msgstr ""
+
+msgid "At 0 only the line remains"
+msgstr ""
+
+msgid "Workspace numbers"
+msgstr ""
+
+msgid "Keep numbers when moving"
+msgstr ""
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr ""
+
+msgid "Reset numbers"
+msgstr ""
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Appearance and controls"
+msgstr ""
+
+msgid "Curvature"
+msgstr ""
+
+msgid "flat"
+msgstr ""
+
+msgid "Transparency at the sides"
+msgstr ""
+
+msgid "Independent of the curvature"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "strong"
+msgstr ""
+
+msgid "Rotate groups endlessly"
+msgstr ""
+
+msgid "After the last group comes the first again, in both directions."
+msgstr ""
+
+msgid "Reverse scroll direction"
+msgstr ""
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr ""
+
+msgid "Show search bar"
+msgstr ""
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+
+msgid "Find related apps"
+msgstr ""
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+
+msgid "Show settings in Launch Deck"
+msgstr ""
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+
+msgid "Folder menu"
+msgstr ""
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+
+msgid "The name (name) is missing."
+msgstr ""
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr ""
+
+msgid "The function frame is missing."
+msgstr ""
+
+msgid "“dauer” is missing in options."
+msgstr ""
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr ""
+
+msgid "{message} (line {line})"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "{name}, selected"
+msgstr ""
+
+msgid "No color"
+msgstr ""
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr ""
+
+msgid "Choose and remember a custom color"
+msgstr ""
+
+msgid "Background color of the folder"
+msgstr ""
+
+msgid "Colors"
+msgstr ""
+
+msgid "Current colors"
+msgstr ""
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr ""
+
+msgid "Default colors"
+msgstr ""
+
+msgid "Hard to read"
+msgstr ""
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr ""
+
+msgid "Color profiles"
+msgstr ""
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+
+msgid "Compatible extensions"
+msgstr ""
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr ""
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+
+msgid "Extensions"
+msgstr ""
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search apps"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Side fade"
+msgstr ""
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Hide search bar"
+msgstr ""
+
+msgid "Stay here"
+msgstr ""
+
+msgid "After the click: {action}"
+msgstr ""
+
+msgid "Settings for the folder {name}"
+msgstr ""
+
+msgid "Drag apps here"
+msgstr ""
+
+msgid "Add to dashboard"
+msgstr ""
+
+msgid "Remove from dashboard"
+msgstr ""
+
+msgid "Move {what} to"
+msgstr ""
+
+msgid "{name} (already here)"
+msgstr ""
+
+msgid "also changes the dashboard"
+msgstr ""
+
+msgid "New folder …"
+msgstr ""
+
+msgid "{what}: now in the dashboard"
+msgstr ""
+
+msgid "{what}: no longer in the dashboard"
+msgstr ""
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "Mix custom color …"
+msgstr ""
+
+msgid "Delete folder"
+msgstr ""
+
+msgid "Delete “{name}”?"
+msgstr ""
+
+msgid "The folder is empty."
+msgstr ""
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Folder “{name}” deleted"
+msgstr ""
+
+msgid "Color for “{name}”"
+msgstr ""
+
+msgid "Hue"
+msgstr ""
+
+msgid "Saturation"
+msgstr ""
+
+msgid "Lightness"
+msgstr ""
+
+msgid "Apply and remember color"
+msgstr ""
+
+msgid "{what}: now in “{name}”"
+msgstr ""
+
+msgid "Group name"
+msgstr ""
+
+msgid "Enter saves, Esc cancels"
+msgstr ""
+
+msgid "This group no longer exists."
+msgstr ""
+
+msgid "Workspace {number}"
+msgstr ""
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr ""
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr ""
+
+msgid "Change target: 1–{last}, click switches"
+msgstr ""
+
+msgid "Window"
+msgstr ""
+
+msgid "move to"
+msgstr ""
+
+msgid "open on"
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
+msgid "to"
+msgstr ""
+
+msgid "No app found"
+msgstr ""
+
+msgid "Empty folder"
+msgstr ""
+
+msgid "already running on"
+msgstr ""
+
+msgid "running, jump to"
+msgstr ""
+
+msgid "bring to"
+msgstr ""
+
+msgid "sort into"
+msgstr ""
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr ""
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{app} could not be started: {message}"
+msgstr ""
+
+msgid "Release to place it here"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Unsorted"
+msgstr ""
+
+msgid "Contact & Office"
+msgstr ""
+
+msgid "Media & Games"
+msgstr ""
+
+msgid "Develop & Design"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "The group needs a name."
+msgstr ""
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr ""
+
+msgid "“{name}” already exists."
+msgstr ""
+
+msgid "Groups"
+msgstr ""
+
+msgid "App groups"
+msgstr ""
+
+msgid "Expand to rename and sort."
+msgstr ""
+
+msgid "Add favorites"
+msgstr ""
+
+msgid "Group profiles"
+msgstr ""
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+
+msgid "Sync favorites with the dashboard"
+msgstr ""
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+
+msgid "Current groups"
+msgstr ""
+
+msgid "hidden"
+msgstr ""
+
+msgid "Show {name}"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Delete group"
+msgstr ""
+
+msgid "Its apps go to “Unsorted”."
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr ""
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr ""
+
+msgid "Folder name"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Version {version}"
+msgstr ""
+
+msgid "Developer"
+msgstr ""
+
+msgid "When opening"
+msgstr ""
+
+msgid "This is how the apps appear."
+msgstr ""
+
+msgid "When launching an app"
+msgstr ""
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr ""
+
+msgid "Animation"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "No animation"
+msgstr ""
+
+msgid "Wait for the animation before switching"
+msgstr ""
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr ""
+
+msgid "Use this animation"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Custom animations"
+msgstr ""
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+
+msgid "New animation"
+msgstr ""
+
+msgid "Creates a commented template and opens it"
+msgstr ""
+
+msgid "Animations folder"
+msgstr ""
+
+msgid "Animations from other people go here too"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "{file} does not work"
+msgstr ""
+
+msgid "Save as …"
+msgstr ""
+
+msgid "Loaded, then changed and not saved yet"
+msgstr ""
+
+msgid "Loaded"
+msgstr ""
+
+msgid "Template"
+msgstr ""
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Load"
+msgstr ""
+
+msgid "Load “{name}”?"
+msgstr ""
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr ""
+
+msgid "Delete profile “{name}”?"
+msgstr ""
+
+msgid "“Default” will be loaded afterwards."
+msgstr ""
+
+msgid "The current state stays unchanged."
+msgstr ""
+
+msgid "Profile “{name}” saved"
+msgstr ""
+
+msgid "Profile name"
+msgstr ""
+
+msgid "Save as a new profile"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Empty"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Tiles and surfaces"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "Accent and line"
+msgstr ""
+
+msgid "Dots on the line"
+msgstr ""
+
+msgid "Fixed workspace notice"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Muted text"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Teal"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Purple"
+msgstr ""
+
+msgid "Pink"
+msgstr ""
+
+msgid "Brown"
+msgstr ""
+
+msgid "Gray"
+msgstr ""
+
+msgid "Text on tiles"
+msgstr ""
+
+msgid "Text on the background"
+msgstr ""
+
+msgid "Muted text on surfaces"
+msgstr ""
+
+msgid "Muted text on the background"
+msgstr ""
+
+msgid "Text on the accent color"
+msgstr ""
+
+msgid "Icon flies to the workspace"
+msgstr ""
+
+msgid "Icon flight"
+msgstr ""
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "In milliseconds, less is faster"
+msgstr ""
+
+msgid "slow"
+msgstr ""
+
+msgid "Flip up"
+msgstr ""
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr ""
+
+msgid "In milliseconds"
+msgstr ""
+
+msgid "short"
+msgstr ""
+
+msgid "long"
+msgstr ""
+
+msgid "Shuffle"
+msgstr ""
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr ""
+
+msgid "Spread"
+msgstr ""
+
+msgid "How far the apps fly around"
+msgstr ""
+
+msgid "a little"
+msgstr ""
+
+msgid "whole screen"
+msgstr ""
+
+msgid "Rotation"
+msgstr ""
+
+msgid "How much they turn while flying"
+msgstr ""
+
+msgid "wild"
+msgstr ""

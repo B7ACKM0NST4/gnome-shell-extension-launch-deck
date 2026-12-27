@@ -7,28 +7,29 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 import {ColorsPage} from './lib/colors-page.js';
 import {CompanionsPage} from './lib/companions-page.js';
 import {GroupsPage} from './lib/groups-page.js';
+import {_} from './lib/i18n.js';
 import {InfoPage} from './lib/info-page.js';
 import {MotionPage} from './lib/motion-page.js';
 import * as Style from './lib/style.js';
 
 const {DEFAULT} = Gio.SettingsBindFlags;
 const CHOICES = [
-    ['click', 'Klick auf eine Fläche', 'Beim Wählen wechselt der Doppelklick.', {ziel: 'Als Ziel wählen', wechseln: 'Direkt wechseln'}],
-    ['after-launch', 'Nach dem Klick auf ein Programm', 'Umschalt+Enter kehrt das einmalig um.', {wechseln: 'Zur Fläche wechseln', bleiben: 'Im Launch Deck bleiben'}],
-    ['line', 'Suchleiste und Leitung', 'Versetzt: Leiste weiter oben, Leitung sichtbar darunter', {versetzt: 'Versetzt', dahinter: 'Auf einer Höhe'}],
-    ['size', 'Größe der Programme', '', {klein: 'Klein', mittel: 'Mittel', gross: 'Groß'}],
+    ['click', _('Click on a workspace'), _('When clicking selects, a double-click switches.'), {ziel: _('Select as target'), wechseln: _('Switch right away')}],
+    ['after-launch', _('After clicking an app'), _('Shift+Enter reverses this once.'), {wechseln: _('Go to workspace'), bleiben: _('Stay in Launch Deck')}],
+    ['line', _('Search bar and line'), _('Offset: bar further up, line visible below it'), {versetzt: _('Offset'), dahinter: _('Same height')}],
+    ['size', _('App size'), '', {klein: _('Small'), mittel: _('Medium'), gross: _('Large')}],
 ];
 const PATH = [
-    ['line-path', 'Verlauf bei den Programmen', '„In den Lücken“ führt die Leitung zwischen den Programmen hindurch.', {hinten: 'Dahinter', oben: 'Darüber', luecken: 'In den Lücken'}],
+    ['line-path', _('Path near the apps'), _('“Through the gaps” runs the line between the apps.'), {hinten: _('Behind'), oben: _('On top'), luecken: _('Through the gaps')}],
 ];
 const MOTION = [
-    ['animation', 'Tempo', '„Aus“ schaltet alle Animationen ab, auch die unten ausgewählten.', {aus: 'Aus', schnell: 'Schnell', normal: 'Normal', langsam: 'Langsam'}],
+    ['animation', _('Speed'), _('“Off” turns off all animations, including those selected below.'), {aus: _('Off'), schnell: _('Fast'), normal: _('Normal'), langsam: _('Slow')}],
 ];
 
 export default class LaunchDeckPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
-        window.set_default_size(960, 780); // schmaler rutscht die Leiste mit den sechs Tabs nach unten
+        window.set_default_size(1040, 780); // schmaler rutscht die Leiste mit den sechs Tabs nach unten
         window.add(this._general(settings));
         const slider = ({changed, ...options}) => {
             const {row, scale} = this._slider(options);
@@ -38,7 +39,7 @@ export default class LaunchDeckPreferences extends ExtensionPreferences {
         window.add(new MotionPage(window, settings, {tempo: this._choices(settings, MOTION)[0], slider}).page);
         window.add(new ColorsPage(window, settings).page);
         window.add(new GroupsPage(window, settings).page);
-        window.add(new CompanionsPage(window).page);
+        window.add(new CompanionsPage().page);
         window.add(new InfoPage(window, this).page);
     }
 
@@ -63,54 +64,54 @@ export default class LaunchDeckPreferences extends ExtensionPreferences {
     }
 
     _general(settings) {
-        const page = new Adw.PreferencesPage({title: 'Allgemein', icon_name: 'preferences-system-symbolic'});
-        const pulse = new Adw.PreferencesGroup({title: 'Leitung', description: 'Die Leitung zeigt vom gewählten Programm auf seine Arbeitsfläche.'});
-        const line = new Adw.SwitchRow({title: 'Leitung anzeigen'});
+        const page = new Adw.PreferencesPage({title: _('General'), icon_name: 'preferences-system-symbolic'});
+        const pulse = new Adw.PreferencesGroup({title: _('Line'), description: _('The line leads from the selected app to its workspace.')});
+        const line = new Adw.SwitchRow({title: _('Show line')});
         settings.bind('show-line', line, 'active', DEFAULT);
         pulse.add(line);
         const [path] = this._choices(settings, PATH);
         pulse.add(path);
-        const speed = this._scale(settings, 'pulse-speed', 'Tempo der Punkte', 'In Prozent, bei 0 stehen sie still', 300, 5, [[0, 'still'], [100, 'normal'], [300, 'schnell']]);
+        const speed = this._scale(settings, 'pulse-speed', _('Speed of the dots'), _('In percent, at 0 they stand still'), 300, 5, [[0, _('still')], [100, _('normal')], [300, _('fast')]]);
         pulse.add(speed);
-        const dots = new Adw.SpinRow({title: 'Anzahl der Punkte', subtitle: 'Bei 0 bleibt nur die Linie', adjustment: new Gtk.Adjustment({lower: 0, upper: 30, step_increment: 1, page_increment: 5})});
+        const dots = new Adw.SpinRow({title: _('Number of dots'), subtitle: _('At 0 only the line remains'), adjustment: new Gtk.Adjustment({lower: 0, upper: 30, step_increment: 1, page_increment: 5})});
         settings.bind('pulse-dots', dots, 'value', DEFAULT);
         pulse.add(dots);
         for (const row of [path, speed, dots])
             line.bind_property('active', row, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
         page.add(pulse);
 
-        const numbers = new Adw.PreferencesGroup({title: 'Nummern der Arbeitsflächen'});
-        const keep = new Adw.SwitchRow({title: 'Nummern beim Verschieben behalten', subtitle: 'Aus: Die Flächen heißen der Reihe nach immer 1 bis x.'});
+        const numbers = new Adw.PreferencesGroup({title: _('Workspace numbers')});
+        const keep = new Adw.SwitchRow({title: _('Keep numbers when moving'), subtitle: _('Off: workspaces are always numbered 1 to x in order.')});
         settings.bind('keep-numbers', keep, 'active', DEFAULT);
         numbers.add(keep);
-        const renumber = new Adw.ActionRow({title: 'Nummern zurücksetzen', subtitle: 'Die Flächen bleiben, wo sie sind, und zählen wieder von 1 bis x.'});
-        const reset = new Gtk.Button({label: 'Zurücksetzen', valign: Gtk.Align.CENTER});
+        const renumber = new Adw.ActionRow({title: _('Reset numbers'), subtitle: _('The workspaces stay where they are and count from 1 to x again.')});
+        const reset = new Gtk.Button({label: _('Reset'), valign: Gtk.Align.CENTER});
         reset.connect('clicked', () => settings.reset('workspace-numbers'));
         renumber.add_suffix(reset);
         numbers.add(renumber);
         keep.bind_property('active', renumber, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
         page.add(numbers);
 
-        const look = new Adw.PreferencesGroup({title: 'Darstellung und Bedienung'});
-        look.add(this._scale(settings, 'curve', 'Krümmung', '', Style.CURVE_MAX, 1, [[0, 'flach'], [50, null], [100, null], [Style.CURVE_MAX, '180°']]));
-        look.add(this._scale(settings, 'side-fade', 'Transparenz an den Seiten', 'Unabhängig von der Krümmung', 100, 1, [[0, 'keine'], [100, 'stark']]));
+        const look = new Adw.PreferencesGroup({title: _('Appearance and controls')});
+        look.add(this._scale(settings, 'curve', _('Curvature'), '', Style.CURVE_MAX, 1, [[0, _('flat')], [50, null], [100, null], [Style.CURVE_MAX, '180°']]));
+        look.add(this._scale(settings, 'side-fade', _('Transparency at the sides'), _('Independent of the curvature'), 100, 1, [[0, _('none')], [100, _('strong')]]));
         this._choices(settings, CHOICES).forEach(row => look.add(row));
-        const loop = new Adw.SwitchRow({title: 'Gruppen endlos drehen', subtitle: 'Nach der letzten Gruppe kommt wieder die erste, in beide Richtungen.'});
+        const loop = new Adw.SwitchRow({title: _('Rotate groups endlessly'), subtitle: _('After the last group comes the first again, in both directions.')});
         settings.bind('loop', loop, 'active', DEFAULT);
         look.add(loop);
-        const scroll = new Adw.SwitchRow({title: 'Scrollrichtung umkehren', subtitle: 'Gilt für das Mausrad über den Programmen und den Arbeitsflächen.'});
+        const scroll = new Adw.SwitchRow({title: _('Reverse scroll direction'), subtitle: _('Applies to the mouse wheel over the apps and the workspaces.')});
         settings.bind('reverse-scroll', scroll, 'active', DEFAULT);
         look.add(scroll);
-        const search = new Adw.SwitchRow({title: 'Suchleiste anzeigen', subtitle: 'Ausgeblendet erscheint sie nur beim Suchen, Umbenennen und Auswählen. Geht auch mit dem Auge oben rechts.'});
+        const search = new Adw.SwitchRow({title: _('Show search bar'), subtitle: _('When hidden, it only appears while searching, renaming and selecting. The eye at the top right does the same.')});
         settings.bind('show-search', search, 'active', DEFAULT);
         look.add(search);
-        const related = new Adw.SwitchRow({title: 'Verwandte Programme finden', subtitle: 'Die Suche beachtet auch die Suchbegriffe der Programme: „Discord“ findet Vesktop. Aus: Nur der Name zählt.'});
+        const related = new Adw.SwitchRow({title: _('Find related apps'), subtitle: _('The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: only the name counts.')});
         settings.bind('search-keywords', related, 'active', DEFAULT);
         look.add(related);
-        const controls = new Adw.SwitchRow({title: 'Einstellungen im Launch Deck anzeigen', subtitle: 'Regler und Auswahl unten, Zahnräder an den Ordnern; der Schalter dafür bleibt immer sichtbar.'});
+        const controls = new Adw.SwitchRow({title: _('Show settings in Launch Deck'), subtitle: _('Sliders and options at the bottom, gears on the folders; the switch for this always stays visible.')});
         settings.bind('show-controls', controls, 'active', DEFAULT);
         look.add(controls);
-        const menu = new Adw.SwitchRow({title: 'Ordnermenü', subtitle: 'Rechtsklick auf ein Programm verschiebt es in einen anderen Ordner oder fügt es zum Dashboard hinzu.'});
+        const menu = new Adw.SwitchRow({title: _('Folder menu'), subtitle: _('Right-clicking an app moves it to another folder or adds it to the dashboard.')});
         settings.bind('app-menu', menu, 'active', DEFAULT);
         look.add(menu);
         page.add(look);

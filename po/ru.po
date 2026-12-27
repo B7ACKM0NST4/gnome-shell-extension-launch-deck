@@ -1,0 +1,849 @@
+# Russian translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck приостановлен"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD использует клавишу Windows для собственного стартового меню. "
+"Отключите его там и войдите в систему заново."
+
+msgid "Click on a workspace"
+msgstr "Щелчок по рабочему пространству"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "Если щелчок выбирает, двойной щелчок переключает."
+
+msgid "Select as target"
+msgstr "Выбрать как цель"
+
+msgid "Switch right away"
+msgstr "Переключить сразу"
+
+msgid "After clicking an app"
+msgstr "После щелчка по приложению"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter однократно меняет это на обратное."
+
+msgid "Go to workspace"
+msgstr "Перейти к пространству"
+
+msgid "Stay in Launch Deck"
+msgstr "Остаться в Launch Deck"
+
+msgid "Search bar and line"
+msgstr "Строка поиска и линия"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Со сдвигом: строка выше, линия видна под ней"
+
+msgid "Offset"
+msgstr "Со сдвигом"
+
+msgid "Same height"
+msgstr "На одной высоте"
+
+msgid "App size"
+msgstr "Размер приложений"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Large"
+msgstr "Большой"
+
+msgid "Path near the apps"
+msgstr "Путь возле приложений"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "«В промежутках» проводит линию между приложениями."
+
+msgid "Behind"
+msgstr "Позади"
+
+msgid "On top"
+msgstr "Поверх"
+
+msgid "Through the gaps"
+msgstr "В промежутках"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "«Выключено» отключает все анимации, включая выбранные ниже."
+
+msgid "Off"
+msgstr "Выключено"
+
+msgid "Fast"
+msgstr "Быстро"
+
+msgid "Normal"
+msgstr "Обычно"
+
+msgid "Slow"
+msgstr "Медленно"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Line"
+msgstr "Линия"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "Линия ведёт от выбранного приложения к его рабочему пространству."
+
+msgid "Show line"
+msgstr "Показывать линию"
+
+msgid "Speed of the dots"
+msgstr "Скорость точек"
+
+msgid "In percent, at 0 they stand still"
+msgstr "В процентах, при 0 они неподвижны"
+
+msgid "still"
+msgstr "стоят"
+
+msgid "normal"
+msgstr "обычно"
+
+msgid "fast"
+msgstr "быстро"
+
+msgid "Number of dots"
+msgstr "Количество точек"
+
+msgid "At 0 only the line remains"
+msgstr "При 0 остаётся только линия"
+
+msgid "Workspace numbers"
+msgstr "Номера рабочих пространств"
+
+msgid "Keep numbers when moving"
+msgstr "Сохранять номера при перемещении"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Выключено: пространства всегда нумеруются по порядку от 1 до x."
+
+msgid "Reset numbers"
+msgstr "Сбросить номера"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "Пространства остаются на своих местах и снова нумеруются от 1 до x."
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Appearance and controls"
+msgstr "Внешний вид и управление"
+
+msgid "Curvature"
+msgstr "Кривизна"
+
+msgid "flat"
+msgstr "плоско"
+
+msgid "Transparency at the sides"
+msgstr "Прозрачность по бокам"
+
+msgid "Independent of the curvature"
+msgstr "Не зависит от кривизны"
+
+msgid "none"
+msgstr "нет"
+
+msgid "strong"
+msgstr "сильная"
+
+msgid "Rotate groups endlessly"
+msgstr "Вращать группы бесконечно"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "После последней группы снова идёт первая, в обоих направлениях."
+
+msgid "Reverse scroll direction"
+msgstr "Обратить направление прокрутки"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "Действует для колеса мыши над приложениями и рабочими пространствами."
+
+msgid "Show search bar"
+msgstr "Показывать строку поиска"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Если строка скрыта, она появляется только при поиске, переименовании и "
+"выборе. То же самое делает глаз вверху справа."
+
+msgid "Find related apps"
+msgstr "Находить связанные приложения"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"Поиск учитывает и ключевые слова приложений: «Discord» находит Vesktop. "
+"Выключено: учитывается только название."
+
+msgid "Show settings in Launch Deck"
+msgstr "Показывать настройки в Launch Deck"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Ползунки и параметры внизу, шестерёнки у папок; переключатель для этого "
+"виден всегда."
+
+msgid "Folder menu"
+msgstr "Меню папок"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Щелчок правой кнопкой по приложению перемещает его в другую папку или "
+"добавляет в Dash."
+
+msgid "The name (name) is missing."
+msgstr "Отсутствует название (name)."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when должно быть «oeffnen» или «starten»."
+
+msgid "The function frame is missing."
+msgstr "Отсутствует функция frame."
+
+msgid "“dauer” is missing in options."
+msgstr "В options отсутствует «dauer»."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "Параметру «{name}» нужны key, name, min, max и value."
+
+msgid "{message} (line {line})"
+msgstr "{message} (строка {line})"
+
+msgid "Background color"
+msgstr "Цвет фона"
+
+msgid "{name}, selected"
+msgstr "{name}, выбран"
+
+msgid "No color"
+msgstr "Без цвета"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Свой цвет {color}, щелчок правой кнопкой убирает его из выбора"
+
+msgid "Choose and remember a custom color"
+msgstr "Выбрать и запомнить свой цвет"
+
+msgid "Background color of the folder"
+msgstr "Цвет фона папки"
+
+msgid "Colors"
+msgstr "Цвета"
+
+msgid "Current colors"
+msgstr "Текущие цвета"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Относятся только к Launch Deck и действуют сразу."
+
+msgid "Default colors"
+msgstr "Цвета по умолчанию"
+
+msgid "Hard to read"
+msgstr "Плохо читается"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: контраст {value}, рекомендуется не менее {minimum}."
+
+msgid "Color profiles"
+msgstr "Цветовые профили"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Сохраняет все цвета под одним названием. В ваших собственных профилях каждое "
+"изменение сохраняется сразу."
+
+msgid "Compatible extensions"
+msgstr "Совместимые расширения"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr ""
+"Перемещает рабочие пространства перетаскиванием, в том числе в Launch Deck. "
+"Необязательно."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Закрепляет приложения за рабочими пространствами. Launch Deck открывает их "
+"там и показывает это. Необязательно."
+
+msgid "Extensions"
+msgstr "Расширения"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Эти расширения дополняют Launch Deck. Они устанавливаются отдельно."
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search apps"
+msgstr "Искать приложения"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Side fade"
+msgstr "Прозрачность боков"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Щёлкните приложение правой кнопкой: переместить или добавить в Dash"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Hide search bar"
+msgstr "Скрыть строку поиска"
+
+msgid "Stay here"
+msgstr "Остаться здесь"
+
+msgid "After the click: {action}"
+msgstr "После щелчка: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "Настройки папки {name}"
+
+msgid "Drag apps here"
+msgstr "Перетащите приложения сюда"
+
+msgid "Add to dashboard"
+msgstr "Добавить в Dash"
+
+msgid "Remove from dashboard"
+msgstr "Убрать из Dash"
+
+msgid "Move {what} to"
+msgstr "Переместить в папку: {what}"
+
+msgid "{name} (already here)"
+msgstr "{name} (уже здесь)"
+
+msgid "also changes the dashboard"
+msgstr "изменяет также Dash"
+
+msgid "New folder …"
+msgstr "Новая папка…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: теперь в Dash"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: больше не в Dash"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} приложение"
+msgstr[1] "{count} приложения"
+msgstr[2] "{count} приложений"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Custom color"
+msgstr "Свой цвет"
+
+msgid "Mix custom color …"
+msgstr "Смешать свой цвет…"
+
+msgid "Delete folder"
+msgstr "Удалить папку"
+
+msgid "Delete “{name}”?"
+msgstr "Удалить «{name}»?"
+
+msgid "The folder is empty."
+msgstr "Папка пуста."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "{count} приложение из неё попадёт в «Неотсортированные»."
+msgstr[1] "{count} приложения из неё попадут в «Неотсортированные»."
+msgstr[2] "{count} приложений из неё попадут в «Неотсортированные»."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Folder “{name}” deleted"
+msgstr "Папка «{name}» удалена"
+
+msgid "Color for “{name}”"
+msgstr "Цвет для «{name}»"
+
+msgid "Hue"
+msgstr "Оттенок"
+
+msgid "Saturation"
+msgstr "Насыщенность"
+
+msgid "Lightness"
+msgstr "Яркость"
+
+msgid "Apply and remember color"
+msgstr "Применить и запомнить цвет"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: теперь в «{name}»"
+
+msgid "Group name"
+msgstr "Название группы"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter сохраняет, Esc отменяет"
+
+msgid "This group no longer exists."
+msgstr "Этой группы больше нет."
+
+msgid "Workspace {number}"
+msgstr "Пространство {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter открывает все, Esc снимает выбор"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Сменить цель: 1–{last} или щёлкните пространство"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Сменить цель: 1–{last}, щелчок переключает"
+
+msgid "Window"
+msgstr "Окно"
+
+msgid "move to"
+msgstr "переместить на:"
+
+msgid "open on"
+msgstr "открыть на:"
+
+msgid "Switch"
+msgstr "Перейти"
+
+msgid "to"
+msgstr "на:"
+
+msgid "No app found"
+msgstr "Приложение не найдено"
+
+msgid "Empty folder"
+msgstr "Пустая папка"
+
+msgid "already running on"
+msgstr "уже работает на:"
+
+msgid "running, jump to"
+msgstr "работает, перейти на:"
+
+msgid "bring to"
+msgstr "перенести сюда:"
+
+msgid "sort into"
+msgstr "вставить в:"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "У {app} закреплённое рабочее пространство: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(и ещё {count})"
+msgstr[1] "(и ещё {count})"
+msgstr[2] "(и ещё {count})"
+
+msgid "{app} could not be started: {message}"
+msgstr "Не удалось запустить {app}: {message}"
+
+msgid "Release to place it here"
+msgstr "Отпустите, чтобы вставить здесь"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Unsorted"
+msgstr "Неотсортированные"
+
+msgid "Contact & Office"
+msgstr "Общение и офис"
+
+msgid "Media & Games"
+msgstr "Медиа и игры"
+
+msgid "Develop & Design"
+msgstr "Разработка и дизайн"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "System"
+msgstr "Система"
+
+msgid "New folder"
+msgstr "Новая папка"
+
+msgid "The group needs a name."
+msgstr "Группе нужно название."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "«{name}» — постоянная папка, её название не меняется."
+
+msgid "“{name}” already exists."
+msgstr "«{name}» уже существует."
+
+msgid "Groups"
+msgstr "Группы"
+
+msgid "App groups"
+msgstr "Группы приложений"
+
+msgid "Expand to rename and sort."
+msgstr "Разверните, чтобы переименовать и упорядочить."
+
+msgid "Add favorites"
+msgstr "Добавить избранное"
+
+msgid "Group profiles"
+msgstr "Профили групп"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Сохраняет названия, порядок и приложения всех групп. В ваших собственных "
+"профилях каждое изменение сохраняется сразу. Ваш Dash остаётся без изменений."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Синхронизировать избранное с Dash"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Выключено: то, что вы убираете, перемещаете или сортируете в папке "
+"избранного, не меняется в Dash."
+
+msgid "Current groups"
+msgstr "Текущие группы"
+
+msgid "hidden"
+msgstr "скрыта"
+
+msgid "Show {name}"
+msgstr "Показывать {name}"
+
+msgid "Show"
+msgstr "Показывать"
+
+msgid "Order"
+msgstr "Порядок"
+
+msgid "Move up"
+msgstr "Выше"
+
+msgid "Move down"
+msgstr "Ниже"
+
+msgid "Delete group"
+msgstr "Удалить группу"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "Её приложения попадут в «Неотсортированные»."
+
+msgid "Move"
+msgstr "Переместить"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Убрать также из Dash и поместить в «Неотсортированные»"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Убрать из папки и поместить в «Неотсортированные»"
+
+msgid "Folder name"
+msgstr "Название папки"
+
+msgid "Create"
+msgstr "Создать"
+
+msgid "Info"
+msgstr "Информация"
+
+msgid "Version {version}"
+msgstr "Версия {version}"
+
+msgid "Developer"
+msgstr "Разработчик"
+
+msgid "When opening"
+msgstr "При открытии"
+
+msgid "This is how the apps appear."
+msgstr "Так появляются приложения."
+
+msgid "When launching an app"
+msgstr "При запуске приложения"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Видна, когда Launch Deck остаётся открытым или ждёт анимацию."
+
+msgid "Animation"
+msgstr "Анимация"
+
+msgid "Custom"
+msgstr "Свои"
+
+msgid "No animation"
+msgstr "Без анимации"
+
+msgid "Wait for the animation before switching"
+msgstr "Ждать анимацию перед переключением"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Выключено: «Перейти к пространству» переключает сразу, без анимации."
+
+msgid "Use this animation"
+msgstr "Использовать эту анимацию"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Custom animations"
+msgstr "Свои анимации"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Каждая из них — файл в вашей папке анимаций и получает вверху собственную "
+"вкладку. Сначала проверяйте файлы от других людей: они выполняются с вашими "
+"правами."
+
+msgid "New animation"
+msgstr "Новая анимация"
+
+msgid "Creates a commented template and opens it"
+msgstr "Создаёт шаблон с пояснениями и открывает его"
+
+msgid "Animations folder"
+msgstr "Папка анимаций"
+
+msgid "Animations from other people go here too"
+msgstr "Сюда же помещайте анимации от других людей"
+
+msgid "Reload"
+msgstr "Перечитать"
+
+msgid "{file} does not work"
+msgstr "{file} не работает"
+
+msgid "Save as …"
+msgstr "Сохранить как…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Загружен, затем изменён и ещё не сохранён"
+
+msgid "Loaded"
+msgstr "Загружен"
+
+msgid "Template"
+msgstr "Шаблон"
+
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+msgid "Load"
+msgstr "Загрузить"
+
+msgid "Load “{name}”?"
+msgstr "Загрузить «{name}»?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "Ваши изменения ещё не сохранены ни в одном профиле и будут потеряны."
+
+msgid "Delete profile “{name}”?"
+msgstr "Удалить профиль «{name}»?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "После этого будет загружен профиль «По умолчанию»."
+
+msgid "The current state stays unchanged."
+msgstr "Текущее состояние не изменится."
+
+msgid "Profile “{name}” saved"
+msgstr "Профиль «{name}» сохранён"
+
+msgid "Profile name"
+msgstr "Название профиля"
+
+msgid "Save as a new profile"
+msgstr "Сохранить как новый профиль"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Empty"
+msgstr "Пустой"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Tiles and surfaces"
+msgstr "Плитки и поверхности"
+
+msgid "Border"
+msgstr "Рамка"
+
+msgid "Accent and line"
+msgstr "Акцент и линия"
+
+msgid "Dots on the line"
+msgstr "Точки на линии"
+
+msgid "Fixed workspace notice"
+msgstr "Пометка закреплённого пространства"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Muted text"
+msgstr "Приглушённый текст"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Brown"
+msgstr "Коричневый"
+
+msgid "Gray"
+msgstr "Серый"
+
+msgid "Text on tiles"
+msgstr "Текст на плитках"
+
+msgid "Text on the background"
+msgstr "Текст на фоне"
+
+msgid "Muted text on surfaces"
+msgstr "Приглушённый текст на поверхностях"
+
+msgid "Muted text on the background"
+msgstr "Приглушённый текст на фоне"
+
+msgid "Text on the accent color"
+msgstr "Текст на цвете акцента"
+
+msgid "Icon flies to the workspace"
+msgstr "Значок летит к рабочему пространству"
+
+msgid "Icon flight"
+msgstr "Полёт значка"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "Значок следует по линии от приложения к его рабочему пространству."
+
+msgid "Duration"
+msgstr "Длительность"
+
+msgid "In milliseconds, less is faster"
+msgstr "В миллисекундах, меньше — быстрее"
+
+msgid "slow"
+msgstr "медленно"
+
+msgid "Flip up"
+msgstr "Раскладывание"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "Приложения раскладываются одно за другим, от центра наружу."
+
+msgid "In milliseconds"
+msgstr "В миллисекундах"
+
+msgid "short"
+msgstr "коротко"
+
+msgid "long"
+msgstr "долго"
+
+msgid "Shuffle"
+msgstr "Перемешивание"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "Приложения кружатся по экрану, а затем находят своё место."
+
+msgid "Spread"
+msgstr "Разброс"
+
+msgid "How far the apps fly around"
+msgstr "Как далеко разлетаются приложения"
+
+msgid "a little"
+msgstr "немного"
+
+msgid "whole screen"
+msgstr "весь экран"
+
+msgid "Rotation"
+msgstr "Вращение"
+
+msgid "How much they turn while flying"
+msgstr "Как сильно они при этом вращаются"
+
+msgid "wild"
+msgstr "бешено"

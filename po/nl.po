@@ -1,0 +1,843 @@
+# Dutch translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck gepauzeerd"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD gebruikt de Windows-toets voor zijn eigen startmenu. Schakel dat "
+"daar uit en meld je opnieuw aan."
+
+msgid "Click on a workspace"
+msgstr "Klik op een werkblad"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "Als klikken selecteert, wisselt dubbelklikken."
+
+msgid "Select as target"
+msgstr "Als doel kiezen"
+
+msgid "Switch right away"
+msgstr "Direct wisselen"
+
+msgid "After clicking an app"
+msgstr "Na een klik op een app"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter keert dit eenmalig om."
+
+msgid "Go to workspace"
+msgstr "Naar werkblad gaan"
+
+msgid "Stay in Launch Deck"
+msgstr "In Launch Deck blijven"
+
+msgid "Search bar and line"
+msgstr "Zoekbalk en lijn"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Verschoven: balk hoger, lijn zichtbaar eronder"
+
+msgid "Offset"
+msgstr "Verschoven"
+
+msgid "Same height"
+msgstr "Zelfde hoogte"
+
+msgid "App size"
+msgstr "Grootte van de apps"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Medium"
+msgstr "Middel"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Path near the apps"
+msgstr "Verloop bij de apps"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "‘Door de tussenruimtes’ leidt de lijn tussen de apps door."
+
+msgid "Behind"
+msgstr "Erachter"
+
+msgid "On top"
+msgstr "Erboven"
+
+msgid "Through the gaps"
+msgstr "Door de tussenruimtes"
+
+msgid "Speed"
+msgstr "Snelheid"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "‘Uit’ schakelt alle animaties uit, ook de hieronder gekozen."
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Fast"
+msgstr "Snel"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Slow"
+msgstr "Langzaam"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Line"
+msgstr "Lijn"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "De lijn loopt van de gekozen app naar zijn werkblad."
+
+msgid "Show line"
+msgstr "Lijn tonen"
+
+msgid "Speed of the dots"
+msgstr "Snelheid van de punten"
+
+msgid "In percent, at 0 they stand still"
+msgstr "In procent, bij 0 staan ze stil"
+
+msgid "still"
+msgstr "stil"
+
+msgid "normal"
+msgstr "normaal"
+
+msgid "fast"
+msgstr "snel"
+
+msgid "Number of dots"
+msgstr "Aantal punten"
+
+msgid "At 0 only the line remains"
+msgstr "Bij 0 blijft alleen de lijn"
+
+msgid "Workspace numbers"
+msgstr "Nummers van de werkbladen"
+
+msgid "Keep numbers when moving"
+msgstr "Nummers behouden bij verplaatsen"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Uit: werkbladen zijn altijd op volgorde genummerd van 1 tot x."
+
+msgid "Reset numbers"
+msgstr "Nummers herstellen"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "De werkbladen blijven waar ze zijn en tellen weer van 1 tot x."
+
+msgid "Reset"
+msgstr "Herstellen"
+
+msgid "Appearance and controls"
+msgstr "Weergave en bediening"
+
+msgid "Curvature"
+msgstr "Kromming"
+
+msgid "flat"
+msgstr "vlak"
+
+msgid "Transparency at the sides"
+msgstr "Transparantie aan de zijkanten"
+
+msgid "Independent of the curvature"
+msgstr "Onafhankelijk van de kromming"
+
+msgid "none"
+msgstr "geen"
+
+msgid "strong"
+msgstr "sterk"
+
+msgid "Rotate groups endlessly"
+msgstr "Groepen eindeloos draaien"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "Na de laatste groep komt weer de eerste, in beide richtingen."
+
+msgid "Reverse scroll direction"
+msgstr "Scrollrichting omkeren"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "Geldt voor het muiswiel boven de apps en de werkbladen."
+
+msgid "Show search bar"
+msgstr "Zoekbalk tonen"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Verborgen verschijnt hij alleen bij zoeken, hernoemen en selecteren. Kan ook "
+"met het oog rechtsboven."
+
+msgid "Find related apps"
+msgstr "Verwante apps vinden"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"De zoekfunctie gebruikt ook de trefwoorden van de apps: ‘Discord’ vindt "
+"Vesktop. Uit: alleen de naam telt."
+
+msgid "Show settings in Launch Deck"
+msgstr "Instellingen in Launch Deck tonen"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Schuifregelaars en opties onderaan, tandwielen bij de mappen; de schakelaar "
+"hiervoor blijft altijd zichtbaar."
+
+msgid "Folder menu"
+msgstr "Mapmenu"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Rechtsklikken op een app verplaatst hem naar een andere map of voegt hem toe "
+"aan het Dash."
+
+msgid "The name (name) is missing."
+msgstr "De naam (name) ontbreekt."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when moet ‘oeffnen’ of ‘starten’ zijn."
+
+msgid "The function frame is missing."
+msgstr "De functie frame ontbreekt."
+
+msgid "“dauer” is missing in options."
+msgstr "In options ontbreekt ‘dauer’."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "De optie ‘{name}’ heeft key, name, min, max en value nodig."
+
+msgid "{message} (line {line})"
+msgstr "{message} (regel {line})"
+
+msgid "Background color"
+msgstr "Achtergrondkleur"
+
+msgid "{name}, selected"
+msgstr "{name}, geselecteerd"
+
+msgid "No color"
+msgstr "Geen kleur"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Eigen kleur {color}, rechtsklikken verwijdert hem uit de selectie"
+
+msgid "Choose and remember a custom color"
+msgstr "Eigen kleur kiezen en onthouden"
+
+msgid "Background color of the folder"
+msgstr "Achtergrondkleur van de map"
+
+msgid "Colors"
+msgstr "Kleuren"
+
+msgid "Current colors"
+msgstr "Huidige kleuren"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Gelden alleen voor Launch Deck en werken direct."
+
+msgid "Default colors"
+msgstr "Standaardkleuren"
+
+msgid "Hard to read"
+msgstr "Slecht leesbaar"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: contrast {value}, minstens {minimum} wordt aanbevolen."
+
+msgid "Color profiles"
+msgstr "Kleurprofielen"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Slaat alle kleuren op onder één naam. In je eigen profielen wordt elke "
+"wijziging direct opgeslagen."
+
+msgid "Compatible extensions"
+msgstr "Compatibele extensies"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr "Verplaatst werkbladen door slepen, ook in Launch Deck. Optioneel."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Geeft apps een vast werkblad. Launch Deck opent ze daar en laat dat zien. "
+"Optioneel."
+
+msgid "Extensions"
+msgstr "Extensies"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Deze extensies breiden Launch Deck uit. Ze worden apart geïnstalleerd."
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Search apps"
+msgstr "Apps zoeken"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Side fade"
+msgstr "Zijkanten vervagen"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Rechtsklik op een app: verplaatsen of aan het Dash toevoegen"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Hide search bar"
+msgstr "Zoekbalk verbergen"
+
+msgid "Stay here"
+msgstr "Hier blijven"
+
+msgid "After the click: {action}"
+msgstr "Na de klik: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "Instellingen voor de map {name}"
+
+msgid "Drag apps here"
+msgstr "Sleep apps hierheen"
+
+msgid "Add to dashboard"
+msgstr "Aan Dash toevoegen"
+
+msgid "Remove from dashboard"
+msgstr "Uit Dash verwijderen"
+
+msgid "Move {what} to"
+msgstr "{what} verplaatsen naar"
+
+msgid "{name} (already here)"
+msgstr "{name} (staat hier al)"
+
+msgid "also changes the dashboard"
+msgstr "wijzigt ook het Dash"
+
+msgid "New folder …"
+msgstr "Nieuwe map…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: nu in het Dash"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: niet meer in het Dash"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} app"
+msgstr[1] "{count} apps"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Custom color"
+msgstr "Eigen kleur"
+
+msgid "Mix custom color …"
+msgstr "Eigen kleur mengen…"
+
+msgid "Delete folder"
+msgstr "Map verwijderen"
+
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ verwijderen?"
+
+msgid "The folder is empty."
+msgstr "De map is leeg."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "De app erin gaat naar ‘Ongesorteerd’."
+msgstr[1] "De {count} apps erin gaan naar ‘Ongesorteerd’."
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Folder “{name}” deleted"
+msgstr "Map ‘{name}’ verwijderd"
+
+msgid "Color for “{name}”"
+msgstr "Kleur voor ‘{name}’"
+
+msgid "Hue"
+msgstr "Tint"
+
+msgid "Saturation"
+msgstr "Verzadiging"
+
+msgid "Lightness"
+msgstr "Helderheid"
+
+msgid "Apply and remember color"
+msgstr "Toepassen en kleur onthouden"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: nu in ‘{name}’"
+
+msgid "Group name"
+msgstr "Naam van de groep"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter slaat op, Esc annuleert"
+
+msgid "This group no longer exists."
+msgstr "Deze groep bestaat niet meer."
+
+msgid "Workspace {number}"
+msgstr "Werkblad {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter opent alles, Esc heft de selectie op"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Doel wijzigen: 1–{last} of klik op een werkblad"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Doel wijzigen: 1–{last}, klikken wisselt"
+
+msgid "Window"
+msgstr "Venster"
+
+msgid "move to"
+msgstr "verplaatsen naar"
+
+msgid "open on"
+msgstr "openen op"
+
+msgid "Switch"
+msgstr "Wisselen"
+
+msgid "to"
+msgstr "naar"
+
+msgid "No app found"
+msgstr "Geen app gevonden"
+
+msgid "Empty folder"
+msgstr "Lege map"
+
+msgid "already running on"
+msgstr "draait al op"
+
+msgid "running, jump to"
+msgstr "draait, ga naar"
+
+msgid "bring to"
+msgstr "halen naar"
+
+msgid "sort into"
+msgstr "invoegen in"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} heeft een vast werkblad: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(en nog {count})"
+msgstr[1] "(en nog {count})"
+
+msgid "{app} could not be started: {message}"
+msgstr "{app} kon niet worden gestart: {message}"
+
+msgid "Release to place it here"
+msgstr "Loslaten om hier in te voegen"
+
+msgid "Favorites"
+msgstr "Favorieten"
+
+msgid "Unsorted"
+msgstr "Ongesorteerd"
+
+msgid "Contact & Office"
+msgstr "Contact en kantoor"
+
+msgid "Media & Games"
+msgstr "Media en spellen"
+
+msgid "Develop & Design"
+msgstr "Ontwikkelen en ontwerpen"
+
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgid "The group needs a name."
+msgstr "De groep heeft een naam nodig."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "‘{name}’ staat vast en behoudt zijn naam."
+
+msgid "“{name}” already exists."
+msgstr "‘{name}’ bestaat al."
+
+msgid "Groups"
+msgstr "Groepen"
+
+msgid "App groups"
+msgstr "App-groepen"
+
+msgid "Expand to rename and sort."
+msgstr "Uitklappen om te hernoemen en te sorteren."
+
+msgid "Add favorites"
+msgstr "Favorieten toevoegen"
+
+msgid "Group profiles"
+msgstr "Groepsprofielen"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Slaat namen, volgorde en apps van alle groepen op. In je eigen profielen "
+"wordt elke wijziging direct opgeslagen. Je Dash blijft zoals het is."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Favorieten met het Dash synchroniseren"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Uit: wat je in de map Favorieten verwijdert, verplaatst of sorteert, blijft "
+"in het Dash ongewijzigd."
+
+msgid "Current groups"
+msgstr "Huidige groepen"
+
+msgid "hidden"
+msgstr "verborgen"
+
+msgid "Show {name}"
+msgstr "{name} tonen"
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Order"
+msgstr "Volgorde"
+
+msgid "Move up"
+msgstr "Omhoog"
+
+msgid "Move down"
+msgstr "Omlaag"
+
+msgid "Delete group"
+msgstr "Groep verwijderen"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "De apps gaan naar ‘Ongesorteerd’."
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Ook uit het Dash halen en in ‘Ongesorteerd’ plaatsen"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Uit de map halen en in ‘Ongesorteerd’ plaatsen"
+
+msgid "Folder name"
+msgstr "Naam van de map"
+
+msgid "Create"
+msgstr "Aanmaken"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Version {version}"
+msgstr "Versie {version}"
+
+msgid "Developer"
+msgstr "Ontwikkelaar"
+
+msgid "When opening"
+msgstr "Bij het openen"
+
+msgid "This is how the apps appear."
+msgstr "Zo verschijnen de apps."
+
+msgid "When launching an app"
+msgstr "Bij het starten van een app"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Zichtbaar als Launch Deck open blijft of op de animatie wacht."
+
+msgid "Animation"
+msgstr "Animatie"
+
+msgid "Custom"
+msgstr "Eigen"
+
+msgid "No animation"
+msgstr "Geen animatie"
+
+msgid "Wait for the animation before switching"
+msgstr "Op de animatie wachten voor het wisselen"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Uit: ‘Naar werkblad gaan’ wisselt direct, zonder animatie."
+
+msgid "Use this animation"
+msgstr "Deze animatie gebruiken"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Custom animations"
+msgstr "Eigen animaties"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Elke animatie is een bestand in je animatiemap en krijgt hierboven een eigen "
+"tabblad. Bekijk bestanden van anderen eerst: ze draaien met jouw rechten."
+
+msgid "New animation"
+msgstr "Nieuwe animatie"
+
+msgid "Creates a commented template and opens it"
+msgstr "Maakt een sjabloon met uitleg en opent het"
+
+msgid "Animations folder"
+msgstr "Animatiemap"
+
+msgid "Animations from other people go here too"
+msgstr "Plaats hier ook animaties van anderen"
+
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+msgid "{file} does not work"
+msgstr "{file} werkt niet"
+
+msgid "Save as …"
+msgstr "Opslaan als…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Geladen, daarna gewijzigd en nog niet opgeslagen"
+
+msgid "Loaded"
+msgstr "Geladen"
+
+msgid "Template"
+msgstr "Sjabloon"
+
+msgid "Discard changes"
+msgstr "Wijzigingen verwerpen"
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Load “{name}”?"
+msgstr "‘{name}’ laden?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr ""
+"Je wijzigingen zijn nog in geen enkel profiel opgeslagen en gaan verloren."
+
+msgid "Delete profile “{name}”?"
+msgstr "Profiel ‘{name}’ verwijderen?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "Daarna wordt ‘Standaard’ geladen."
+
+msgid "The current state stays unchanged."
+msgstr "De huidige stand blijft ongewijzigd."
+
+msgid "Profile “{name}” saved"
+msgstr "Profiel ‘{name}’ opgeslagen"
+
+msgid "Profile name"
+msgstr "Naam van het profiel"
+
+msgid "Save as a new profile"
+msgstr "Als nieuw profiel opslaan"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Empty"
+msgstr "Leeg"
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Tiles and surfaces"
+msgstr "Tegels en vlakken"
+
+msgid "Border"
+msgstr "Rand"
+
+msgid "Accent and line"
+msgstr "Accent en lijn"
+
+msgid "Dots on the line"
+msgstr "Punten op de lijn"
+
+msgid "Fixed workspace notice"
+msgstr "Melding vast werkblad"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Muted text"
+msgstr "Gedempte tekst"
+
+msgid "Red"
+msgstr "Rood"
+
+msgid "Orange"
+msgstr "Oranje"
+
+msgid "Yellow"
+msgstr "Geel"
+
+msgid "Green"
+msgstr "Groen"
+
+msgid "Teal"
+msgstr "Turquoise"
+
+msgid "Blue"
+msgstr "Blauw"
+
+msgid "Purple"
+msgstr "Paars"
+
+msgid "Pink"
+msgstr "Roze"
+
+msgid "Brown"
+msgstr "Bruin"
+
+msgid "Gray"
+msgstr "Grijs"
+
+msgid "Text on tiles"
+msgstr "Tekst op tegels"
+
+msgid "Text on the background"
+msgstr "Tekst op de achtergrond"
+
+msgid "Muted text on surfaces"
+msgstr "Gedempte tekst op vlakken"
+
+msgid "Muted text on the background"
+msgstr "Gedempte tekst op de achtergrond"
+
+msgid "Text on the accent color"
+msgstr "Tekst op de accentkleur"
+
+msgid "Icon flies to the workspace"
+msgstr "Pictogram vliegt naar het werkblad"
+
+msgid "Icon flight"
+msgstr "Vlucht"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "Het pictogram volgt de lijn van de app naar zijn werkblad."
+
+msgid "Duration"
+msgstr "Duur"
+
+msgid "In milliseconds, less is faster"
+msgstr "In milliseconden, minder is sneller"
+
+msgid "slow"
+msgstr "langzaam"
+
+msgid "Flip up"
+msgstr "Opklappen"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "De apps klappen een voor een op, van het midden naar buiten."
+
+msgid "In milliseconds"
+msgstr "In milliseconden"
+
+msgid "short"
+msgstr "kort"
+
+msgid "long"
+msgstr "lang"
+
+msgid "Shuffle"
+msgstr "Husselen"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "De apps wervelen over het scherm en vinden dan hun plek."
+
+msgid "Spread"
+msgstr "Spreiding"
+
+msgid "How far the apps fly around"
+msgstr "Hoe ver de apps rondvliegen"
+
+msgid "a little"
+msgstr "weinig"
+
+msgid "whole screen"
+msgstr "hele scherm"
+
+msgid "Rotation"
+msgstr "Draaiing"
+
+msgid "How much they turn while flying"
+msgstr "Hoe sterk ze daarbij draaien"
+
+msgid "wild"
+msgstr "wild"

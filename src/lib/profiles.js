@@ -1,9 +1,15 @@
 // Profile zum Speichern und Laden, einmal für die Gruppen und einmal für die Farben.
 // Vorlagen sind fest, eigene Profile liegen als JSON in den Einstellungen und merken sich jede Änderung sofort.
 import * as Groups from './groups.js';
+import {_} from './i18n.js';
 import {COLORS, colors} from './style.js';
 
 export const STANDARD = 'Standard';
+const EMPTY = 'Leer';
+
+/** Anzeigename; gespeichert bleiben die Vorlagen unter ihrer festen Kennung. */
+const TITLES = new Map([[STANDARD, _('Default')], [EMPTY, _('Empty')]]);
+export const profileTitle = name => TITLES.get(name) ?? name;
 
 class Profiles {
     /**
@@ -38,7 +44,7 @@ class Profiles {
     }
 
     isTaken(settings, name) {
-        return this.names(settings).some(other => other.toLowerCase() === name.toLowerCase());
+        return this.names(settings).flatMap(other => [other, profileTitle(other)]).some(other => other.toLowerCase() === name.toLowerCase());
     }
 
     active(settings) {
@@ -82,7 +88,7 @@ class Profiles {
 export const groupProfiles = new Profiles({
     list: 'profiles', current: 'profile', field: 'groups',
     // null: Vorschlag nach Programmart, auch für später installierte Programme
-    templates: new Map([[STANDARD, null], ['Leer', []]]),
+    templates: new Map([[STANDARD, null], [EMPTY, []]]),
     read: settings => Groups.load(settings),
     write: (settings, groups) => settings.set_string('groups', groups ? JSON.stringify(groups) : ''),
     same: (settings, groups) => settings.get_string('groups') === (groups ? JSON.stringify(groups) : ''),

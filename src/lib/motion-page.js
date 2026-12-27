@@ -4,21 +4,22 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {Animations, FOLDER, KEYS, NONE} from './animations.js';
+import {_, fill} from './i18n.js';
 import {addTabs, button} from './profile-list.js';
 
 const TITLES = {
-    oeffnen: ['Beim Öffnen', 'So erscheinen die Programme.'],
-    starten: ['Beim Starten eines Programms', 'Zu sehen, wenn das Launch Deck offen bleibt oder auf die Animation wartet.'],
+    oeffnen: [_('When opening'), _('This is how the apps appear.')],
+    starten: [_('When launching an app'), _('Visible when Launch Deck stays open or waits for the animation.')],
 };
-const GENERAL = 'Allgemein';
+const GENERAL = _('General');
 
 export class MotionPage {
     /** tempo: Zeile für das allgemeine Tempo. slider: baut einen Regler {title, subtitle, min, max, step, marks, value, changed}. */
     constructor(window, settings, {tempo, slider}) {
         Object.assign(this, {window, settings, slider});
         this.animations = new Animations(settings);
-        this.page = new Adw.PreferencesPage({title: 'Animation', icon_name: 'media-playback-start-symbolic'});
-        this.general = new Adw.PreferencesGroup({title: 'Tempo'});
+        this.page = new Adw.PreferencesPage({title: _('Animation'), icon_name: 'media-playback-start-symbolic'});
+        this.general = new Adw.PreferencesGroup({title: _('Speed')});
         this.general.add(tempo);
         this.open = GENERAL;
         this.groups = [];
@@ -41,7 +42,7 @@ export class MotionPage {
         const tabs = [
             [GENERAL, [this.general, ...whens.map(when => this._choice(when))]],
             ...whens.flatMap(when => this.animations.list(when)).map(([id, animation]) => [animation.short ?? animation.name, [this._animation(id, animation)]]),
-            ['Eigene', [this._own()]],
+            [_('Custom'), [this._own()]],
         ];
         if (!tabs.some(([title]) => title === this.open))
             this.open = GENERAL;
@@ -53,7 +54,7 @@ export class MotionPage {
         const [title, description] = TITLES[when];
         const group = new Adw.PreferencesGroup({title, description});
         let first = null;
-        for (const [id, name] of [...this.animations.list(when).map(([key, animation]) => [key, animation.name]), [NONE, 'Keine Animation']]) {
+        for (const [id, name] of [...this.animations.list(when).map(([key, animation]) => [key, animation.name]), [NONE, _('No animation')]]) {
             const radio = new Gtk.CheckButton({group: first, valign: Gtk.Align.CENTER});
             first ??= radio;
             this._sync(() => (radio.active = this._chosen(when) === id));
@@ -63,7 +64,7 @@ export class MotionPage {
             group.add(row);
         }
         if (when === 'starten') {
-            const wait = new Adw.SwitchRow({title: 'Vor dem Wechseln auf die Animation warten', subtitle: 'Aus: „Zur Fläche wechseln“ wechselt sofort, ohne Animation.'});
+            const wait = new Adw.SwitchRow({title: _('Wait for the animation before switching'), subtitle: _('Off: “Go to workspace” switches immediately, without animation.')});
             this.settings.bind('launch-wait', wait, 'active', Gio.SettingsBindFlags.DEFAULT);
             group.add(wait);
         }
@@ -73,7 +74,7 @@ export class MotionPage {
     /** Alles, was zu einer Animation gehört. */
     _animation(id, {name, description = '', when, options}) {
         const group = new Adw.PreferencesGroup({title: GLib.markup_escape_text(name, -1), description: GLib.markup_escape_text(description, -1)});
-        const use = new Adw.SwitchRow({title: 'Diese Animation verwenden', subtitle: TITLES[when][0]});
+        const use = new Adw.SwitchRow({title: _('Use this animation'), subtitle: TITLES[when][0]});
         this._sync(() => (use.active = this._chosen(when) === id));
         use.connect('notify::active', () => {
             if (use.active !== (this._chosen(when) === id))
@@ -84,7 +85,7 @@ export class MotionPage {
         for (const {key, name: title, note = '', min, max, step = 1, marks = [], value: standard} of options) {
             group.add(this.slider({
                 title, subtitle: note, min, max, step, value: values[key], changed: value => this.animations.setOption(id, key, value),
-                marks: [...marks.filter(([place]) => place !== standard), [standard, 'Standard']],
+                marks: [...marks.filter(([place]) => place !== standard), [standard, _('Default')]],
             }));
         }
         return group;
@@ -105,23 +106,23 @@ export class MotionPage {
     }
 
     _own() {
-        const group = new Adw.PreferencesGroup({title: 'Eigene Animationen', description: 'Jede ist eine Datei in deinem Animationsordner und bekommt oben einen eigenen Tab. Dateien von anderen vorher ansehen: Sie laufen mit deinen Rechten.'});
-        const add = new Adw.ActionRow({title: 'Neue Animation', subtitle: 'Legt eine erklärte Vorlage an und öffnet sie'});
-        add.add_suffix(button('Anlegen', () => this._attempt(() => {
+        const group = new Adw.PreferencesGroup({title: _('Custom animations'), description: _('Each one is a file in your animations folder and gets its own tab above. Check files from other people first: they run with your permissions.')});
+        const add = new Adw.ActionRow({title: _('New animation'), subtitle: _('Creates a commented template and opens it')});
+        add.add_suffix(button(_('Create'), () => this._attempt(() => {
             const path = this.animations.addTemplate();
             this._reload();
             this._open(path);
         }), 'suggested-action'));
         group.add(add);
-        const folder = new Adw.ActionRow({title: 'Animationsordner', subtitle: 'Hier legst du auch Animationen von anderen ab'});
-        folder.add_suffix(button('Neu einlesen', () => this._reload()));
-        folder.add_suffix(button('Öffnen', () => this._attempt(() => {
+        const folder = new Adw.ActionRow({title: _('Animations folder'), subtitle: _('Animations from other people go here too')});
+        folder.add_suffix(button(_('Reload'), () => this._reload()));
+        folder.add_suffix(button(_('Open'), () => this._attempt(() => {
             Gio.File.new_for_path(FOLDER).query_exists(null) || Gio.File.new_for_path(FOLDER).make_directory_with_parents(null);
             this._open(FOLDER);
         })));
         group.add(folder);
         for (const [file, reason] of this.animations.broken)
-            group.add(new Adw.ActionRow({title: `${file} funktioniert nicht`, subtitle: reason, use_markup: false, icon_name: 'dialog-warning-symbolic'}));
+            group.add(new Adw.ActionRow({title: fill(_('{file} does not work'), {file}), subtitle: reason, use_markup: false, icon_name: 'dialog-warning-symbolic'}));
         return group;
     }
 

@@ -3,6 +3,7 @@
 // Die Gruppe mit "favorites": true zeigt die angehefteten Programme der Shell. Ohne Abgleich merkt sie sich
 // eigene Änderungen: "apps" ist ihre Reihenfolge, "extra" kam hier dazu, "removed" wurde hier entfernt.
 import Gio from 'gi://Gio';
+import {_, fill} from './i18n.js';
 
 /** Sammelt neu installierte und aus Ordnern entfernte Programme. Diesen Ordner gibt es immer. */
 export const NEW_GROUP = 'Unsortiert';
@@ -14,6 +15,17 @@ const KNOWN = {
     'System': 'org.gnome.Extensions org.freedesktop.Piper polychromatic org.gnome.Tour yelp',
 };
 const SYSTEM = 'System';
+// Die mitgelieferten Ordner sind unter ihrem deutschen Namen gespeichert und werden nur beim Anzeigen übersetzt.
+const TITLES = new Map([
+    ['Favoriten', _('Favorites')], [NEW_GROUP, _('Unsorted')], ['Kontakt & Büro', _('Contact & Office')], ['Medien & Spiele', _('Media & Games')],
+    ['Entwickeln & Gestalten', _('Develop & Design')], ['Werkzeuge', _('Tools')], [SYSTEM, _('System')],
+]);
+
+/** Anzeigename eines Ordners. */
+export const title = name => TITLES.get(name) ?? name;
+
+/** Gespeicherter Name zu einem eingegebenen. */
+export const key = text => [...TITLES].find(([, shown]) => shown === text)?.[0] ?? text;
 const BY_ID = new Map(Object.entries(KNOWN).flatMap(([name, ids]) => ids.split(' ').map(id => [`${id}.desktop`, name])));
 // Reihenfolge zählt: die erste passende Kategorie gewinnt
 const BY_CATEGORY = [
@@ -44,7 +56,7 @@ function suggest(app) {
     return BY_ID.get(app.get_id()) ?? BY_CATEGORY.find(([pattern]) => pattern.test(categories))?.[1] ?? 'Werkzeuge';
 }
 
-const byName = apps => (a, b) => apps.get(a).get_name().localeCompare(apps.get(b).get_name(), 'de');
+const byName = apps => (a, b) => apps.get(a).get_name().localeCompare(apps.get(b).get_name());
 
 function defaults(apps) {
     const groups = Object.keys(KNOWN).map(name => ({name, apps: [], hidden: false}));
@@ -92,15 +104,16 @@ export function save(settings, groups) {
 
 /** Ein noch freier Name, bei Bedarf mit Nummer. */
 export function freeName(groups, wanted) {
+    wanted = key(wanted);
     const taken = name => name === NEW_GROUP || groups.some(group => group.name === name);
     let name = wanted;
     for (let i = 2; taken(name); i++)
-        name = `${wanted} ${i}`;
+        name = `${title(wanted)} ${i}`;
     return name;
 }
 
 /** Legt einen leeren Ordner vor „Unsortiert“ an und gibt seinen Namen zurück. */
-export function add(settings, wanted = 'Neuer Ordner') {
+export function add(settings, wanted = _('New folder')) {
     const groups = load(settings);
     const name = freeName(groups, wanted);
     const last = groups.findIndex(group => group.name === NEW_GROUP && !group.favorites);
@@ -213,11 +226,11 @@ export function pin(settings, ids, on) {
 /** Warum eine Gruppe nicht so heißen darf; leer: sie darf. */
 export function nameProblem(groups, group, name) {
     if (!name)
-        return 'Die Gruppe braucht einen Namen.';
+        return _('The group needs a name.');
     if (group.name === NEW_GROUP && !group.favorites && name !== NEW_GROUP)
-        return `„${NEW_GROUP}“ ist fest und behält seinen Namen.`;
+        return fill(_('“{name}” is fixed and keeps its name.'), {name: title(NEW_GROUP)});
     const taken = name !== group.name && (name === NEW_GROUP || groups.some(other => other.name === name));
-    return taken ? `„${name}“ gibt es schon.` : '';
+    return taken ? fill(_('“{name}” already exists.'), {name: title(name)}) : '';
 }
 
 /**

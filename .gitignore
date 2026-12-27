@@ -4,6 +4,9 @@ dist/
 # Kompiliertes Schema (scripts/build.sh)
 src/schemas/gschemas.compiled
 
+# Kompilierte Übersetzungen (scripts/build.sh)
+src/locale/
+
 # Editor- und Sicherungsdateien
 *~
 *.swp

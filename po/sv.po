@@ -1,0 +1,842 @@
+# Swedish translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck pausat"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD använder Windows-tangenten för sin egen startmeny. Stäng av den där "
+"och logga in igen."
+
+msgid "Click on a workspace"
+msgstr "Klick på en arbetsyta"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "När klick väljer byter dubbelklick arbetsyta."
+
+msgid "Select as target"
+msgstr "Välj som mål"
+
+msgid "Switch right away"
+msgstr "Byt direkt"
+
+msgid "After clicking an app"
+msgstr "Efter klick på ett program"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Skift+Enter vänder på detta en gång."
+
+msgid "Go to workspace"
+msgstr "Gå till arbetsytan"
+
+msgid "Stay in Launch Deck"
+msgstr "Stanna i Launch Deck"
+
+msgid "Search bar and line"
+msgstr "Sökfält och linje"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Förskjutet: fältet längre upp, linjen synlig under"
+
+msgid "Offset"
+msgstr "Förskjutet"
+
+msgid "Same height"
+msgstr "Samma höjd"
+
+msgid "App size"
+msgstr "Programmens storlek"
+
+msgid "Small"
+msgstr "Liten"
+
+msgid "Medium"
+msgstr "Medel"
+
+msgid "Large"
+msgstr "Stor"
+
+msgid "Path near the apps"
+msgstr "Linjens väg vid programmen"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "”Genom mellanrummen” drar linjen mellan programmen."
+
+msgid "Behind"
+msgstr "Bakom"
+
+msgid "On top"
+msgstr "Ovanpå"
+
+msgid "Through the gaps"
+msgstr "Genom mellanrummen"
+
+msgid "Speed"
+msgstr "Hastighet"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "”Av” stänger av alla animationer, även de som valts nedan."
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Fast"
+msgstr "Snabb"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slow"
+msgstr "Långsam"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Line"
+msgstr "Linje"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "Linjen går från det valda programmet till dess arbetsyta."
+
+msgid "Show line"
+msgstr "Visa linjen"
+
+msgid "Speed of the dots"
+msgstr "Punkternas hastighet"
+
+msgid "In percent, at 0 they stand still"
+msgstr "I procent, vid 0 står de stilla"
+
+msgid "still"
+msgstr "stilla"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "fast"
+msgstr "snabb"
+
+msgid "Number of dots"
+msgstr "Antal punkter"
+
+msgid "At 0 only the line remains"
+msgstr "Vid 0 finns bara linjen kvar"
+
+msgid "Workspace numbers"
+msgstr "Arbetsytornas nummer"
+
+msgid "Keep numbers when moving"
+msgstr "Behåll nummer vid flytt"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Av: arbetsytorna numreras alltid i ordning från 1 till x."
+
+msgid "Reset numbers"
+msgstr "Återställ nummer"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "Arbetsytorna stannar där de är och räknas åter från 1 till x."
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Appearance and controls"
+msgstr "Utseende och styrning"
+
+msgid "Curvature"
+msgstr "Krökning"
+
+msgid "flat"
+msgstr "platt"
+
+msgid "Transparency at the sides"
+msgstr "Genomskinlighet på sidorna"
+
+msgid "Independent of the curvature"
+msgstr "Oberoende av krökningen"
+
+msgid "none"
+msgstr "ingen"
+
+msgid "strong"
+msgstr "stark"
+
+msgid "Rotate groups endlessly"
+msgstr "Rotera grupper oändligt"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "Efter den sista gruppen kommer den första igen, åt båda hållen."
+
+msgid "Reverse scroll direction"
+msgstr "Vänd rullningsriktningen"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "Gäller mushjulet över programmen och arbetsytorna."
+
+msgid "Show search bar"
+msgstr "Visa sökfältet"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Dolt visas det bara vid sökning, namnbyte och markering. Ögat uppe till "
+"höger gör samma sak."
+
+msgid "Find related apps"
+msgstr "Hitta närliggande program"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"Sökningen använder även programmens nyckelord: ”Discord” hittar Vesktop. Av: "
+"bara namnet räknas."
+
+msgid "Show settings in Launch Deck"
+msgstr "Visa inställningar i Launch Deck"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Reglage och val längst ned, kugghjul vid mapparna; omkopplaren för detta är "
+"alltid synlig."
+
+msgid "Folder menu"
+msgstr "Mappmeny"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Högerklick på ett program flyttar det till en annan mapp eller lägger till "
+"det i Dash."
+
+msgid "The name (name) is missing."
+msgstr "Namnet (name) saknas."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when måste vara ”oeffnen” eller ”starten”."
+
+msgid "The function frame is missing."
+msgstr "Funktionen frame saknas."
+
+msgid "“dauer” is missing in options."
+msgstr "”dauer” saknas i options."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "Alternativet ”{name}” behöver key, name, min, max och value."
+
+msgid "{message} (line {line})"
+msgstr "{message} (rad {line})"
+
+msgid "Background color"
+msgstr "Bakgrundsfärg"
+
+msgid "{name}, selected"
+msgstr "{name}, vald"
+
+msgid "No color"
+msgstr "Ingen färg"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Egen färg {color}, högerklick tar bort den från urvalet"
+
+msgid "Choose and remember a custom color"
+msgstr "Välj och kom ihåg en egen färg"
+
+msgid "Background color of the folder"
+msgstr "Mappens bakgrundsfärg"
+
+msgid "Colors"
+msgstr "Färger"
+
+msgid "Current colors"
+msgstr "Aktuella färger"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Gäller bara Launch Deck och verkar direkt."
+
+msgid "Default colors"
+msgstr "Standardfärger"
+
+msgid "Hard to read"
+msgstr "Svårläst"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: kontrast {value}, minst {minimum} rekommenderas."
+
+msgid "Color profiles"
+msgstr "Färgprofiler"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Sparar alla färger under ett namn. I dina egna profiler sparas varje ändring "
+"direkt."
+
+msgid "Compatible extensions"
+msgstr "Kompatibla tillägg"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr "Flyttar arbetsytor genom att dra, även i Launch Deck. Det är valfritt."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Ger program fasta arbetsytor. Launch Deck öppnar dem där och visar det. Det "
+"är valfritt."
+
+msgid "Extensions"
+msgstr "Tillägg"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Dessa tillägg utökar Launch Deck. De installeras separat."
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Search apps"
+msgstr "Sök program"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Side fade"
+msgstr "Tona sidorna"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Högerklicka på ett program: flytta det eller lägg till i Dash"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Hide search bar"
+msgstr "Dölj sökfältet"
+
+msgid "Stay here"
+msgstr "Stanna här"
+
+msgid "After the click: {action}"
+msgstr "Efter klicket: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "Inställningar för mappen {name}"
+
+msgid "Drag apps here"
+msgstr "Dra program hit"
+
+msgid "Add to dashboard"
+msgstr "Lägg till i Dash"
+
+msgid "Remove from dashboard"
+msgstr "Ta bort från Dash"
+
+msgid "Move {what} to"
+msgstr "Flytta {what} till"
+
+msgid "{name} (already here)"
+msgstr "{name} (redan här)"
+
+msgid "also changes the dashboard"
+msgstr "ändrar även Dash"
+
+msgid "New folder …"
+msgstr "Ny mapp…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: nu i Dash"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: inte längre i Dash"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} program"
+msgstr[1] "{count} program"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Custom color"
+msgstr "Egen färg"
+
+msgid "Mix custom color …"
+msgstr "Blanda egen färg…"
+
+msgid "Delete folder"
+msgstr "Ta bort mapp"
+
+msgid "Delete “{name}”?"
+msgstr "Ta bort ”{name}”?"
+
+msgid "The folder is empty."
+msgstr "Mappen är tom."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "Programmet i den hamnar i ”Osorterat”."
+msgstr[1] "De {count} programmen i den hamnar i ”Osorterat”."
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Folder “{name}” deleted"
+msgstr "Mappen ”{name}” togs bort"
+
+msgid "Color for “{name}”"
+msgstr "Färg för ”{name}”"
+
+msgid "Hue"
+msgstr "Nyans"
+
+msgid "Saturation"
+msgstr "Mättnad"
+
+msgid "Lightness"
+msgstr "Ljushet"
+
+msgid "Apply and remember color"
+msgstr "Använd och kom ihåg färgen"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: nu i ”{name}”"
+
+msgid "Group name"
+msgstr "Gruppens namn"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter sparar, Esc avbryter"
+
+msgid "This group no longer exists."
+msgstr "Den här gruppen finns inte längre."
+
+msgid "Workspace {number}"
+msgstr "Arbetsyta {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter öppnar alla, Esc häver markeringen"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Byt mål: 1–{last} eller klicka på en arbetsyta"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Byt mål: 1–{last}, klick byter arbetsyta"
+
+msgid "Window"
+msgstr "Fönster"
+
+msgid "move to"
+msgstr "flytta till"
+
+msgid "open on"
+msgstr "öppna på"
+
+msgid "Switch"
+msgstr "Byt"
+
+msgid "to"
+msgstr "till"
+
+msgid "No app found"
+msgstr "Inget program hittades"
+
+msgid "Empty folder"
+msgstr "Tom mapp"
+
+msgid "already running on"
+msgstr "körs redan på"
+
+msgid "running, jump to"
+msgstr "körs, gå till"
+
+msgid "bring to"
+msgstr "hämta till"
+
+msgid "sort into"
+msgstr "sortera in i"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} har en fast arbetsyta: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(och {count} till)"
+msgstr[1] "(och {count} till)"
+
+msgid "{app} could not be started: {message}"
+msgstr "{app} kunde inte startas: {message}"
+
+msgid "Release to place it here"
+msgstr "Släpp för att placera här"
+
+msgid "Favorites"
+msgstr "Favoriter"
+
+msgid "Unsorted"
+msgstr "Osorterat"
+
+msgid "Contact & Office"
+msgstr "Kontakt och kontor"
+
+msgid "Media & Games"
+msgstr "Media och spel"
+
+msgid "Develop & Design"
+msgstr "Utveckling och design"
+
+msgid "Tools"
+msgstr "Verktyg"
+
+msgid "System"
+msgstr "System"
+
+msgid "New folder"
+msgstr "Ny mapp"
+
+msgid "The group needs a name."
+msgstr "Gruppen behöver ett namn."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "”{name}” är fast och behåller sitt namn."
+
+msgid "“{name}” already exists."
+msgstr "”{name}” finns redan."
+
+msgid "Groups"
+msgstr "Grupper"
+
+msgid "App groups"
+msgstr "Programgrupper"
+
+msgid "Expand to rename and sort."
+msgstr "Fäll ut för att byta namn och sortera."
+
+msgid "Add favorites"
+msgstr "Lägg till favoriter"
+
+msgid "Group profiles"
+msgstr "Grupprofiler"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Sparar namn, ordning och program för alla grupper. I dina egna profiler "
+"sparas varje ändring direkt. Din Dash förblir som den är."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Synkronisera favoriter med Dash"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Av: det du tar bort, flyttar eller sorterar i favoritmappen förblir "
+"oförändrat i Dash."
+
+msgid "Current groups"
+msgstr "Aktuella grupper"
+
+msgid "hidden"
+msgstr "dold"
+
+msgid "Show {name}"
+msgstr "Visa {name}"
+
+msgid "Show"
+msgstr "Visa"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Move up"
+msgstr "Flytta upp"
+
+msgid "Move down"
+msgstr "Flytta ned"
+
+msgid "Delete group"
+msgstr "Ta bort grupp"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "Dess program hamnar i ”Osorterat”."
+
+msgid "Move"
+msgstr "Flytta"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Ta även bort från Dash och lägg i ”Osorterat”"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Ta bort från mappen och lägg i ”Osorterat”"
+
+msgid "Folder name"
+msgstr "Mappens namn"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Version {version}"
+msgstr "Version {version}"
+
+msgid "Developer"
+msgstr "Utvecklare"
+
+msgid "When opening"
+msgstr "Vid öppning"
+
+msgid "This is how the apps appear."
+msgstr "Så här visas programmen."
+
+msgid "When launching an app"
+msgstr "När ett program startas"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Syns när Launch Deck förblir öppet eller väntar på animationen."
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Custom"
+msgstr "Egna"
+
+msgid "No animation"
+msgstr "Ingen animation"
+
+msgid "Wait for the animation before switching"
+msgstr "Vänta på animationen före byte"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Av: ”Gå till arbetsytan” byter direkt, utan animation."
+
+msgid "Use this animation"
+msgstr "Använd den här animationen"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Custom animations"
+msgstr "Egna animationer"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Var och en är en fil i din animationsmapp och får en egen flik ovan. Granska "
+"filer från andra först: de körs med dina behörigheter."
+
+msgid "New animation"
+msgstr "Ny animation"
+
+msgid "Creates a commented template and opens it"
+msgstr "Skapar en förklarad mall och öppnar den"
+
+msgid "Animations folder"
+msgstr "Animationsmapp"
+
+msgid "Animations from other people go here too"
+msgstr "Här lägger du även animationer från andra"
+
+msgid "Reload"
+msgstr "Läs in igen"
+
+msgid "{file} does not work"
+msgstr "{file} fungerar inte"
+
+msgid "Save as …"
+msgstr "Spara som…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Inläst, sedan ändrad och ännu inte sparad"
+
+msgid "Loaded"
+msgstr "Inläst"
+
+msgid "Template"
+msgstr "Mall"
+
+msgid "Discard changes"
+msgstr "Förkasta ändringar"
+
+msgid "Load"
+msgstr "Läs in"
+
+msgid "Load “{name}”?"
+msgstr "Läsa in ”{name}”?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "Dina ändringar är inte sparade i någon profil än och går förlorade."
+
+msgid "Delete profile “{name}”?"
+msgstr "Ta bort profilen ”{name}”?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "Därefter läses ”Standard” in."
+
+msgid "The current state stays unchanged."
+msgstr "Det aktuella läget förblir oförändrat."
+
+msgid "Profile “{name}” saved"
+msgstr "Profilen ”{name}” sparad"
+
+msgid "Profile name"
+msgstr "Profilnamn"
+
+msgid "Save as a new profile"
+msgstr "Spara som ny profil"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Empty"
+msgstr "Tom"
+
+msgid "Background"
+msgstr "Bakgrund"
+
+msgid "Tiles and surfaces"
+msgstr "Rutor och ytor"
+
+msgid "Border"
+msgstr "Ram"
+
+msgid "Accent and line"
+msgstr "Accent och linje"
+
+msgid "Dots on the line"
+msgstr "Punkter på linjen"
+
+msgid "Fixed workspace notice"
+msgstr "Notis om fast arbetsyta"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Muted text"
+msgstr "Dämpad text"
+
+msgid "Red"
+msgstr "Röd"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Yellow"
+msgstr "Gul"
+
+msgid "Green"
+msgstr "Grön"
+
+msgid "Teal"
+msgstr "Turkos"
+
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Brown"
+msgstr "Brun"
+
+msgid "Gray"
+msgstr "Grå"
+
+msgid "Text on tiles"
+msgstr "Text på rutor"
+
+msgid "Text on the background"
+msgstr "Text på bakgrunden"
+
+msgid "Muted text on surfaces"
+msgstr "Dämpad text på ytor"
+
+msgid "Muted text on the background"
+msgstr "Dämpad text på bakgrunden"
+
+msgid "Text on the accent color"
+msgstr "Text på accentfärgen"
+
+msgid "Icon flies to the workspace"
+msgstr "Ikonen flyger till arbetsytan"
+
+msgid "Icon flight"
+msgstr "Ikonflykt"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "Ikonen följer linjen från programmet till dess arbetsyta."
+
+msgid "Duration"
+msgstr "Längd"
+
+msgid "In milliseconds, less is faster"
+msgstr "I millisekunder, mindre är snabbare"
+
+msgid "slow"
+msgstr "långsam"
+
+msgid "Flip up"
+msgstr "Fäll upp"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "Programmen fälls upp ett efter ett, från mitten och utåt."
+
+msgid "In milliseconds"
+msgstr "I millisekunder"
+
+msgid "short"
+msgstr "kort"
+
+msgid "long"
+msgstr "lång"
+
+msgid "Shuffle"
+msgstr "Blanda"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "Programmen virvlar över skärmen och hittar sedan sina platser."
+
+msgid "Spread"
+msgstr "Spridning"
+
+msgid "How far the apps fly around"
+msgstr "Hur långt programmen flyger omkring"
+
+msgid "a little"
+msgstr "lite"
+
+msgid "whole screen"
+msgstr "hela skärmen"
+
+msgid "Rotation"
+msgstr "Rotation"
+
+msgid "How much they turn while flying"
+msgstr "Hur mycket de snurrar under tiden"
+
+msgid "wild"
+msgstr "vild"

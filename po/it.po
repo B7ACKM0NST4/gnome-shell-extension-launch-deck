@@ -1,0 +1,847 @@
+# Italian translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck in pausa"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD usa il tasto Windows per il proprio menu di avvio. Disattivalo lì e "
+"accedi di nuovo."
+
+msgid "Click on a workspace"
+msgstr "Clic su uno spazio di lavoro"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "Se il clic seleziona, il doppio clic cambia spazio."
+
+msgid "Select as target"
+msgstr "Scegli come destinazione"
+
+msgid "Switch right away"
+msgstr "Passa subito"
+
+msgid "After clicking an app"
+msgstr "Dopo il clic su un'applicazione"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Maiusc+Invio lo inverte una volta."
+
+msgid "Go to workspace"
+msgstr "Vai allo spazio"
+
+msgid "Stay in Launch Deck"
+msgstr "Resta in Launch Deck"
+
+msgid "Search bar and line"
+msgstr "Barra di ricerca e linea"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Sfalsata: barra più in alto, linea visibile sotto"
+
+msgid "Offset"
+msgstr "Sfalsata"
+
+msgid "Same height"
+msgstr "Stessa altezza"
+
+msgid "App size"
+msgstr "Dimensione delle applicazioni"
+
+msgid "Small"
+msgstr "Piccola"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Path near the apps"
+msgstr "Percorso vicino alle applicazioni"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "«Negli spazi vuoti» fa passare la linea tra le applicazioni."
+
+msgid "Behind"
+msgstr "Dietro"
+
+msgid "On top"
+msgstr "Sopra"
+
+msgid "Through the gaps"
+msgstr "Negli spazi vuoti"
+
+msgid "Speed"
+msgstr "Velocità"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "«Disattivata» spegne tutte le animazioni, anche quelle scelte sotto."
+
+msgid "Off"
+msgstr "Disattivata"
+
+msgid "Fast"
+msgstr "Veloce"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Slow"
+msgstr "Lenta"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Line"
+msgstr "Linea"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "La linea va dall'applicazione scelta al suo spazio di lavoro."
+
+msgid "Show line"
+msgstr "Mostra linea"
+
+msgid "Speed of the dots"
+msgstr "Velocità dei punti"
+
+msgid "In percent, at 0 they stand still"
+msgstr "In percentuale, a 0 stanno fermi"
+
+msgid "still"
+msgstr "fermi"
+
+msgid "normal"
+msgstr "normale"
+
+msgid "fast"
+msgstr "veloce"
+
+msgid "Number of dots"
+msgstr "Numero di punti"
+
+msgid "At 0 only the line remains"
+msgstr "A 0 resta solo la linea"
+
+msgid "Workspace numbers"
+msgstr "Numeri degli spazi di lavoro"
+
+msgid "Keep numbers when moving"
+msgstr "Mantieni i numeri durante lo spostamento"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Disattivato: gli spazi sono sempre numerati da 1 a x in ordine."
+
+msgid "Reset numbers"
+msgstr "Ripristina i numeri"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "Gli spazi restano dove sono e vengono di nuovo contati da 1 a x."
+
+msgid "Reset"
+msgstr "Ripristina"
+
+msgid "Appearance and controls"
+msgstr "Aspetto e comandi"
+
+msgid "Curvature"
+msgstr "Curvatura"
+
+msgid "flat"
+msgstr "piatto"
+
+msgid "Transparency at the sides"
+msgstr "Trasparenza ai lati"
+
+msgid "Independent of the curvature"
+msgstr "Indipendente dalla curvatura"
+
+msgid "none"
+msgstr "nessuna"
+
+msgid "strong"
+msgstr "forte"
+
+msgid "Rotate groups endlessly"
+msgstr "Ruota i gruppi all'infinito"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "Dopo l'ultimo gruppo torna il primo, in entrambe le direzioni."
+
+msgid "Reverse scroll direction"
+msgstr "Inverti la direzione di scorrimento"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "Vale per la rotellina sopra le applicazioni e gli spazi di lavoro."
+
+msgid "Show search bar"
+msgstr "Mostra barra di ricerca"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Se nascosta, appare solo durante ricerca, rinomina e selezione. Funziona "
+"anche con l'occhio in alto a destra."
+
+msgid "Find related apps"
+msgstr "Trova applicazioni correlate"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"La ricerca usa anche le parole chiave delle applicazioni: «Discord» trova "
+"Vesktop. Disattivato: conta solo il nome."
+
+msgid "Show settings in Launch Deck"
+msgstr "Mostra impostazioni in Launch Deck"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Cursori e opzioni in basso, ingranaggi sulle cartelle; l'interruttore "
+"relativo resta sempre visibile."
+
+msgid "Folder menu"
+msgstr "Menu cartelle"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Il clic destro su un'applicazione la sposta in un'altra cartella o la "
+"aggiunge al Dash."
+
+msgid "The name (name) is missing."
+msgstr "Manca il nome (name)."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when deve essere «oeffnen» o «starten»."
+
+msgid "The function frame is missing."
+msgstr "Manca la funzione frame."
+
+msgid "“dauer” is missing in options."
+msgstr "Manca «dauer» in options."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "L'opzione «{name}» richiede key, name, min, max e value."
+
+msgid "{message} (line {line})"
+msgstr "{message} (riga {line})"
+
+msgid "Background color"
+msgstr "Colore di sfondo"
+
+msgid "{name}, selected"
+msgstr "{name}, selezionato"
+
+msgid "No color"
+msgstr "Nessun colore"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Colore personale {color}, il clic destro lo toglie dalla selezione"
+
+msgid "Choose and remember a custom color"
+msgstr "Scegli e ricorda un colore personale"
+
+msgid "Background color of the folder"
+msgstr "Colore di sfondo della cartella"
+
+msgid "Colors"
+msgstr "Colori"
+
+msgid "Current colors"
+msgstr "Colori attuali"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Valgono solo per Launch Deck e hanno effetto subito."
+
+msgid "Default colors"
+msgstr "Colori predefiniti"
+
+msgid "Hard to read"
+msgstr "Difficile da leggere"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: contrasto {value}, si consiglia almeno {minimum}."
+
+msgid "Color profiles"
+msgstr "Profili colore"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Salva tutti i colori con un nome. Nei tuoi profili ogni modifica viene "
+"salvata subito."
+
+msgid "Compatible extensions"
+msgstr "Estensioni compatibili"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr ""
+"Sposta gli spazi di lavoro trascinandoli, anche in Launch Deck. È "
+"facoltativa."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Assegna spazi di lavoro fissi alle applicazioni. Launch Deck le apre lì e lo "
+"segnala. È facoltativa."
+
+msgid "Extensions"
+msgstr "Estensioni"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Queste estensioni ampliano Launch Deck. Si installano separatamente."
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Search apps"
+msgstr "Cerca applicazioni"
+
+msgid "Open"
+msgstr "Apri"
+
+msgid "Side fade"
+msgstr "Lati trasparenti"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Clic destro su un'applicazione: spostala o aggiungila al Dash"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Hide search bar"
+msgstr "Nascondi barra di ricerca"
+
+msgid "Stay here"
+msgstr "Resta qui"
+
+msgid "After the click: {action}"
+msgstr "Dopo il clic: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "Impostazioni della cartella {name}"
+
+msgid "Drag apps here"
+msgstr "Trascina qui le applicazioni"
+
+msgid "Add to dashboard"
+msgstr "Aggiungi al Dash"
+
+msgid "Remove from dashboard"
+msgstr "Rimuovi dal Dash"
+
+msgid "Move {what} to"
+msgstr "Sposta {what} in"
+
+msgid "{name} (already here)"
+msgstr "{name} (già qui)"
+
+msgid "also changes the dashboard"
+msgstr "modifica anche il Dash"
+
+msgid "New folder …"
+msgstr "Nuova cartella…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: ora nel Dash"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: non più nel Dash"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} applicazione"
+msgstr[1] "{count} applicazioni"
+
+msgid "Rename"
+msgstr "Rinomina"
+
+msgid "Custom color"
+msgstr "Colore personale"
+
+msgid "Mix custom color …"
+msgstr "Crea un colore personale…"
+
+msgid "Delete folder"
+msgstr "Elimina cartella"
+
+msgid "Delete “{name}”?"
+msgstr "Eliminare «{name}»?"
+
+msgid "The folder is empty."
+msgstr "La cartella è vuota."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "L'applicazione al suo interno va in «Non ordinate»."
+msgstr[1] "Le {count} applicazioni al suo interno vanno in «Non ordinate»."
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Folder “{name}” deleted"
+msgstr "Cartella «{name}» eliminata"
+
+msgid "Color for “{name}”"
+msgstr "Colore per «{name}»"
+
+msgid "Hue"
+msgstr "Tonalità"
+
+msgid "Saturation"
+msgstr "Saturazione"
+
+msgid "Lightness"
+msgstr "Luminosità"
+
+msgid "Apply and remember color"
+msgstr "Applica e ricorda il colore"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: ora in «{name}»"
+
+msgid "Group name"
+msgstr "Nome del gruppo"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Invio salva, Esc annulla"
+
+msgid "This group no longer exists."
+msgstr "Questo gruppo non esiste più."
+
+msgid "Workspace {number}"
+msgstr "Spazio {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Invio apre tutte, Esc annulla la selezione"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Cambia destinazione: 1–{last} o clic su uno spazio"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Cambia destinazione: 1–{last}, il clic passa allo spazio"
+
+msgid "Window"
+msgstr "Finestra"
+
+msgid "move to"
+msgstr "sposta in"
+
+msgid "open on"
+msgstr "apri in"
+
+msgid "Switch"
+msgstr "Passa"
+
+msgid "to"
+msgstr "a"
+
+msgid "No app found"
+msgstr "Nessuna applicazione trovata"
+
+msgid "Empty folder"
+msgstr "Cartella vuota"
+
+msgid "already running on"
+msgstr "già aperta in"
+
+msgid "running, jump to"
+msgstr "aperta, vai a"
+
+msgid "bring to"
+msgstr "porta in"
+
+msgid "sort into"
+msgstr "inserisci in"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} ha uno spazio di lavoro fisso: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(e {count} altra)"
+msgstr[1] "(e altre {count})"
+
+msgid "{app} could not be started: {message}"
+msgstr "Impossibile avviare {app}: {message}"
+
+msgid "Release to place it here"
+msgstr "Rilascia per inserire qui"
+
+msgid "Favorites"
+msgstr "Preferiti"
+
+msgid "Unsorted"
+msgstr "Non ordinate"
+
+msgid "Contact & Office"
+msgstr "Contatti e ufficio"
+
+msgid "Media & Games"
+msgstr "Media e giochi"
+
+msgid "Develop & Design"
+msgstr "Sviluppo e design"
+
+msgid "Tools"
+msgstr "Strumenti"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "New folder"
+msgstr "Nuova cartella"
+
+msgid "The group needs a name."
+msgstr "Il gruppo ha bisogno di un nome."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "«{name}» è fisso e mantiene il suo nome."
+
+msgid "“{name}” already exists."
+msgstr "«{name}» esiste già."
+
+msgid "Groups"
+msgstr "Gruppi"
+
+msgid "App groups"
+msgstr "Gruppi di applicazioni"
+
+msgid "Expand to rename and sort."
+msgstr "Espandi per rinominare e ordinare."
+
+msgid "Add favorites"
+msgstr "Aggiungi preferiti"
+
+msgid "Group profiles"
+msgstr "Profili dei gruppi"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Salva nomi, ordine e applicazioni di tutti i gruppi. Nei tuoi profili ogni "
+"modifica viene salvata subito. Il tuo Dash resta com'è."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Sincronizza i preferiti con il Dash"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Disattivato: ciò che rimuovi, sposti o ordini nella cartella dei preferiti "
+"resta invariato nel Dash."
+
+msgid "Current groups"
+msgstr "Gruppi attuali"
+
+msgid "hidden"
+msgstr "nascosto"
+
+msgid "Show {name}"
+msgstr "Mostra {name}"
+
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Move up"
+msgstr "Sposta su"
+
+msgid "Move down"
+msgstr "Sposta giù"
+
+msgid "Delete group"
+msgstr "Elimina gruppo"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "Le sue applicazioni vanno in «Non ordinate»."
+
+msgid "Move"
+msgstr "Sposta"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Rimuovi anche dal Dash e metti in «Non ordinate»"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Rimuovi dalla cartella e metti in «Non ordinate»"
+
+msgid "Folder name"
+msgstr "Nome della cartella"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Info"
+msgstr "Informazioni"
+
+msgid "Version {version}"
+msgstr "Versione {version}"
+
+msgid "Developer"
+msgstr "Sviluppatore"
+
+msgid "When opening"
+msgstr "All'apertura"
+
+msgid "This is how the apps appear."
+msgstr "Così appaiono le applicazioni."
+
+msgid "When launching an app"
+msgstr "All'avvio di un'applicazione"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Visibile se Launch Deck resta aperto o attende l'animazione."
+
+msgid "Animation"
+msgstr "Animazione"
+
+msgid "Custom"
+msgstr "Personali"
+
+msgid "No animation"
+msgstr "Nessuna animazione"
+
+msgid "Wait for the animation before switching"
+msgstr "Attendi l'animazione prima di cambiare spazio"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Disattivato: «Vai allo spazio» cambia subito, senza animazione."
+
+msgid "Use this animation"
+msgstr "Usa questa animazione"
+
+msgid "Default"
+msgstr "Predefinito"
+
+msgid "Custom animations"
+msgstr "Animazioni personali"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Ognuna è un file nella tua cartella delle animazioni e ha una propria scheda "
+"in alto. Controlla prima i file di altre persone: vengono eseguiti con i "
+"tuoi permessi."
+
+msgid "New animation"
+msgstr "Nuova animazione"
+
+msgid "Creates a commented template and opens it"
+msgstr "Crea un modello commentato e lo apre"
+
+msgid "Animations folder"
+msgstr "Cartella delle animazioni"
+
+msgid "Animations from other people go here too"
+msgstr "Metti qui anche le animazioni di altre persone"
+
+msgid "Reload"
+msgstr "Ricarica"
+
+msgid "{file} does not work"
+msgstr "{file} non funziona"
+
+msgid "Save as …"
+msgstr "Salva come…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Caricato, poi modificato e non ancora salvato"
+
+msgid "Loaded"
+msgstr "Caricato"
+
+msgid "Template"
+msgstr "Modello"
+
+msgid "Discard changes"
+msgstr "Annulla modifiche"
+
+msgid "Load"
+msgstr "Carica"
+
+msgid "Load “{name}”?"
+msgstr "Caricare «{name}»?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr ""
+"Le modifiche non sono ancora salvate in alcun profilo e andranno perse."
+
+msgid "Delete profile “{name}”?"
+msgstr "Eliminare il profilo «{name}»?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "Dopo verrà caricato «Predefinito»."
+
+msgid "The current state stays unchanged."
+msgstr "Lo stato attuale resta invariato."
+
+msgid "Profile “{name}” saved"
+msgstr "Profilo «{name}» salvato"
+
+msgid "Profile name"
+msgstr "Nome del profilo"
+
+msgid "Save as a new profile"
+msgstr "Salva come nuovo profilo"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Empty"
+msgstr "Vuoto"
+
+msgid "Background"
+msgstr "Sfondo"
+
+msgid "Tiles and surfaces"
+msgstr "Riquadri e superfici"
+
+msgid "Border"
+msgstr "Bordo"
+
+msgid "Accent and line"
+msgstr "Accento e linea"
+
+msgid "Dots on the line"
+msgstr "Punti sulla linea"
+
+msgid "Fixed workspace notice"
+msgstr "Avviso di spazio fisso"
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "Muted text"
+msgstr "Testo attenuato"
+
+msgid "Red"
+msgstr "Rosso"
+
+msgid "Orange"
+msgstr "Arancione"
+
+msgid "Yellow"
+msgstr "Giallo"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Teal"
+msgstr "Turchese"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Purple"
+msgstr "Viola"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Brown"
+msgstr "Marrone"
+
+msgid "Gray"
+msgstr "Grigio"
+
+msgid "Text on tiles"
+msgstr "Testo sui riquadri"
+
+msgid "Text on the background"
+msgstr "Testo sullo sfondo"
+
+msgid "Muted text on surfaces"
+msgstr "Testo attenuato sulle superfici"
+
+msgid "Muted text on the background"
+msgstr "Testo attenuato sullo sfondo"
+
+msgid "Text on the accent color"
+msgstr "Testo sul colore di accento"
+
+msgid "Icon flies to the workspace"
+msgstr "L'icona vola allo spazio di lavoro"
+
+msgid "Icon flight"
+msgstr "Volo dell'icona"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "L'icona segue la linea dall'applicazione al suo spazio di lavoro."
+
+msgid "Duration"
+msgstr "Durata"
+
+msgid "In milliseconds, less is faster"
+msgstr "In millisecondi, meno è più veloce"
+
+msgid "slow"
+msgstr "lento"
+
+msgid "Flip up"
+msgstr "Ribaltamento"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr ""
+"Le applicazioni si sollevano una dopo l'altra, dal centro verso l'esterno."
+
+msgid "In milliseconds"
+msgstr "In millisecondi"
+
+msgid "short"
+msgstr "breve"
+
+msgid "long"
+msgstr "lunga"
+
+msgid "Shuffle"
+msgstr "Mescola"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "Le applicazioni vorticano sullo schermo e poi trovano il loro posto."
+
+msgid "Spread"
+msgstr "Dispersione"
+
+msgid "How far the apps fly around"
+msgstr "Quanto lontano volano le applicazioni"
+
+msgid "a little"
+msgstr "poco"
+
+msgid "whole screen"
+msgstr "tutto lo schermo"
+
+msgid "Rotation"
+msgstr "Rotazione"
+
+msgid "How much they turn while flying"
+msgstr "Quanto ruotano durante il volo"
+
+msgid "wild"
+msgstr "sfrenata"

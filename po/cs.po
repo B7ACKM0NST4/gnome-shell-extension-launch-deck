@@ -1,0 +1,845 @@
+# Czech translation for "Launch Deck".
+msgid ""
+msgstr ""
+"Project-Id-Version: launch-deck\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Launch Deck paused"
+msgstr "Launch Deck pozastaven"
+
+msgid ""
+"NexusHUD is using the Windows key for its own start menu. Turn it off there "
+"and log in again."
+msgstr ""
+"NexusHUD používá klávesu Windows pro vlastní nabídku Start. Vypněte ji tam a "
+"znovu se přihlaste."
+
+msgid "Click on a workspace"
+msgstr "Kliknutí na pracovní plochu"
+
+msgid "When clicking selects, a double-click switches."
+msgstr "Pokud kliknutí vybírá, dvojklik přepíná."
+
+msgid "Select as target"
+msgstr "Vybrat jako cíl"
+
+msgid "Switch right away"
+msgstr "Přepnout hned"
+
+msgid "After clicking an app"
+msgstr "Po kliknutí na aplikaci"
+
+msgid "Shift+Enter reverses this once."
+msgstr "Shift+Enter to jednorázově obrátí."
+
+msgid "Go to workspace"
+msgstr "Přejít na plochu"
+
+msgid "Stay in Launch Deck"
+msgstr "Zůstat v Launch Decku"
+
+msgid "Search bar and line"
+msgstr "Vyhledávací lišta a čára"
+
+msgid "Offset: bar further up, line visible below it"
+msgstr "Posunuto: lišta výše, čára viditelná pod ní"
+
+msgid "Offset"
+msgstr "Posunuto"
+
+msgid "Same height"
+msgstr "Ve stejné výšce"
+
+msgid "App size"
+msgstr "Velikost aplikací"
+
+msgid "Small"
+msgstr "Malá"
+
+msgid "Medium"
+msgstr "Střední"
+
+msgid "Large"
+msgstr "Velká"
+
+msgid "Path near the apps"
+msgstr "Průběh u aplikací"
+
+msgid "“Through the gaps” runs the line between the apps."
+msgstr "„Mezerami“ vede čáru mezi aplikacemi."
+
+msgid "Behind"
+msgstr "Vzadu"
+
+msgid "On top"
+msgstr "Navrchu"
+
+msgid "Through the gaps"
+msgstr "Mezerami"
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "“Off” turns off all animations, including those selected below."
+msgstr "„Vypnuto“ vypne všechny animace, i ty vybrané níže."
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Fast"
+msgstr "Rychlá"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Slow"
+msgstr "Pomalá"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Line"
+msgstr "Čára"
+
+msgid "The line leads from the selected app to its workspace."
+msgstr "Čára vede od vybrané aplikace k její pracovní ploše."
+
+msgid "Show line"
+msgstr "Zobrazit čáru"
+
+msgid "Speed of the dots"
+msgstr "Rychlost teček"
+
+msgid "In percent, at 0 they stand still"
+msgstr "V procentech, při 0 stojí"
+
+msgid "still"
+msgstr "stojí"
+
+msgid "normal"
+msgstr "normální"
+
+msgid "fast"
+msgstr "rychle"
+
+msgid "Number of dots"
+msgstr "Počet teček"
+
+msgid "At 0 only the line remains"
+msgstr "Při 0 zůstane jen čára"
+
+msgid "Workspace numbers"
+msgstr "Čísla pracovních ploch"
+
+msgid "Keep numbers when moving"
+msgstr "Zachovat čísla při přesouvání"
+
+msgid "Off: workspaces are always numbered 1 to x in order."
+msgstr "Vypnuto: plochy jsou vždy číslovány popořadě od 1 do x."
+
+msgid "Reset numbers"
+msgstr "Obnovit čísla"
+
+msgid "The workspaces stay where they are and count from 1 to x again."
+msgstr "Plochy zůstanou na místě a číslují se znovu od 1 do x."
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Appearance and controls"
+msgstr "Vzhled a ovládání"
+
+msgid "Curvature"
+msgstr "Zakřivení"
+
+msgid "flat"
+msgstr "ploché"
+
+msgid "Transparency at the sides"
+msgstr "Průhlednost po stranách"
+
+msgid "Independent of the curvature"
+msgstr "Nezávisle na zakřivení"
+
+msgid "none"
+msgstr "žádná"
+
+msgid "strong"
+msgstr "silná"
+
+msgid "Rotate groups endlessly"
+msgstr "Otáčet skupiny dokola"
+
+msgid "After the last group comes the first again, in both directions."
+msgstr "Po poslední skupině následuje opět první, v obou směrech."
+
+msgid "Reverse scroll direction"
+msgstr "Obrátit směr posouvání"
+
+msgid "Applies to the mouse wheel over the apps and the workspaces."
+msgstr "Platí pro kolečko myši nad aplikacemi a pracovními plochami."
+
+msgid "Show search bar"
+msgstr "Zobrazit vyhledávací lištu"
+
+msgid ""
+"When hidden, it only appears while searching, renaming and selecting. The "
+"eye at the top right does the same."
+msgstr ""
+"Skrytá se objeví jen při hledání, přejmenování a výběru. Totéž dělá oko "
+"vpravo nahoře."
+
+msgid "Find related apps"
+msgstr "Najít příbuzné aplikace"
+
+msgid ""
+"The search also uses the keywords of the apps: “Discord” finds Vesktop. Off: "
+"only the name counts."
+msgstr ""
+"Hledání používá i klíčová slova aplikací: „Discord“ najde Vesktop. Vypnuto: "
+"rozhoduje jen název."
+
+msgid "Show settings in Launch Deck"
+msgstr "Zobrazit nastavení v Launch Decku"
+
+msgid ""
+"Sliders and options at the bottom, gears on the folders; the switch for this "
+"always stays visible."
+msgstr ""
+"Posuvníky a volby dole, ozubená kola u složek; přepínač pro toto je vždy "
+"viditelný."
+
+msgid "Folder menu"
+msgstr "Nabídka složek"
+
+msgid ""
+"Right-clicking an app moves it to another folder or adds it to the dashboard."
+msgstr ""
+"Kliknutí pravým tlačítkem na aplikaci ji přesune do jiné složky nebo přidá "
+"do Dashe."
+
+msgid "The name (name) is missing."
+msgstr "Chybí název (name)."
+
+msgid "when must be “oeffnen” or “starten”."
+msgstr "when musí být „oeffnen“ nebo „starten“."
+
+msgid "The function frame is missing."
+msgstr "Chybí funkce frame."
+
+msgid "“dauer” is missing in options."
+msgstr "V options chybí „dauer“."
+
+msgid "The option “{name}” needs key, name, min, max and value."
+msgstr "Volba „{name}“ potřebuje key, name, min, max a value."
+
+msgid "{message} (line {line})"
+msgstr "{message} (řádek {line})"
+
+msgid "Background color"
+msgstr "Barva pozadí"
+
+msgid "{name}, selected"
+msgstr "{name}, vybráno"
+
+msgid "No color"
+msgstr "Bez barvy"
+
+msgid "Custom color {color}, right-click removes it from the selection"
+msgstr "Vlastní barva {color}, kliknutí pravým tlačítkem ji odebere z výběru"
+
+msgid "Choose and remember a custom color"
+msgstr "Vybrat a zapamatovat vlastní barvu"
+
+msgid "Background color of the folder"
+msgstr "Barva pozadí složky"
+
+msgid "Colors"
+msgstr "Barvy"
+
+msgid "Current colors"
+msgstr "Aktuální barvy"
+
+msgid "Only apply to Launch Deck and take effect immediately."
+msgstr "Platí jen pro Launch Deck a projeví se ihned."
+
+msgid "Default colors"
+msgstr "Výchozí barvy"
+
+msgid "Hard to read"
+msgstr "Špatně čitelné"
+
+msgid "{pair}: contrast {value}, at least {minimum} is recommended."
+msgstr "{pair}: kontrast {value}, doporučeno je alespoň {minimum}."
+
+msgid "Color profiles"
+msgstr "Barevné profily"
+
+msgid ""
+"Saves all colors under one name. In your own profiles, every change is saved "
+"immediately."
+msgstr ""
+"Uloží všechny barvy pod jedním názvem. Ve vlastních profilech se každá změna "
+"uloží ihned."
+
+msgid "Compatible extensions"
+msgstr "Kompatibilní rozšíření"
+
+msgid "Moves workspaces by dragging, also in Launch Deck. It is optional."
+msgstr "Přesouvá pracovní plochy tažením, i v Launch Decku. Je volitelné."
+
+msgid ""
+"Assigns fixed workspaces to apps. Launch Deck opens them there and shows it. "
+"It is optional."
+msgstr ""
+"Přiřazuje aplikacím pevné pracovní plochy. Launch Deck je tam otevře a "
+"zobrazí to. Je volitelné."
+
+msgid "Extensions"
+msgstr "Rozšíření"
+
+msgid "These extensions add to Launch Deck. They are installed separately."
+msgstr "Tato rozšíření doplňují Launch Deck. Instalují se samostatně."
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Search apps"
+msgstr "Hledat aplikace"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Side fade"
+msgstr "Průhledné strany"
+
+msgid "Right-click an app: move it or add it to the dashboard"
+msgstr "Pravé tlačítko na aplikaci: přesunout nebo přidat do Dashe"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Hide search bar"
+msgstr "Skrýt vyhledávací lištu"
+
+msgid "Stay here"
+msgstr "Zůstat zde"
+
+msgid "After the click: {action}"
+msgstr "Po kliknutí: {action}"
+
+msgid "Settings for the folder {name}"
+msgstr "Nastavení složky {name}"
+
+msgid "Drag apps here"
+msgstr "Přetáhněte aplikace sem"
+
+msgid "Add to dashboard"
+msgstr "Přidat do Dashe"
+
+msgid "Remove from dashboard"
+msgstr "Odebrat z Dashe"
+
+msgid "Move {what} to"
+msgstr "Přesunout do složky: {what}"
+
+msgid "{name} (already here)"
+msgstr "{name} (už je zde)"
+
+msgid "also changes the dashboard"
+msgstr "změní i Dash"
+
+msgid "New folder …"
+msgstr "Nová složka…"
+
+msgid "{what}: now in the dashboard"
+msgstr "{what}: nyní v Dashi"
+
+msgid "{what}: no longer in the dashboard"
+msgstr "{what}: už není v Dashi"
+
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} aplikace"
+msgstr[1] "{count} aplikace"
+msgstr[2] "{count} aplikací"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Custom color"
+msgstr "Vlastní barva"
+
+msgid "Mix custom color …"
+msgstr "Namíchat vlastní barvu…"
+
+msgid "Delete folder"
+msgstr "Smazat složku"
+
+msgid "Delete “{name}”?"
+msgstr "Smazat „{name}“?"
+
+msgid "The folder is empty."
+msgstr "Složka je prázdná."
+
+msgid "The app in it goes to “Unsorted”."
+msgid_plural "The {count} apps in it go to “Unsorted”."
+msgstr[0] "Aplikace v ní přejde do „Nezařazené“."
+msgstr[1] "{count} aplikace v ní přejdou do „Nezařazené“."
+msgstr[2] "{count} aplikací v ní přejde do „Nezařazené“."
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Folder “{name}” deleted"
+msgstr "Složka „{name}“ smazána"
+
+msgid "Color for “{name}”"
+msgstr "Barva pro „{name}“"
+
+msgid "Hue"
+msgstr "Odstín"
+
+msgid "Saturation"
+msgstr "Sytost"
+
+msgid "Lightness"
+msgstr "Světlost"
+
+msgid "Apply and remember color"
+msgstr "Použít a zapamatovat barvu"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: nyní v „{name}“"
+
+msgid "Group name"
+msgstr "Název skupiny"
+
+msgid "Enter saves, Esc cancels"
+msgstr "Enter uloží, Esc zruší"
+
+msgid "This group no longer exists."
+msgstr "Tato skupina už neexistuje."
+
+msgid "Workspace {number}"
+msgstr "Plocha {number}"
+
+msgid "Enter opens all, Esc clears the selection"
+msgstr "Enter otevře vše, Esc zruší výběr"
+
+msgid "Change target: 1–{last} or click a workspace"
+msgstr "Změnit cíl: 1–{last} nebo klikněte na plochu"
+
+msgid "Change target: 1–{last}, click switches"
+msgstr "Změnit cíl: 1–{last}, kliknutí přepne"
+
+msgid "Window"
+msgstr "Okno"
+
+msgid "move to"
+msgstr "přesunout na:"
+
+msgid "open on"
+msgstr "otevřít na:"
+
+msgid "Switch"
+msgstr "Přepnout"
+
+msgid "to"
+msgstr "na:"
+
+msgid "No app found"
+msgstr "Aplikace nenalezena"
+
+msgid "Empty folder"
+msgstr "Prázdná složka"
+
+msgid "already running on"
+msgstr "už běží na:"
+
+msgid "running, jump to"
+msgstr "běží, přejít na:"
+
+msgid "bring to"
+msgstr "přenést na:"
+
+msgid "sort into"
+msgstr "zařadit do:"
+
+msgid "{app} has a fixed workspace: {workspace}"
+msgstr "{app} má pevnou pracovní plochu: {workspace}"
+
+msgid "(and {count} more)"
+msgid_plural "(and {count} more)"
+msgstr[0] "(a {count} další)"
+msgstr[1] "(a {count} další)"
+msgstr[2] "(a {count} dalších)"
+
+msgid "{app} could not be started: {message}"
+msgstr "{app} se nepodařilo spustit: {message}"
+
+msgid "Release to place it here"
+msgstr "Puštěním zařadíte sem"
+
+msgid "Favorites"
+msgstr "Oblíbené"
+
+msgid "Unsorted"
+msgstr "Nezařazené"
+
+msgid "Contact & Office"
+msgstr "Kontakty a kancelář"
+
+msgid "Media & Games"
+msgstr "Média a hry"
+
+msgid "Develop & Design"
+msgstr "Vývoj a design"
+
+msgid "Tools"
+msgstr "Nástroje"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "New folder"
+msgstr "Nová složka"
+
+msgid "The group needs a name."
+msgstr "Skupina potřebuje název."
+
+msgid "“{name}” is fixed and keeps its name."
+msgstr "„{name}“ je pevná složka a svůj název si ponechá."
+
+msgid "“{name}” already exists."
+msgstr "„{name}“ už existuje."
+
+msgid "Groups"
+msgstr "Skupiny"
+
+msgid "App groups"
+msgstr "Skupiny aplikací"
+
+msgid "Expand to rename and sort."
+msgstr "Rozbalte pro přejmenování a řazení."
+
+msgid "Add favorites"
+msgstr "Přidat oblíbené"
+
+msgid "Group profiles"
+msgstr "Profily skupin"
+
+msgid ""
+"Saves the names, order and apps of all groups. In your own profiles, every "
+"change is saved immediately. Your dashboard stays as it is."
+msgstr ""
+"Uloží názvy, pořadí a aplikace všech skupin. Ve vlastních profilech se každá "
+"změna uloží ihned. Váš Dash zůstane beze změny."
+
+msgid "Sync favorites with the dashboard"
+msgstr "Synchronizovat oblíbené s Dashem"
+
+msgid ""
+"Off: whatever you remove, move or sort in the favorites folder stays "
+"unchanged in the dashboard."
+msgstr ""
+"Vypnuto: co ve složce oblíbených odeberete, přesunete nebo seřadíte, zůstane "
+"v Dashi beze změny."
+
+msgid "Current groups"
+msgstr "Aktuální skupiny"
+
+msgid "hidden"
+msgstr "skrytá"
+
+msgid "Show {name}"
+msgstr "Zobrazit {name}"
+
+msgid "Show"
+msgstr "Zobrazit"
+
+msgid "Order"
+msgstr "Pořadí"
+
+msgid "Move up"
+msgstr "Nahoru"
+
+msgid "Move down"
+msgstr "Dolů"
+
+msgid "Delete group"
+msgstr "Smazat skupinu"
+
+msgid "Its apps go to “Unsorted”."
+msgstr "Její aplikace přejdou do „Nezařazené“."
+
+msgid "Move"
+msgstr "Přesunout"
+
+msgid "Remove from the dashboard too and put into “Unsorted”"
+msgstr "Odebrat i z Dashe a vložit do „Nezařazené“"
+
+msgid "Remove from the folder and put into “Unsorted”"
+msgstr "Odebrat ze složky a vložit do „Nezařazené“"
+
+msgid "Folder name"
+msgstr "Název složky"
+
+msgid "Create"
+msgstr "Vytvořit"
+
+msgid "Info"
+msgstr "Informace"
+
+msgid "Version {version}"
+msgstr "Verze {version}"
+
+msgid "Developer"
+msgstr "Vývojář"
+
+msgid "When opening"
+msgstr "Při otevření"
+
+msgid "This is how the apps appear."
+msgstr "Takto se aplikace objeví."
+
+msgid "When launching an app"
+msgstr "Při spuštění aplikace"
+
+msgid "Visible when Launch Deck stays open or waits for the animation."
+msgstr "Viditelná, když Launch Deck zůstane otevřený nebo čeká na animaci."
+
+msgid "Animation"
+msgstr "Animace"
+
+msgid "Custom"
+msgstr "Vlastní"
+
+msgid "No animation"
+msgstr "Bez animace"
+
+msgid "Wait for the animation before switching"
+msgstr "Před přepnutím počkat na animaci"
+
+msgid "Off: “Go to workspace” switches immediately, without animation."
+msgstr "Vypnuto: „Přejít na plochu“ přepne ihned, bez animace."
+
+msgid "Use this animation"
+msgstr "Použít tuto animaci"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Custom animations"
+msgstr "Vlastní animace"
+
+msgid ""
+"Each one is a file in your animations folder and gets its own tab above. "
+"Check files from other people first: they run with your permissions."
+msgstr ""
+"Každá je soubor ve vaší složce animací a má nahoře vlastní kartu. Soubory od "
+"jiných lidí si nejdřív prohlédněte: běží s vašimi oprávněními."
+
+msgid "New animation"
+msgstr "Nová animace"
+
+msgid "Creates a commented template and opens it"
+msgstr "Vytvoří šablonu s vysvětlivkami a otevře ji"
+
+msgid "Animations folder"
+msgstr "Složka animací"
+
+msgid "Animations from other people go here too"
+msgstr "Sem patří i animace od jiných lidí"
+
+msgid "Reload"
+msgstr "Načíst znovu"
+
+msgid "{file} does not work"
+msgstr "{file} nefunguje"
+
+msgid "Save as …"
+msgstr "Uložit jako…"
+
+msgid "Loaded, then changed and not saved yet"
+msgstr "Načteno, poté změněno a zatím neuloženo"
+
+msgid "Loaded"
+msgstr "Načteno"
+
+msgid "Template"
+msgstr "Šablona"
+
+msgid "Discard changes"
+msgstr "Zahodit změny"
+
+msgid "Load"
+msgstr "Načíst"
+
+msgid "Load “{name}”?"
+msgstr "Načíst „{name}“?"
+
+msgid "Your changes are not saved in any profile yet and will be lost."
+msgstr "Vaše změny zatím nejsou uloženy v žádném profilu a budou ztraceny."
+
+msgid "Delete profile “{name}”?"
+msgstr "Smazat profil „{name}“?"
+
+msgid "“Default” will be loaded afterwards."
+msgstr "Poté se načte „Výchozí“."
+
+msgid "The current state stays unchanged."
+msgstr "Aktuální stav zůstane beze změny."
+
+msgid "Profile “{name}” saved"
+msgstr "Profil „{name}“ uložen"
+
+msgid "Profile name"
+msgstr "Název profilu"
+
+msgid "Save as a new profile"
+msgstr "Uložit jako nový profil"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Empty"
+msgstr "Prázdný"
+
+msgid "Background"
+msgstr "Pozadí"
+
+msgid "Tiles and surfaces"
+msgstr "Dlaždice a plochy"
+
+msgid "Border"
+msgstr "Rámeček"
+
+msgid "Accent and line"
+msgstr "Zvýraznění a čára"
+
+msgid "Dots on the line"
+msgstr "Tečky na čáře"
+
+msgid "Fixed workspace notice"
+msgstr "Upozornění na pevnou plochu"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Muted text"
+msgstr "Tlumený text"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Yellow"
+msgstr "Žlutá"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Teal"
+msgstr "Tyrkysová"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Purple"
+msgstr "Fialová"
+
+msgid "Pink"
+msgstr "Růžová"
+
+msgid "Brown"
+msgstr "Hnědá"
+
+msgid "Gray"
+msgstr "Šedá"
+
+msgid "Text on tiles"
+msgstr "Text na dlaždicích"
+
+msgid "Text on the background"
+msgstr "Text na pozadí"
+
+msgid "Muted text on surfaces"
+msgstr "Tlumený text na plochách"
+
+msgid "Muted text on the background"
+msgstr "Tlumený text na pozadí"
+
+msgid "Text on the accent color"
+msgstr "Text na barvě zvýraznění"
+
+msgid "Icon flies to the workspace"
+msgstr "Ikona letí na pracovní plochu"
+
+msgid "Icon flight"
+msgstr "Let ikony"
+
+msgid "The icon follows the line from the app to its workspace."
+msgstr "Ikona sleduje čáru od aplikace k její pracovní ploše."
+
+msgid "Duration"
+msgstr "Délka"
+
+msgid "In milliseconds, less is faster"
+msgstr "V milisekundách, méně je rychlejší"
+
+msgid "slow"
+msgstr "pomalu"
+
+msgid "Flip up"
+msgstr "Vyklopení"
+
+msgid "The apps flip up one after another, from the center outwards."
+msgstr "Aplikace se vyklápějí jedna po druhé, od středu ven."
+
+msgid "In milliseconds"
+msgstr "V milisekundách"
+
+msgid "short"
+msgstr "krátce"
+
+msgid "long"
+msgstr "dlouze"
+
+msgid "Shuffle"
+msgstr "Zamíchání"
+
+msgid "The apps whirl across the screen and then find their places."
+msgstr "Aplikace víří po obrazovce a pak najdou své místo."
+
+msgid "Spread"
+msgstr "Rozptyl"
+
+msgid "How far the apps fly around"
+msgstr "Jak daleko aplikace létají"
+
+msgid "a little"
+msgstr "málo"
+
+msgid "whole screen"
+msgstr "celá obrazovka"
+
+msgid "Rotation"
+msgstr "Otáčení"
+
+msgid "How much they turn while flying"
+msgstr "Jak moc se přitom otáčejí"
+
+msgid "wild"
+msgstr "divoce"
