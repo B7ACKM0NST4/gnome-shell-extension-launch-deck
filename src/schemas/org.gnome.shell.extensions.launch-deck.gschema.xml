@@ -7,6 +7,7 @@
     <key name="click" type="s"><choices><choice value="ziel"/><choice value="wechseln"/></choices><default>'ziel'</default><summary>Was ein Klick auf eine Arbeitsfläche tut</summary></key>
     <key name="after-launch" type="s"><choices><choice value="wechseln"/><choice value="bleiben"/></choices><default>'wechseln'</default><summary>Nach dem Öffnen eines Programms zur Fläche wechseln oder im Launch Deck bleiben</summary></key>
     <key name="plain-drag" type="s"><choices><choice value="flaechen"/><choice value="programme"/></choices><default>'flaechen'</default><summary>Was Ziehen ohne Taste oben verschiebt, wenn der Grid Workspace Mover läuft; das andere geht mit Taste</summary></key>
+    <key name="group-drag" type="s"><choices><choice value="ruecken"/><choice value="strich"/></choices><default>'ruecken'</default><summary>Beim Verschieben einer Gruppe rücken die anderen sofort, oder ein Strich zeigt die Einfügestelle</summary></key>
     <key name="loop" type="b"><default>false</default><summary>Gruppen endlos drehen</summary></key>
     <key name="animation" type="s"><choices><choice value="aus"/><choice value="schnell"/><choice value="normal"/><choice value="langsam"/></choices><default>'normal'</default><summary>Tempo der Animationen</summary></key>
     <key name="size" type="s"><choices><choice value="klein"/><choice value="mittel"/><choice value="gross"/></choices><default>'mittel'</default><summary>Größe der Programme</summary></key>

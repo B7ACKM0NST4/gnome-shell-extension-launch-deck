@@ -319,6 +319,8 @@ export class Deck {
         this._layerBeam();
         Main.uiGroup.add_child(this.actor);
 
+        // Vor allen anderen, sonst behielten die Knöpfe der Leiste den Mausklick für sich
+        this.actor.connect('captured-event', (_, event) => this._moveGroups(event));
         this.actor.connect('button-press-event', (_, event) => this._press(event));
         this.actor.connect('motion-event', (_, event) => this._motion(event));
         this.actor.connect('button-release-event', (_, event) => this._release(event));
@@ -438,7 +440,7 @@ export class Deck {
                 continue; // Programme, die die Shell nicht kennt
             const cols = Math.max(3, Math.ceil(apps.length / ROWS));
             const rows = Math.ceil(apps.length / cols);
-            const group = {name, color: '', x0: x, cols, mid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
+            const group = {name, color: '', x0: x, cols, mid: x + (cols - 1) / 2, cx0: x, cmid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
             group.actor = new Schrift(Groups.title(name), 'ld-group', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 0.5})});
             group.actor.group = group;
             this.ring.add_child(group.actor);
@@ -988,6 +990,7 @@ export class Deck {
     /** Vergisst einen gedrückten Mausknopf, wenn eine andere Extension das Ziehen übernimmt. */
     dropPress() {
         this._dropHold();
+        this._cancelGroupDrag();
         this.press = this.tap = null;
     }
 
@@ -1063,7 +1066,7 @@ export class Deck {
         this._place();
         this.current = global.workspace_manager.get_active_workspace_index();
         this.hero = this.current;
-        Object.assign(this, {pin: null, press: null, drag: null, tap: null, busy: false, row: 'apps', selected: null});
+        Object.assign(this, {pin: null, press: null, drag: null, groupDrag: null, tap: null, busy: false, row: 'apps', selected: null});
         this._buildPlates();
         this.entry.text = '';
         this._placeTiles('');
@@ -1169,6 +1172,7 @@ export class Deck {
         if (!this.opened)
             return;
         this._endOpening();
+        this._cancelGroupDrag();
         this._closeMenu();
         this._endRename();
         this._endNotes();
@@ -1518,6 +1522,8 @@ export class Deck {
         this.ticked = now;
         const share = this._ms(100) ? 1 - Math.exp(-delta / 85) : 1;
         const near = (value, goal) => Math.abs(goal - value) < 0.002 ? goal : value + (goal - value) * share;
+        if (this.groupDrag)
+            this._followGroup(delta);
         const before = [this.turned, this.arcTurned];
         this.turned = near(this.turned, this.goal);
         this.arcTurned = near(this.arcTurned, this.arcGoal);
@@ -1528,6 +1534,13 @@ export class Deck {
             tile.cx = tile.shown < 0.02 ? tile.x : near(tile.cx, tile.x);
             tile.cy = tile.shown < 0.02 ? tile.y : near(tile.cy, tile.y);
             tile.shown = near(tile.shown, tile.off ? 0 : 1);
+            moving = true;
+        }
+        for (const group of this.groups) {
+            if (group.cx0 === group.x0 && group.cmid === group.mid)
+                continue;
+            group.cx0 = near(group.cx0, group.x0);
+            group.cmid = near(group.cmid, group.mid);
             moving = true;
         }
         for (const plate of this.plates) {
@@ -1544,7 +1557,7 @@ export class Deck {
             this._stepFlight();
             this.calm = 0;
         }
-        if (moving || this.drag)
+        if (moving || this.drag || this.groupDrag)
             this.calm = 0;
         if (moving || this.calm < 2)
             this._pose();
@@ -1574,6 +1587,7 @@ export class Deck {
         const {loop} = this;
         // Gegenüber der Mitte springen Kacheln von einer Seite zur anderen, dort sind sie unsichtbar
         const seam = way => loop ? clamp(loop / 2 - Math.abs(way), 0, 1) : 1;
+        const lifted = this.groupDrag?.group; // die gerade verschobene Gruppe ist blasser
         for (const tile of this.tiles) {
             const way = around(tile.cx - this.turned, loop);
             const angle = way * step;
@@ -1581,12 +1595,12 @@ export class Deck {
             tile.actor.visible = shown > 0.01;
             if (!tile.actor.visible)
                 continue;
-            tile.actor.opacity = Math.round(shown * 255);
+            tile.actor.opacity = Math.round(shown * (tile.group === lifted ? 150 : 255));
             put(tile.actor, angle, R, (tile.cy - (ROWS - 1) / 2) * t);
         }
         const gears = this.settings.get_boolean('show-controls');
         for (const group of this.groups) {
-            const way = around(group.x0 - 0.45 - this.turned, loop);
+            const way = around(group.cx0 - 0.45 - this.turned, loop);
             const angle = way * step;
             const shown = this.query ? 0 : fade(angle, 56, half) * open * seam(way);
             group.actor.visible = shown > 0.01 && Math.abs(way) * t < W * 0.8;
@@ -1597,8 +1611,8 @@ export class Deck {
             group.gear.opacity = group.actor.opacity;
             put(group.gear, angle, R, top + (group.actor.height - group.gear.height) / 2);
             if (group.empty) {
-                const turn = around(group.mid - this.turned, loop) * step;
-                const seen = this.query ? 0 : fade(turn, 56, half) * open * seam(around(group.mid - this.turned, loop));
+                const turn = around(group.cmid - this.turned, loop) * step;
+                const seen = this.query ? 0 : fade(turn, 56, half) * open * seam(around(group.cmid - this.turned, loop));
                 group.empty.visible = seen > 0.01 && Math.abs(turn / step) * t < W * 0.8;
                 group.empty.opacity = Math.round(seen * 255);
                 put(group.empty, turn, R, (group.top - (ROWS - 1) / 2) * t);
@@ -2394,6 +2408,249 @@ export class Deck {
         return EVENT_STOP;
     }
 
+    // ---------- Gruppen verschieben ----------
+    /** Alt und Ziehen am Namen einer Gruppe, über ihren Programmen oder in der Leiste unten. */
+    _moveGroups(event) {
+        const type = event.type();
+        if (type === Clutter.EventType.BUTTON_PRESS && !this.press?.moving) {
+            if (!this.opened || this.busy || this.query || event.get_button() !== Clutter.BUTTON_PRIMARY || !(event.get_state() & Clutter.ModifierType.MOD1_MASK))
+                return EVENT_PROPAGATE;
+            const {group, tile} = this._hit(event);
+            if (!group || tile)
+                return EVENT_PROPAGATE;
+            this._endRename();
+            this._closeMenu();
+            // Nach dem Umbenennen oder Abbrechen kann sich die Liste geändert haben
+            if (!this.groups.includes(group))
+                return EVENT_STOP;
+            const [x, y] = this._point(event);
+            this.press = {moving: group, x, y};
+            this.groupTap = null;
+            this.entry.grab_key_focus();
+            return EVENT_STOP;
+        }
+        const {press} = this;
+        if (!press?.moving)
+            return EVENT_PROPAGATE;
+        if (!this.opened) {
+            this.press = null;
+            return EVENT_PROPAGATE;
+        }
+        switch (type) {
+        case Clutter.EventType.BUTTON_PRESS:
+            return EVENT_STOP;
+        case Clutter.EventType.MOTION: {
+            const [x, y] = this._point(event);
+            if (!press.ended && !this.groupDrag && Math.hypot(x - press.x, y - press.y) > 8)
+                this._startGroupDrag(press);
+            if (this.groupDrag) {
+                Object.assign(this.groupDrag, {x, y, bar: this._inside(event, this.ruler)});
+                this.ghost?.set_position(x - this.ghost.grip.x, y - this.ghost.grip.y);
+                this._wake();
+            }
+            return EVENT_STOP;
+        }
+        case Clutter.EventType.BUTTON_RELEASE:
+            if (event.get_button() === Clutter.BUTTON_PRIMARY) {
+                this.press = null;
+                if (this.groupDrag)
+                    this._dropGroup();
+            }
+            return EVENT_STOP;
+        default:
+            return EVENT_PROPAGATE;
+        }
+    }
+
+    _startGroupDrag({moving: group, x, y}) {
+        this._endOpening();
+        const {x: left, y: top, w, h} = this._bounds(this.ruler);
+        const bar = x >= left && x <= left + w && y >= top && y <= top + h;
+        this.groupDrag = {
+            group, x, y, bar, startX: x, live: this.settings.get_string('group-drag') === 'ruecken', before: [...this.groups], order: this.groups,
+            // Abstand der gegriffenen Stelle vom Anfang der Gruppe, in Spalten
+            grip: bar ? 0 : around(this._columnAt(x) - group.x0, this.loop),
+        };
+        this._dropGhost();
+        this.ghost = new St.Bin({style_class: 'ld-ghost', opacity: 230, child: label(Groups.title(group.name))});
+        this.ghost.grip = {x: 24, y: 20};
+        this.actor.add_child(this.ghost);
+        this.ghost.set_position(x - 24, y - 20);
+        this.hint.text = _('Release to place it here');
+        if (bar) {
+            this._turn(group.index); // zeigt oben, was unten gegriffen ist
+            this._selectNear();
+            this._mark();
+        }
+        this._wake();
+    }
+
+    /** Waagerechte Stelle auf dem Bildschirm zu einem Winkel auf dem Ring. */
+    _screenX(angle) {
+        const {W, R} = this.g;
+        return W / 2 + R * Math.sin(angle) * PERSPECTIVE / (PERSPECTIVE - R * (1 - Math.cos(angle)));
+    }
+
+    /** Umgekehrt: Spalte des Rings unter einer Stelle auf dem Bildschirm. */
+    _columnAt(x) {
+        let low = -this.g.half, high = this.g.half;
+        for (let i = 0; i < 30; i++) {
+            const middle = (low + high) / 2;
+            if (this._screenX(middle) < x)
+                low = middle;
+            else
+                high = middle;
+        }
+        return this.turned + low / this.g.step;
+    }
+
+    /** Bei jedem Bild: am Rand weiterdrehen und den Platz unter der Maus suchen. Auch bei ruhender Maus dreht sich der Ring darunter. */
+    _followGroup(delta) {
+        const drag = this.groupDrag;
+        const {group, x, bar} = drag;
+        if (!bar)
+            this._turnAtEdge(drag, delta);
+        const others = this.groups.filter(other => other !== group);
+        const {loop} = this;
+        let at;
+        if (bar) {
+            at = others.filter(({item}) => {
+                const {x: left, w} = this._bounds(item);
+                return left + w / 2 < x;
+            }).length;
+        } else {
+            let column = this._columnAt(x) - (drag.live ? drag.grip : 0);
+            if (loop)
+                column -= Math.floor((column + 0.75) / loop) * loop;
+            // Beim Rücken zählt die Lage ohne die gezogene Gruppe. Sie hängt nicht vom Zielplatz ab, darum springt nichts hin und her.
+            const gone = other => drag.live && other.index > group.index ? group.cols + 1 : 0;
+            at = others.filter(other => other.mid - gone(other) < column).length;
+        }
+        const order = others.toSpliced(at, 0, group);
+        drag.order = order;
+        const same = at === group.index;
+        if (!drag.live) {
+            this._showGap(same ? null : others[at] ?? 'ende', bar);
+        } else if (!same) {
+            this._arrange(order);
+            if (bar)
+                this._turn(group.index);
+        }
+    }
+
+    _turnAtEdge(drag, delta) {
+        const {W} = this.g;
+        const zone = W * 0.08;
+        const {x, startX} = drag;
+        const side = x < zone ? -1 : x > W - zone ? 1 : 0;
+        // Wer schon am Rand greift, will nicht gleich drehen
+        drag.armed ||= !side || (x - startX) * side > 40;
+        if (!side || !drag.armed || !this.groups.length)
+            return;
+        const depth = clamp((side < 0 ? zone - x : x - W + zone) / zone, 0, 1);
+        const goal = this.goal + side * (2 + 8 * depth) * delta / 1000;
+        this.goal = this.loop ? goal : clamp(goal, this.groups[0].mid - 1.5, this.groups.at(-1).mid + 1.5);
+    }
+
+    /** Strich in der Lücke vor einer Gruppe oder am Ende; null: keiner. */
+    _showGap(next, bar) {
+        const last = this.groups.at(-1);
+        let place = null;
+        if (next && bar) {
+            const {x, y, w, h} = this._bounds((next === 'ende' ? last : next).item);
+            place = [next === 'ende' ? x + w + 1 : x - 5, y, h];
+        } else if (next) {
+            const {W, t, step, half, ringY} = this.g;
+            const column = next === 'ende' ? last.x0 + last.cols : next.x0 - 1;
+            // Liegt die Lücke außerhalb des Bildes, steht der Strich am Rand
+            const angle = clamp(around(column - this.turned, this.loop) * step, -half, half);
+            place = [clamp(this._screenX(angle) - 2, 8, W - 12), ringY - ROWS / 2 * t, ROWS * t];
+        }
+        if (!place) {
+            this.slotMark?.hide();
+            return;
+        }
+        this.slotMark ??= this._addSlotMark();
+        this.slotMark.show();
+        this.slotMark.set_position(Math.round(place[0]), Math.round(place[1]));
+        this.slotMark.set_size(4, Math.round(place[2]));
+    }
+
+    /** Ordnet die Gruppen neu. Kacheln, Namen und Felder gleiten danach an ihren Platz. */
+    _arrange(order) {
+        const {loop} = this;
+        const shown = this.groups[this.group];
+        // Im endlosen Ring ist vom Ende an den Anfang dieselbe Reihe: dann wandert der Blick mit und nichts bewegt sich
+        const turned = loop > 0 && order.every((group, i) => order[(i + 1) % order.length].index === (group.index + 1) % order.length);
+        const shifts = new Map();
+        let x = 0;
+        for (const group of order) {
+            shifts.set(group, x - group.x0);
+            x += group.cols + 1;
+        }
+        const along = turned ? around(shifts.get(order[0]), loop) : 0;
+        // Auf dem kürzeren Weg, auch über das Ende des Rings hinweg
+        const from = (now, goal) => goal + around(now + along - goal, loop);
+        order.forEach((group, index) => {
+            const shift = shifts.get(group);
+            group.index = index;
+            group.x0 += shift;
+            group.mid += shift;
+            group.cx0 = from(group.cx0, group.x0);
+            group.cmid = from(group.cmid, group.mid);
+            this.ruler.set_child_at_index(group.item, index);
+        });
+        for (const tile of this.tiles) {
+            tile.home.x += shifts.get(tile.group);
+            tile.x = tile.home.x;
+            tile.cx = from(tile.cx, tile.x);
+        }
+        this.turned += along;
+        this.goal += along;
+        this.groups = order;
+        this.group = shown.index;
+        this._wake();
+    }
+
+    _endGroupDrag() {
+        this.groupDrag = null;
+        this._dropSlot();
+        this._dropGhost();
+    }
+
+    /** Speichert die neue Reihenfolge und dreht zur verschobenen Gruppe. */
+    _dropGroup() {
+        this._followGroup(0); // die letzte Bewegung kann jünger sein als das letzte Bild
+        const {group, order, before} = this.groupDrag;
+        this._endGroupDrag();
+        if (order.some((other, i) => other !== this.groups[i]))
+            this._arrange(order);
+        this._turn(group.index);
+        this._selectNear();
+        this._mark();
+        this._hint();
+        if (order.every((other, i) => other === before[i]))
+            return;
+        if (!Groups.reorder(this.settings, group.name, order[group.index + 1]?.name ?? null, order[group.index - 1]?.name ?? null))
+            return;
+        groupProfiles.keep(this.settings);
+        this.hint.text = fill(_('Group “{name}” moved'), {name: Groups.title(group.name)});
+    }
+
+    /** Bricht das Verschieben ab: alles steht wieder wie zuvor. */
+    _cancelGroupDrag() {
+        if (!this.groupDrag)
+            return;
+        const {group, before} = this.groupDrag;
+        this._endGroupDrag();
+        if (this.press)
+            this.press.ended = true; // der Knopf ist noch gedrückt
+        if (before.some((other, i) => other !== this.groups[i]))
+            this._arrange(before);
+        this._turn(group.index);
+        this._hint();
+    }
+
     /** Ein Klick wählt das Ziel, der zweite wechselt hin; auf Wunsch wechselt schon der erste. */
     _clickPlate(press) {
         const now = GLib.get_monotonic_time() / 1000;
@@ -2466,6 +2723,11 @@ export class Deck {
             return EVENT_PROPAGATE;
         const symbol = event.get_key_symbol();
         const state = event.get_state();
+        if (this.groupDrag) {
+            if (symbol === Clutter.KEY_Escape)
+                this._cancelGroupDrag();
+            return EVENT_STOP;
+        }
         if (this.menu) {
             this._closeMenu();
             if (symbol === Clutter.KEY_Escape)

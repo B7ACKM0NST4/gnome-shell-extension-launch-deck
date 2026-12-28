@@ -134,6 +134,19 @@ export function remove(settings, name) {
     return true;
 }
 
+/** Setzt eine Gruppe vor eine andere, ohne before hinter after. Ausgeblendete Gruppen behalten so ihren Platz. */
+export function reorder(settings, name, before, after = null) {
+    const groups = load(settings);
+    const group = groups.find(other => other.name === name);
+    const rest = groups.filter(other => other !== group);
+    const at = rest.findIndex(other => other.name === (before ?? after));
+    if (!group || at < 0)
+        return false;
+    rest.splice(before === null ? at + 1 : at, 0, group);
+    save(settings, rest);
+    return true;
+}
+
 /** Hintergrundfarbe eines Ordners; leer: keine eigene. */
 export function setColor(settings, name, color) {
     const groups = load(settings);

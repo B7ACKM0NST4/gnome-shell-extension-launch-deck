@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -473,6 +473,9 @@ msgstr "无法启动 {app}：{message}"
 msgid "Release to place it here"
 msgstr "松开即可放在这里"
 
+msgid "Group “{name}” moved"
+msgstr "已移动分组“{name}”"
+
 msgid "Favorites"
 msgstr "收藏"
 
@@ -535,6 +538,23 @@ msgid ""
 "Off: whatever you remove, move or sort in the favorites folder stays "
 "unchanged in the dashboard."
 msgstr "关闭：您在收藏文件夹中移除、移动或排序的内容不会影响 Dash。"
+
+msgid "Moving groups"
+msgstr "移动分组"
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr "在 Launch Deck 中按住 Alt 并拖动分组名称，可在应用上方或底部栏中操作。"
+
+msgid "While dragging"
+msgstr "拖动时"
+
+msgid "Groups move aside immediately"
+msgstr "分组立即让位"
+
+msgid "A line marks the new place"
+msgstr "用线条标出新位置"
 
 msgid "Current groups"
 msgstr "当前分组"

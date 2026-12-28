@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -490,6 +490,9 @@ msgstr "{app} se nepodařilo spustit: {message}"
 msgid "Release to place it here"
 msgstr "Puštěním zařadíte sem"
 
+msgid "Group “{name}” moved"
+msgstr "Skupina „{name}“ přesunuta"
+
 msgid "Favorites"
 msgstr "Oblíbené"
 
@@ -554,6 +557,25 @@ msgid ""
 msgstr ""
 "Vypnuto: co ve složce oblíbených odeberete, přesunete nebo seřadíte, zůstane "
 "v Dashi beze změny."
+
+msgid "Moving groups"
+msgstr "Přesouvání skupin"
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr ""
+"V Launch Decku podržte Alt a přetáhněte název skupiny nad jejími aplikacemi "
+"nebo v liště dole."
+
+msgid "While dragging"
+msgstr "Při přetahování"
+
+msgid "Groups move aside immediately"
+msgstr "Skupiny se hned posunou"
+
+msgid "A line marks the new place"
+msgstr "Čára ukazuje nové místo"
 
 msgid "Current groups"
 msgstr "Aktuální skupiny"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -486,6 +486,9 @@ msgstr "{app} を起動できませんでした: {message}"
 msgid "Release to place it here"
 msgstr "離すとここに配置します"
 
+msgid "Group “{name}” moved"
+msgstr "グループ「{name}」を移動しました"
+
 msgid "Favorites"
 msgstr "お気に入り"
 
@@ -549,6 +552,25 @@ msgid ""
 "unchanged in the dashboard."
 msgstr ""
 "オフ: お気に入りフォルダーでの削除、移動、並べ替えは Dash に反映されません。"
+
+msgid "Moving groups"
+msgstr "グループの移動"
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr ""
+"Launch Deck で Alt を押しながら、アプリの上または下のバーにあるグループ名をド"
+"ラッグします。"
+
+msgid "While dragging"
+msgstr "ドラッグ中"
+
+msgid "Groups move aside immediately"
+msgstr "グループがすぐに場所を空ける"
+
+msgid "A line marks the new place"
+msgstr "線で新しい位置を示す"
 
 msgid "Current groups"
 msgstr "現在のグループ"

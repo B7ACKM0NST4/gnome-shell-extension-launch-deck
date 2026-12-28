@@ -59,6 +59,7 @@ cd gnome-shell-extension-launch-deck
 | Fläche doppelklicken | dorthin wechseln |
 | Programm nach oben ziehen | auf der Fläche öffnen, das Launch Deck bleibt offen |
 | Mausrad, `Bild auf/ab` | Gruppen drehen |
+| Gruppennamen mit gedrückter `Alt`-Taste ziehen | Reihenfolge der Gruppen ändern, über den Programmen oder in der Leiste unten; `Esc` bricht ab |
 | Gruppennamen doppelt oder rechts anklicken, `F2` | Gruppe umbenennen; `Enter` speichert, `Esc` bricht ab |
 | `Esc` | Suche leeren, Auswahl aufheben, schließen |
 
@@ -72,7 +73,7 @@ Mit der Extension „Grid Workspace Mover“ lassen sich die Arbeitsflächen auc
 - **Animation:** jede Animation in einem eigenen Tab mit ihren Reglern; unter „Allgemein“ die Auswahl für das Öffnen und das Starten, das allgemeine Tempo und ob das Wechseln auf die Animation wartet
 - **Nummern der Arbeitsflächen:** immer 1 bis x der Reihe nach, oder jede Fläche behält beim Verschieben ihre Nummer; mit Knopf zum Zurücksetzen
 - **Farben:** Tab für die aktuellen Farben (wirken sofort) und Tab für Farbprofile
-- **Gruppen:** Tab für die aktuellen Gruppen (anzeigen, umbenennen, anlegen, sortieren, Hintergrundfarbe, Programme verschieben, sortieren oder entfernen) und Tab für Gruppenprofile. Entfernte und neu installierte Programme liegen in „Unsortiert“.
+- **Gruppen:** Tab für die aktuellen Gruppen (anzeigen, umbenennen, anlegen, sortieren, Hintergrundfarbe, Programme verschieben, sortieren oder entfernen; ob Gruppen beim Ziehen sofort rücken oder ein Strich den Platz zeigt) und Tab für Gruppenprofile. Entfernte und neu installierte Programme liegen in „Unsortiert“.
 - **Profile:** Vorlagen bleiben unverändert. „Speichern unter …“ legt ein eigenes Profil an, das sich jede weitere Änderung sofort merkt.
 - **Erweiterungen:** zeigt die kompatiblen Extensions
 - **Info:** Version, Entwickler, Links zu GitHub und Discord, kompatible Extensions
@@ -106,6 +107,10 @@ Ohne Projektordner: `gnome-extensions uninstall launch-deck@andi.local`
 Das Launch Deck richtet sich nach der Systemsprache, sonst ist es Englisch. Die Übersetzungen sind mit KI entstanden und noch nicht von Muttersprachlern geprüft.
 
 Neue Sprache: `msginit -i po/launch-deck.pot -l <Kürzel> -o po/<Kürzel>.po` ausführen, Texte übersetzen, das Kürzel in `po/LINGUAS` eintragen und `./scripts/build.sh` ausführen. Nach Textänderungen im Code `./scripts/update-translations.sh` ausführen.
+
+## Änderungen
+
+Was in jeder Version neu ist: [CHANGELOG.de.md](CHANGELOG.de.md)
 
 ## Lizenz
 [GNU General Public License, Version 3](LICENSE) oder neuer (`GPL-3.0-or-later`)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -492,6 +492,9 @@ msgstr "Impossible de lancer {app} : {message}"
 msgid "Release to place it here"
 msgstr "Relâchez pour placer ici"
 
+msgid "Group “{name}” moved"
+msgstr "Groupe « {name} » déplacé"
+
 msgid "Favorites"
 msgstr "Favoris"
 
@@ -557,6 +560,25 @@ msgid ""
 msgstr ""
 "Désactivé : ce que vous retirez, déplacez ou triez dans le dossier des "
 "favoris reste inchangé dans le Dash."
+
+msgid "Moving groups"
+msgstr "Déplacer les groupes"
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr ""
+"Dans Launch Deck, maintenez Alt et faites glisser le nom d’un groupe, au-"
+"dessus de ses applications ou dans la barre du bas."
+
+msgid "While dragging"
+msgstr "Pendant le glissement"
+
+msgid "Groups move aside immediately"
+msgstr "Les groupes s’écartent aussitôt"
+
+msgid "A line marks the new place"
+msgstr "Un trait indique la nouvelle place"
 
 msgid "Current groups"
 msgstr "Groupes actuels"

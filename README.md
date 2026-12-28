@@ -61,6 +61,7 @@ cd gnome-shell-extension-launch-deck
 | Mouse wheel, `Page Up/Down` | rotate the groups |
 | Double-click a group name, `F2` | rename the group; `Enter` saves, `Esc` cancels |
 | Drag an app with `Alt` held down | move it within its folder or to another one |
+| Drag a group name with `Alt` held down | reorder the groups, above the apps or in the bar at the bottom; `Esc` cancels |
 | `Esc` | clear the search, clear the selection, close |
 
 If "Auto Move Windows" assigns a fixed workspace to an app, the app always opens there. If you had chosen another one, the assigned workspace flashes three times.
@@ -114,6 +115,10 @@ Without the project folder: `gnome-extensions uninstall launch-deck@andi.local`
 Launch Deck uses the system language and falls back to English. The translations were created with AI and have not been reviewed by native speakers yet.
 
 To add a language, run `msginit -i po/launch-deck.pot -l <code> -o po/<code>.po`, translate the texts, add the code to `po/LINGUAS` and run `./scripts/build.sh`. After changing texts in the code, run `./scripts/update-translations.sh`.
+
+## Changelog
+
+What is new in each version: [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 

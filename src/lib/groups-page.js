@@ -34,7 +34,12 @@ export class GroupsPage {
         settings.bind('sync-favorites', synced, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.connect('changed::sync-favorites', () => this._load());
         favorites.add(synced);
-        addTabs(this.page, [[_('Current groups'), [this.list, favorites]], [_('Group profiles'), [this.profiles.group]]]);
+        const moving = new Adw.PreferencesGroup({title: _('Moving groups'), description: _('In Launch Deck, hold Alt and drag the name of a group, above its apps or in the bar at the bottom.')});
+        const ways = ['ruecken', 'strich'];
+        const way = new Adw.ComboRow({title: _('While dragging'), model: Gtk.StringList.new([_('Groups move aside immediately'), _('A line marks the new place')]), selected: ways.indexOf(settings.get_string('group-drag'))});
+        way.connect('notify::selected', () => settings.set_string('group-drag', ways[way.selected]));
+        moving.add(way);
+        addTabs(this.page, [[_('Current groups'), [this.list, moving, favorites]], [_('Group profiles'), [this.profiles.group]]]);
         this._load();
     }
 

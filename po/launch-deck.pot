@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -481,6 +481,9 @@ msgstr ""
 msgid "Release to place it here"
 msgstr ""
 
+msgid "Group “{name}” moved"
+msgstr ""
+
 msgid "Favorites"
 msgstr ""
 
@@ -540,6 +543,23 @@ msgstr ""
 msgid ""
 "Off: whatever you remove, move or sort in the favorites folder stays "
 "unchanged in the dashboard."
+msgstr ""
+
+msgid "Moving groups"
+msgstr ""
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr ""
+
+msgid "While dragging"
+msgstr ""
+
+msgid "Groups move aside immediately"
+msgstr ""
+
+msgid "A line marks the new place"
 msgstr ""
 
 msgid "Current groups"

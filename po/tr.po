@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:16+0100\n"
+"POT-Creation-Date: 2026-12-28 23:16+0100\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -486,6 +486,9 @@ msgstr "{app} başlatılamadı: {message}"
 msgid "Release to place it here"
 msgstr "Buraya yerleştirmek için bırakın"
 
+msgid "Group “{name}” moved"
+msgstr "“{name}” grubu taşındı"
+
 msgid "Favorites"
 msgstr "Favoriler"
 
@@ -550,6 +553,25 @@ msgid ""
 msgstr ""
 "Kapalı: favoriler klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız "
 "her şey Dash'te değişmeden kalır."
+
+msgid "Moving groups"
+msgstr "Grupları taşıma"
+
+msgid ""
+"In Launch Deck, hold Alt and drag the name of a group, above its apps or in "
+"the bar at the bottom."
+msgstr ""
+"Launch Deck’te Alt tuşunu basılı tutup bir grubun adını uygulamalarının "
+"üstünden veya alttaki çubuktan sürükleyin."
+
+msgid "While dragging"
+msgstr "Sürüklerken"
+
+msgid "Groups move aside immediately"
+msgstr "Gruplar hemen kenara çekilir"
+
+msgid "A line marks the new place"
+msgstr "Bir çizgi yeni yeri gösterir"
 
 msgid "Current groups"
 msgstr "Geçerli gruplar"
