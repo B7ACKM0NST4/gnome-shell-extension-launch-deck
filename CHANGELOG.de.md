@@ -4,12 +4,19 @@
 
 Alle wichtigen Änderungen für Nutzer des Launch Decks, die neueste Version zuerst.
 
-## Unveröffentlicht
+## 0.2 – 29.12.2026
 
 ### Neu
 
+- **Mittlere Maustaste:** Ein Klick mit der mittleren Maustaste öffnet ein Programm auf der gewählten Arbeitsfläche und wechselt sofort dorthin, egal wie der Schalter unten links steht. Läuft es dort schon, kommt sein Fenster nach vorn.
 - **Gruppen mit der Maus verschieben:** `Alt` gedrückt halten und am Namen einer Gruppe ziehen, über ihren Programmen oder in der Leiste unten. Die neue Reihenfolge wird gespeichert, `Esc` bricht ab. Am linken und rechten Bildschirmrand drehen sich die Gruppen weiter.
 - **Anzeige beim Ziehen:** in den Einstellungen unter „Gruppen“ wählen, ob die anderen Gruppen sofort rücken (Standard) oder ein Strich den neuen Platz zeigt.
+- **GNOME 51:** Das Launch Deck unterstützt jetzt auch GNOME 51. Es braucht GNOME und läuft nicht unter KDE Plasma.
+
+### Behoben
+
+- **Wayland:** Programme, die bei offenem Launch Deck auf einer anderen Arbeitsfläche starten, sind dort sofort in der Vorschau zu sehen.
+- **Wayland:** Wischen mit drei Fingern öffnet nicht mehr die Übersicht hinter dem offenen Launch Deck.
 
 ## 0.1 – 27.12.2026
 

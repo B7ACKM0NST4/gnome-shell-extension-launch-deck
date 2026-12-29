@@ -13,11 +13,11 @@ Startmenü für GNOME auf der Windows-Taste: oben die Arbeitsflächen, unten die
 
 **In 15 Sprachen:** Englisch, Deutsch, Französisch, Spanisch, Italienisch, Niederländisch, Polnisch, Portugiesisch (Brasilien), Ukrainisch, Russisch, Türkisch, Tschechisch, Schwedisch, Japanisch und Chinesisch (vereinfacht).
 
-Getestet mit GNOME Shell 46 (Ubuntu 24.04, Basis von Zorin OS 18) und GNOME Shell 50 (Ubuntu 26.04).
+Für GNOME Shell 46 unter X11 (Zorin OS 18), GNOME Shell 50 unter Wayland (Ubuntu 26.04) und GNOME Shell 51 unter Wayland. Läuft nicht unter KDE Plasma.
 
 ## Voraussetzungen
 
-GNOME Shell 46 oder 50. Für die Installation aus dem Quellcode außerdem `python3`, `msgfmt` und `glib-compile-schemas` (Debian/Ubuntu: Pakete `python3`, `gettext` und `libglib2.0-bin`).
+GNOME Shell 46, 50 oder 51. Für die Installation aus dem Quellcode außerdem `python3`, `msgfmt` und `glib-compile-schemas` (Debian/Ubuntu: Pakete `python3`, `gettext` und `libglib2.0-bin`; CachyOS: `python`, `gettext` und `glib2`).
 
 ## Installieren
 
@@ -47,6 +47,7 @@ cd gnome-shell-extension-launch-deck
 | Windows-Taste, Knopf mit neun Punkten, `Super+A` | öffnen |
 | Tippen | Programme suchen, auch nach ihren Suchbegriffen: „discord“ findet Vesktop |
 | Programm anklicken, `Enter` | auf der gewählten Fläche öffnen |
+| Programm mit der mittleren Maustaste anklicken | öffnen und sofort zu seiner Fläche wechseln, egal wie der Schalter unten links steht |
 | Schalter unten links | nach dem Klick zur Fläche wechseln oder hier bleiben und weitere Programme verteilen; `Umschalt`+`Enter` kehrt es einmalig um |
 | `Strg`+Klick | einzelne Programme auswählen, auch aus verschiedenen Gruppen |
 | `Umschalt`+Klick | alle Programme vom zuletzt angeklickten bis hierher auswählen, innerhalb einer Gruppe |

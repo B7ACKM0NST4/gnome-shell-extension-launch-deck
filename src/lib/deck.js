@@ -33,6 +33,7 @@ const RIM = 8; // durchsichtiger Rand um den Rahmen einer Fläche, wie in style.
 const SOFT = 3; // durchsichtiger Rand um gezeichnete Schrift und ihren Kasten
 const AUTO_MOVE = 'auto-move-windows@gnome-shell-extensions.gcampax.github.com';
 const NOTE_ROW = 24; // Zeilenhöhe der Hinweise unter den Flächen
+const WAYLAND = Meta.is_wayland_compositor?.() ?? true; // neuere GNOME-Versionen kennen nur noch Wayland
 const PULSE = 0.6; // Umläufe je Sekunde bei 100 %
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -45,6 +46,13 @@ function label(text = '', style = '', params = {}) {
     const actor = new St.Label({text, style_class: style, y_align: Clutter.ActorAlign.CENTER, ...params});
     actor.clutter_text.ellipsize = Pango.EllipsizeMode.END;
     return actor;
+}
+
+/** Kasten, der seine Kinder untereinander legt. St.BoxLayout kennt „vertical“ ab GNOME 51 nicht mehr und „orientation“ vor GNOME 48 noch nicht, sein Layout kennt beides überall. */
+function column(params) {
+    const box = new St.BoxLayout(params);
+    box.layout_manager.orientation = Clutter.Orientation.VERTICAL;
+    return box;
 }
 
 // Trennstellen für lange Programmnamen; Pango kennt kein deutsches Wörterbuch
@@ -129,6 +137,7 @@ export class Deck {
         this.signals = [];
         this.orders = []; // laufende Starts, deren Fenster noch zugeteilt werden
         this.assigned = new Set();
+        this.moving = new Map(); // Wayland-Fenster, die nach ihrem ersten Bild umziehen, mit ihrer Zielfläche
         this.tiles = [];
         this.groups = [];
         this.plates = [];
@@ -214,6 +223,7 @@ export class Deck {
 
     destroy() {
         this.dirty = false;
+        this._moveWaiting();
         this._dropRenameTimer();
         this._dropHold();
         this._finishClose();
@@ -486,7 +496,7 @@ export class Deck {
         const {t} = this.g;
         const actor = new St.Widget({width: t, height: t, x: -t / 2, y: -t / 2, pivot_point: new Graphene.Point({x: 0.5, y: 0.5}), layout_manager: new Clutter.BinLayout(), accessible_name: app.get_name()});
         const face = new St.Widget({style_class: 'ld-tile', reactive: true, width: Math.round(t * 0.9), height: Math.round(t * 0.9), x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, layout_manager: new Clutter.BinLayout(), pivot_point: new Graphene.Point({x: 0.5, y: 0.5})});
-        const box = new St.BoxLayout({vertical: true, x_expand: true, y_expand: true, y_align: Clutter.ActorAlign.CENTER});
+        const box = column({x_expand: true, y_expand: true, y_align: Clutter.ActorAlign.CENTER});
         const icon = app.create_icon_texture(Math.round(t * 0.38));
         icon.x_align = Clutter.ActorAlign.CENTER;
         const name = new Schrift(hyphenate(app.get_name()), 'ld-name', {width: Math.round(t * 0.9) - 16, lines: 2, x_align: Clutter.ActorAlign.CENTER, style: 'margin-top: 4px;'});
@@ -530,7 +540,7 @@ export class Deck {
         this._closeMenu();
         const tiles = this.picked.has(tile) ? [...this.picked] : [tile];
         const targets = Groups.targets(this.settings);
-        const menu = new St.BoxLayout({style_class: 'ld-menu', vertical: true, reactive: true});
+        const menu = column({style_class: 'ld-menu', reactive: true});
         const pinned = Groups.favorites();
         const add = tiles.some(({app}) => !pinned.includes(app.get_id()));
         menu.add_child(this._menuItem(add ? _('Add to dashboard') : _('Remove from dashboard'), () => this._pinToDash(tiles, add)));
@@ -592,7 +602,7 @@ export class Deck {
 
     // ---------- Ordner anlegen und färben ----------
     _newMenu(title) {
-        const menu = new St.BoxLayout({style_class: 'ld-menu', vertical: true, reactive: true});
+        const menu = column({style_class: 'ld-menu', reactive: true});
         menu.add_child(label(title, 'ld-menu-title'));
         return menu;
     }
@@ -957,7 +967,7 @@ export class Deck {
                 continue;
             for (const source of global.get_window_actors()) {
                 const window = source.meta_window;
-                if (window.skip_taskbar || window.minimized || window.get_monitor() !== monitor.index || !window.located_on_workspace(workspace))
+                if (this.moving.has(window) || window.skip_taskbar || window.minimized || window.get_monitor() !== monitor.index || !window.located_on_workspace(workspace))
                     continue;
                 const clone = new Clutter.Clone({source, reactive: true, x: source.x - monitor.x, y: source.y - monitor.y});
                 clone.window = window;
@@ -991,7 +1001,7 @@ export class Deck {
     dropPress() {
         this._dropHold();
         this._cancelGroupDrag();
-        this.press = this.tap = null;
+        this.press = this.tap = this.middleTile = null;
     }
 
     _refillSoon() {
@@ -1009,12 +1019,17 @@ export class Deck {
     }
 
     _windowsOf(app, index = null) {
-        return app.get_windows().filter(window => !window.skip_taskbar && (index === null || window.get_workspace()?.index() === index));
+        return app.get_windows().filter(window => !window.skip_taskbar && (index === null || this._homeOf(window) === index));
+    }
+
+    /** Fläche eines Fensters; wartet es noch auf sein erstes Bild, zählt schon das Ziel. */
+    _homeOf(window) {
+        return this.moving.get(window)?.index ?? window.get_workspace()?.index() ?? -1;
     }
 
     /** Fläche, auf der das Programm läuft; die aktuelle geht vor. -1: läuft nicht. */
     _runsOn(app) {
-        const places = this._windowsOf(app).map(window => window.get_workspace()?.index() ?? -1).filter(index => index >= 0);
+        const places = this._windowsOf(app).map(window => this._homeOf(window)).filter(index => index >= 0);
         return places.includes(this.current) ? this.current : places[0] ?? -1;
     }
 
@@ -1084,6 +1099,7 @@ export class Deck {
             this._finishClose();
             return;
         }
+        this._holdGestures();
         this.opened = true;
         this._hint();
         this._mark();
@@ -1177,6 +1193,7 @@ export class Deck {
         this._endRename();
         this._endNotes();
         this._dropRenameTimer();
+        this._moveWaiting();
         this.opened = false;
         this.closing = true;
         this._dropHold();
@@ -1202,7 +1219,19 @@ export class Deck {
         this._run(1, 0, time, () => this._finishClose());
     }
 
+    /** Unter Wayland öffnet ein Wischen mit drei Fingern die Übersicht der Shell, auch hinter dem offenen Launch Deck. Solange es offen ist, ruht diese Geste. */
+    _holdGestures() {
+        const tracker = Main.overview._swipeTracker;
+        if (!tracker?.enabled)
+            return;
+        tracker.enabled = false;
+        this.heldTracker = tracker;
+    }
+
     _releaseGrab() {
+        if (this.heldTracker)
+            this.heldTracker.enabled = true;
+        this.heldTracker = null;
         this.stateSignals?.forEach(([object, id]) => object.disconnect(id));
         this.stateSignals = null;
         if (this.grab)
@@ -1218,6 +1247,7 @@ export class Deck {
         this._endRename(false);
         this._endNotes();
         this._setPicks([]);
+        this._moveWaiting();
         this._releaseGrab();
         this._dropGhost();
         this.transition?.stop();
@@ -1418,7 +1448,7 @@ export class Deck {
             this.busy = false;
             for (const {app, land} of starts) {
                 if (!this._windowsOf(app, land).length)
-                    this._start(app, land);
+                    this._start(app, land, stay);
             }
             this._setPicks([]);
             if (stay) {
@@ -1813,11 +1843,21 @@ export class Deck {
         this.busy = true;
         this._fly(tile, land, from, stay, () => {
             this.busy = false;
-            const moved = this._start(app, land);
+            const moved = this._start(app, land, stay);
             if (stay)
                 this._refillSoon();
             this._leave(stay, land, land === target ? [] : [{app, land}], moved);
         });
+    }
+
+    /** Mittlere Maustaste: startet und wechselt sofort auf die Fläche, ohne Flug und Hinweis und unabhängig vom Schalter unten links. */
+    _launchAndGo(tile) {
+        if (this.busy)
+            return;
+        const {app} = tile;
+        const land = this._landing(app, this._aim());
+        const window = this._windowsOf(app, land)[0] ?? this._start(app, land, false);
+        this.close(land, window, true);
     }
 
     // ---------- Vorgabe-Arbeitsflächen (Auto Move Windows) ----------
@@ -1923,8 +1963,12 @@ export class Deck {
         }
     }
 
-    /** Öffnet das Programm auf der Fläche oder holt sein einziges Fenster dorthin und gibt dieses zurück. */
-    _start(app, target) {
+    /**
+     * Öffnet das Programm auf der Fläche oder holt sein einziges Fenster dorthin und gibt dieses zurück.
+     * Wayland-Programme zeichnen auf einer unsichtbaren Fläche nichts, ihre Vorschau bliebe leer. Bleibt das
+     * Launch Deck offen, starten sie darum verdeckt auf der aktuellen Fläche (-1) und _bring holt sie zum Ziel.
+     */
+    _start(app, target, stay) {
         try {
             if (this._mustMove(app)) {
                 const [window] = this._windowsOf(app);
@@ -1932,10 +1976,11 @@ export class Deck {
                 return window;
             }
             this._expect(app, target);
+            const place = WAYLAND && stay ? -1 : target;
             if (app.state === Shell.AppState.STOPPED)
-                app.activate_full(target, global.get_current_time());
+                app.activate_full(place, global.get_current_time());
             else
-                app.open_new_window(target);
+                app.open_new_window(place);
         } catch (error) {
             Main.notifyError('Launch Deck', fill(_('{app} could not be started: {message}'), {app: app.get_name(), message: error.message}));
         }
@@ -2077,10 +2122,53 @@ export class Deck {
         this.assigned.add(window);
         order.got.push(window);
         order.last = this._now();
-        if (window.get_workspace()?.index() !== order.index && global.workspace_manager.get_workspace_by_index(order.index))
-            window.change_workspace_by_index(order.index, false);
+        if (window.get_workspace()?.index() !== order.index && global.workspace_manager.get_workspace_by_index(order.index)) {
+            if (this.opened && WAYLAND && window.get_client_type() === Meta.WindowClientType.WAYLAND && !order.before.has(window))
+                this._moveLater(window, order.index);
+            else
+                window.change_workspace_by_index(order.index, false);
+        }
         if (this.opened)
             this._refillSoon();
+    }
+
+    /** Zieht nach dem ersten Bild um, spätestens nach drei Sekunden. */
+    _moveLater(window, index) {
+        const actor = window.get_compositor_private();
+        if (!actor) {
+            window.change_workspace_by_index(index, false);
+            return;
+        }
+        const timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 3000, () => {
+            this._moveNow(window);
+            return GLib.SOURCE_REMOVE;
+        });
+        this.moving.set(window, {
+            index, timer, actor,
+            signals: [actor.connect('first-frame', () => this._moveNow(window)), actor.connect('destroy', () => this._stopWaiting(window))],
+        });
+    }
+
+    _stopWaiting(window) {
+        const {timer, actor, signals} = this.moving.get(window);
+        this.moving.delete(window);
+        GLib.source_remove(timer);
+        signals.forEach(id => actor.disconnect(id));
+    }
+
+    _moveNow(window) {
+        const {index} = this.moving.get(window);
+        this._stopWaiting(window);
+        // Die Fläche kann inzwischen weggefallen sein
+        if (global.workspace_manager.get_workspace_by_index(index))
+            window.change_workspace_by_index(index, false);
+        if (this.opened)
+            this._refillSoon();
+    }
+
+    /** Beim Schließen sofort, sonst stünden die Fenster kurz auf der falschen Fläche. */
+    _moveWaiting() {
+        [...this.moving.keys()].forEach(window => this._moveNow(window));
     }
 
     /** Meldet sich ein Fenster unter fremdem Namen, verrät sein Prozess, aus welcher .desktop-Datei er gestartet wurde. */
@@ -2178,6 +2266,8 @@ export class Deck {
             this._endRename();
             return EVENT_STOP;
         }
+        // Erst das Loslassen startet, sonst käme es schon beim neuen Fenster an
+        this.middleTile = button === Clutter.BUTTON_MIDDLE && !this.press ? hit.tile : null;
         if (button !== Clutter.BUTTON_PRIMARY || this.busy)
             return EVENT_STOP;
         const [x, y] = this._point(event);
@@ -2345,6 +2435,13 @@ export class Deck {
     }
 
     _release(event) {
+        if (event.get_button() === Clutter.BUTTON_MIDDLE) {
+            const tile = this.middleTile;
+            this.middleTile = null;
+            if (tile && this.opened && this._hit(event).tile === tile)
+                this._launchAndGo(tile);
+            return EVENT_STOP;
+        }
         const {press, drag} = this;
         this.press = this.drag = null;
         this._dropHold();

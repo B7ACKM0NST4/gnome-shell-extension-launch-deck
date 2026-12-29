@@ -7,7 +7,7 @@ TARGET=${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$UUID
 fail() { echo "Aborted: $*" >&2; exit 1; }
 [[ $EUID -ne 0 ]] || fail "Please run this without sudo."
 for tool in gnome-shell python3 glib-compile-schemas msgfmt gsettings; do
-    command -v "$tool" >/dev/null || fail "$tool is missing. On Debian and Ubuntu, install: gettext libglib2.0-bin python3"
+    command -v "$tool" >/dev/null || fail "$tool is missing. On Debian and Ubuntu, install: gettext libglib2.0-bin python3. On CachyOS and Arch: gettext glib2 python"
 done
 version=$(gnome-shell --version | grep -oE '[0-9]+' | head -1)
 grep -q "\"$version\"" src/metadata.json || fail "Launch Deck has not been tested with GNOME Shell $version."

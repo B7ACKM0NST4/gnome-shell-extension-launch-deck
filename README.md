@@ -13,11 +13,11 @@ A start menu for GNOME on the Windows key: workspaces at the top, apps in groups
 
 **Available in 15 languages:** English, German, French, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Ukrainian, Russian, Turkish, Czech, Swedish, Japanese and Chinese (simplified).
 
-Tested with GNOME Shell 46 (Ubuntu 24.04, base of Zorin OS 18) and GNOME Shell 50 (Ubuntu 26.04).
+For GNOME Shell 46 on X11 (Zorin OS 18), GNOME Shell 50 on Wayland (Ubuntu 26.04) and GNOME Shell 51 on Wayland. Does not run on KDE Plasma.
 
 ## Requirements
 
-GNOME Shell 46 or 50. Installing from source also needs `python3`, `msgfmt` and `glib-compile-schemas` (Debian/Ubuntu: packages `python3`, `gettext` and `libglib2.0-bin`).
+GNOME Shell 46, 50 or 51. Installing from source also needs `python3`, `msgfmt` and `glib-compile-schemas` (Debian/Ubuntu: packages `python3`, `gettext` and `libglib2.0-bin`; CachyOS: `python`, `gettext` and `glib2`).
 
 ## Installation
 
@@ -48,6 +48,7 @@ cd gnome-shell-extension-launch-deck
 | Windows key, nine-dot button, `Super+A` | open |
 | Type | search apps, including their keywords: "discord" finds Vesktop |
 | Click an app, `Enter` | open it on the selected workspace |
+| Middle-click an app | open it and go to its workspace right away, whatever the switch at the bottom left says |
 | Switch at the bottom left | after launching, go to the workspace or stay and place more apps; `Shift`+`Enter` reverses this once |
 | `Ctrl`+click | select individual apps, also across groups |
 | `Shift`+click | select all apps from the last clicked one to this one, within a group |
