@@ -4,6 +4,14 @@
 
 All notable changes for users of Launch Deck, newest version first.
 
+## Plasma 0.1 – 2026-12-30 (CachyOS)
+
+First version for KDE Plasma, tested on CachyOS with Plasma 6.8 (Wayland). The GNOME extension stays at 0.4.1.
+
+### Added
+
+- **Launch Deck for KDE Plasma:** Windows key, workspaces with live preview, groups, search, opening apps on the selected workspace, moving apps between folders. What is still missing compared to GNOME is listed in the [README for Plasma](plasma/README.md).
+
 ## 0.4.1 – 2026-12-30 (Zorin OS and Ubuntu)
 
 ### Changed

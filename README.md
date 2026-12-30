@@ -13,7 +13,7 @@ A start menu for GNOME on the Windows key: workspaces at the top, apps in groups
 
 **Available in 15 languages:** English, German, French, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Ukrainian, Russian, Turkish, Czech, Swedish, Japanese and Chinese (simplified).
 
-For GNOME Shell 46 on X11 (Zorin OS 18), GNOME Shell 50 on Wayland (Ubuntu 26.04) and GNOME Shell 51 on Wayland. Does not run on KDE Plasma.
+For GNOME Shell 46 on X11 (Zorin OS 18), GNOME Shell 50 on Wayland (Ubuntu 26.04) and GNOME Shell 51 on Wayland. For KDE Plasma (CachyOS) there is a [separate version](plasma/README.md) with the basic features.
 
 ## Requirements
 
@@ -120,6 +120,7 @@ Without the project folder: `gnome-extensions uninstall launch-deck@b7ackm0nst4`
 │   ├── lib/                 Start menu, groups, profiles, settings pages
 │   │   └── animations/          Built-in animations and the template
 │   └── schemas/             Setting keys, ranges and defaults
+├── plasma/              The separate version for KDE Plasma
 ├── po/                  Translations (source files)
 ├── scripts/             Build, install, uninstall and update translations
 ├── screenshots/         Images for this page

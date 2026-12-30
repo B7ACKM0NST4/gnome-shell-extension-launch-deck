@@ -13,7 +13,7 @@ Startmenü für GNOME auf der Windows-Taste: oben die Arbeitsflächen, unten die
 
 **In 15 Sprachen:** Englisch, Deutsch, Französisch, Spanisch, Italienisch, Niederländisch, Polnisch, Portugiesisch (Brasilien), Ukrainisch, Russisch, Türkisch, Tschechisch, Schwedisch, Japanisch und Chinesisch (vereinfacht).
 
-Für GNOME Shell 46 unter X11 (Zorin OS 18), GNOME Shell 50 unter Wayland (Ubuntu 26.04) und GNOME Shell 51 unter Wayland. Läuft nicht unter KDE Plasma.
+Für GNOME Shell 46 unter X11 (Zorin OS 18), GNOME Shell 50 unter Wayland (Ubuntu 26.04) und GNOME Shell 51 unter Wayland. Für KDE Plasma (CachyOS) gibt es eine [eigene Version](plasma/README.de.md) mit den Grundfunktionen.
 
 ## Voraussetzungen
 

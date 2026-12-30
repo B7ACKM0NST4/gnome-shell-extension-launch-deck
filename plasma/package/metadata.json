@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{"Name": "B7ACKM0NST4"}],
+        "Category": "Window Management",
+        "Description": "A start menu on the Windows key: workspaces at the top, apps in groups below.",
+        "Description[de]": "Startmenü auf der Windows-Taste: oben die Arbeitsflächen, unten die Programme in Gruppen.",
+        "EnabledByDefault": false,
+        "Id": "launch-deck",
+        "License": "GPL-3.0-or-later",
+        "Name": "Launch Deck",
+        "Version": "0.1",
+        "Website": "https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "declarativescript"
+}
