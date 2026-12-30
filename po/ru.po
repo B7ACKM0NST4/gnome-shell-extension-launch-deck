@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -44,6 +44,24 @@ msgstr "Перейти к пространству"
 
 msgid "Stay in Launch Deck"
 msgstr "Остаться в Launch Deck"
+
+msgid "Opening subfolders"
+msgstr "Открытие вложенных папок"
+
+msgid "Drag one app onto another to create one."
+msgstr "Чтобы создать, перетащите приложение на другое."
+
+msgid "Between the apps"
+msgstr "Между приложениями"
+
+msgid "In a panel"
+msgstr "На панели"
+
+msgid "After middle-clicking a subfolder"
+msgstr "После щелчка по вложенной папке средней кнопкой"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "Средняя кнопка мыши открывает все приложения в ней."
 
 msgid "Search bar and line"
 msgstr "Строка поиска и линия"
@@ -343,6 +361,9 @@ msgstr "Настройки папки {name}"
 msgid "Drag apps here"
 msgstr "Перетащите приложения сюда"
 
+msgid "Subfolder {name}"
+msgstr "Вложенная папка {name}"
+
 msgid "Remove from “{name}”"
 msgstr "Убрать из «{name}»"
 
@@ -388,6 +409,18 @@ msgstr[0] "{count} приложение"
 msgstr[1] "{count} приложения"
 msgstr[2] "{count} приложений"
 
+msgid "Open all apps"
+msgstr "Открыть все приложения"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Dissolve subfolder"
+msgstr "Расформировать вложенную папку"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "Вложенная папка «{name}» расформирована"
+
 msgid "Show {name}"
 msgstr "Показывать {name}"
 
@@ -403,9 +436,6 @@ msgstr "Скрыть: {name}"
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr ""
 "Скрыто: {name}. Чтобы вернуть, щёлкните правой кнопкой по пустому месту"
-
-msgid "Rename"
-msgstr "Переименовать"
 
 msgid "Custom color"
 msgstr "Свой цвет"
@@ -455,6 +485,9 @@ msgstr "Применить и запомнить цвет"
 msgid "Group name"
 msgstr "Название группы"
 
+msgid "Folder name"
+msgstr "Название папки"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter сохраняет, Esc отменяет"
 
@@ -494,14 +527,14 @@ msgstr "Приложение не найдено"
 msgid "Empty folder"
 msgstr "Пустая папка"
 
+msgid "middle-click opens all on"
+msgstr "средняя кнопка открывает всё на"
+
 msgid "running, jump to"
 msgstr "работает, перейти на:"
 
 msgid "bring to"
 msgstr "перенести сюда:"
-
-msgid "sort into"
-msgstr "вставить в:"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "У {app} закреплённое рабочее пространство: {workspace}"
@@ -514,6 +547,18 @@ msgstr[2] "(и ещё {count})"
 
 msgid "{app} could not be started: {message}"
 msgstr "Не удалось запустить {app}: {message}"
+
+msgid "new subfolder with"
+msgstr "новая вложенная папка с"
+
+msgid "sort into"
+msgstr "вставить в:"
+
+msgid "Release to add it to the subfolder"
+msgstr "Отпустите, чтобы добавить во вложенную папку"
+
+msgid "Release to create a subfolder"
+msgstr "Отпустите, чтобы создать вложенную папку"
 
 msgid "Release to place it here"
 msgstr "Отпустите, чтобы вставить здесь"
@@ -542,14 +587,20 @@ msgstr "Система"
 msgid "New folder"
 msgstr "Новая папка"
 
+msgid "The folder needs a name."
+msgstr "Папке нужно название."
+
+msgid "This folder no longer exists."
+msgstr "Этой папки больше нет."
+
+msgid "“{name}” already exists."
+msgstr "«{name}» уже существует."
+
 msgid "The group needs a name."
 msgstr "Группе нужно название."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "«{name}» — постоянная папка, её название не меняется."
-
-msgid "“{name}” already exists."
-msgstr "«{name}» уже существует."
 
 msgid "Groups"
 msgstr "Группы"
@@ -579,13 +630,17 @@ msgstr "Синхронизировать папку «Dash» с Dash"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Выключено: всё, что вы убираете, перемещаете или сортируете в папке «Dash», в Dash не меняется."
+msgstr ""
+"Выключено: всё, что вы убираете, перемещаете или сортируете в папке «Dash», "
+"в Dash не меняется."
 
 msgid "Visibility when dimmed"
 msgstr "Видимость при приглушении"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "В процентах. Чтобы приглушить папку «Dash», щёлкните по ней правой кнопкой в Launch Deck."
+msgstr ""
+"В процентах. Чтобы приглушить папку «Dash», щёлкните по ней правой кнопкой в "
+"Launch Deck."
 
 msgid "Moving groups"
 msgstr "Перемещение групп"
@@ -638,9 +693,6 @@ msgstr "Убрать также из Dash и поместить в «Неотс�
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Убрать из папки и поместить в «Неотсортированные»"
-
-msgid "Folder name"
-msgstr "Название папки"
 
 msgid "Create"
 msgstr "Создать"

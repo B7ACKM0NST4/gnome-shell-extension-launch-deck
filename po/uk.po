@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -44,6 +44,24 @@ msgstr "Перейти до простору"
 
 msgid "Stay in Launch Deck"
 msgstr "Залишитися в Launch Deck"
+
+msgid "Opening subfolders"
+msgstr "Відкриття вкладених тек"
+
+msgid "Drag one app onto another to create one."
+msgstr "Щоб створити, перетягніть програму на іншу."
+
+msgid "Between the apps"
+msgstr "Між програмами"
+
+msgid "In a panel"
+msgstr "На панелі"
+
+msgid "After middle-clicking a subfolder"
+msgstr "Після клацання вкладеної теки середньою кнопкою"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "Середня кнопка миші відкриває всі програми в ній."
 
 msgid "Search bar and line"
 msgstr "Панель пошуку й лінія"
@@ -342,6 +360,9 @@ msgstr "Налаштування теки {name}"
 msgid "Drag apps here"
 msgstr "Перетягніть програми сюди"
 
+msgid "Subfolder {name}"
+msgstr "Вкладена тека {name}"
+
 msgid "Remove from “{name}”"
 msgstr "Вилучити з «{name}»"
 
@@ -387,6 +408,18 @@ msgstr[0] "{count} програма"
 msgstr[1] "{count} програми"
 msgstr[2] "{count} програм"
 
+msgid "Open all apps"
+msgstr "Відкрити всі програми"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Dissolve subfolder"
+msgstr "Розформувати вкладену теку"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "Вкладену теку «{name}» розформовано"
+
 msgid "Show {name}"
 msgstr "Показувати {name}"
 
@@ -402,9 +435,6 @@ msgstr "Сховати: {name}"
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr ""
 "Сховано: {name}. Щоб повернути, клацніть правою кнопкою на вільному місці"
-
-msgid "Rename"
-msgstr "Перейменувати"
 
 msgid "Custom color"
 msgstr "Власний колір"
@@ -454,6 +484,9 @@ msgstr "Застосувати й запам’ятати колір"
 msgid "Group name"
 msgstr "Назва групи"
 
+msgid "Folder name"
+msgstr "Назва теки"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter зберігає, Esc скасовує"
 
@@ -493,14 +526,14 @@ msgstr "Програму не знайдено"
 msgid "Empty folder"
 msgstr "Порожня тека"
 
+msgid "middle-click opens all on"
+msgstr "середня кнопка відкриває все на"
+
 msgid "running, jump to"
 msgstr "працює, перейти на:"
 
 msgid "bring to"
 msgstr "перенести сюди:"
-
-msgid "sort into"
-msgstr "вставити в:"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} має закріплений робочий простір: {workspace}"
@@ -513,6 +546,18 @@ msgstr[2] "(і ще {count})"
 
 msgid "{app} could not be started: {message}"
 msgstr "Не вдалося запустити {app}: {message}"
+
+msgid "new subfolder with"
+msgstr "нова вкладена тека з"
+
+msgid "sort into"
+msgstr "вставити в:"
+
+msgid "Release to add it to the subfolder"
+msgstr "Відпустіть, щоб додати до вкладеної теки"
+
+msgid "Release to create a subfolder"
+msgstr "Відпустіть, щоб створити вкладену теку"
 
 msgid "Release to place it here"
 msgstr "Відпустіть, щоб вставити тут"
@@ -541,14 +586,20 @@ msgstr "Система"
 msgid "New folder"
 msgstr "Нова тека"
 
+msgid "The folder needs a name."
+msgstr "Теці потрібна назва."
+
+msgid "This folder no longer exists."
+msgstr "Цієї теки більше немає."
+
+msgid "“{name}” already exists."
+msgstr "«{name}» уже існує."
+
 msgid "The group needs a name."
 msgstr "Групі потрібна назва."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "«{name}» є сталою текою і зберігає свою назву."
-
-msgid "“{name}” already exists."
-msgstr "«{name}» уже існує."
 
 msgid "Groups"
 msgstr "Групи"
@@ -578,13 +629,17 @@ msgstr "Синхронізувати теку «Dash» з Dash"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Вимкнено: усе, що ви вилучаєте, переміщуєте чи впорядковуєте в теці «Dash», у Dash не змінюється."
+msgstr ""
+"Вимкнено: усе, що ви вилучаєте, переміщуєте чи впорядковуєте в теці «Dash», "
+"у Dash не змінюється."
 
 msgid "Visibility when dimmed"
 msgstr "Видимість після приглушення"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "У відсотках. Щоб приглушити теку «Dash», клацніть її правою кнопкою в Launch Deck."
+msgstr ""
+"У відсотках. Щоб приглушити теку «Dash», клацніть її правою кнопкою в Launch "
+"Deck."
 
 msgid "Moving groups"
 msgstr "Переміщення груп"
@@ -637,9 +692,6 @@ msgstr "Вилучити також із Dash і покласти в «Невп�
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Вилучити з теки й покласти в «Невпорядковані»"
-
-msgid "Folder name"
-msgstr "Назва теки"
 
 msgid "Create"
 msgstr "Створити"

@@ -16,6 +16,8 @@ const {DEFAULT} = Gio.SettingsBindFlags;
 const CHOICES = [
     ['click', _('Click on a workspace'), _('When clicking selects, a double-click switches.'), {ziel: _('Select as target'), wechseln: _('Switch right away')}],
     ['after-launch', _('After clicking an app'), _('Shift+Enter reverses this once.'), {wechseln: _('Go to workspace'), bleiben: _('Stay in Launch Deck')}],
+    ['subfolder-view', _('Opening subfolders'), _('Drag one app onto another to create one.'), {halbrund: _('Between the apps'), feld: _('In a panel')}],
+    ['subfolder-launch', _('After middle-clicking a subfolder'), _('The middle mouse button opens all apps in it.'), {wechseln: _('Go to workspace'), bleiben: _('Stay in Launch Deck')}],
     ['line', _('Search bar and line'), _('Offset: bar further up, line visible below it'), {versetzt: _('Offset'), dahinter: _('Same height')}],
     ['size', _('App size'), '', {klein: _('Small'), mittel: _('Medium'), gross: _('Large')}],
 ];

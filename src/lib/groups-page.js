@@ -81,7 +81,8 @@ export class GroupsPage {
 
     _groupRow(group, index) {
         const fresh = group.name === Groups.NEW_GROUP && !group.favorites;
-        const ids = group.favorites ? Groups.favoriteApps(this.settings, group).filter(id => this.apps.has(id)) : group.apps.filter(id => this.apps.has(id));
+        const ids = (group.favorites ? Groups.favoriteApps(this.settings, group) : group.apps).filter(id => this.apps.has(id));
+        const items = Groups.arrange(ids, group.subs);
         const row = new Adw.ExpanderRow({title: Groups.title(group.name), use_markup: false, subtitle: [n_('{count} app', '{count} apps', ids.length), group.hidden ? _('hidden') : ''].filter(Boolean).join(' · '), expanded: this.expanded.has(group.name)});
         row.connect('notify::expanded', () => this.expanded[row.expanded ? 'add' : 'delete'](group.name));
         const move = step => {
@@ -114,7 +115,13 @@ export class GroupsPage {
         const targets = this.groups.filter(other => other !== group);
         // Zeilen erst beim Aufklappen bauen, sonst öffnet das Fenster träge
         const build = () => {
-            ids.forEach((id, at) => row.add_row(this._appRow(id, group, targets, ids, at)));
+            items.forEach(({id, sub, ids: members}, at) => {
+                if (!sub) {
+                    row.add_row(this._appRow(id, group, targets, items.map(({first}) => first), at));
+                    return;
+                }
+                members.forEach((member, i) => row.add_row(this._appRow(member, group, targets, members, i, sub)));
+            });
             if (!group.favorites && !fresh) {
                 const remove = new Adw.ActionRow({title: _('Delete group'), subtitle: _('Its apps go to “Unsorted”.')});
                 remove.add_suffix(button(_('Delete'), () => {
@@ -135,19 +142,22 @@ export class GroupsPage {
         return row;
     }
 
-    _appRow(id, group, targets, ids, at) {
+    /** ids: was daneben liegt, je Unterordner nur ein Programm. sub: Unterordner, in dem das Programm liegt. */
+    _appRow(id, group, targets, ids, at, sub = null) {
         const app = this.apps.get(id);
         const row = new Adw.ActionRow({title: app.get_name(), use_markup: false, title_lines: 2});
+        if (sub)
+            row.subtitle = fill(_('Subfolder {name}'), {name: sub});
         row.add_prefix(new Gtk.Image({gicon: app.get_icon(), pixel_size: 28}));
         // Angeheftete Programme stehen auch in ihrer Gruppe. Nur wer sie unter den Favoriten verschiebt, nimmt sie dort heraus.
-        const place = (name, before = null) => {
-            Groups.move(this.settings, [id], name, {before, unpin: group.favorites === true});
+        const place = (name, before = null, into = null) => {
+            Groups.move(this.settings, [id], name, {before, into, unpin: group.favorites === true});
             this._saved();
         };
         const arrows = new Gtk.Box({css_classes: ['linked'], valign: Gtk.Align.CENTER});
         for (const [icon_name, tooltip_text, possible, before] of [['go-up-symbolic', _('Move up'), at > 0, ids[at - 1]], ['go-down-symbolic', _('Move down'), at < ids.length - 1, ids[at + 2] ?? null]]) {
             const arrow = new Gtk.Button({icon_name, tooltip_text, sensitive: possible});
-            arrow.connect('clicked', () => place(group.name, before));
+            arrow.connect('clicked', () => place(group.name, before, sub));
             arrows.append(arrow);
         }
         row.add_suffix(arrows);

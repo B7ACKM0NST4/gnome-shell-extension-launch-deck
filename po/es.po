@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "Ir al área"
 
 msgid "Stay in Launch Deck"
 msgstr "Quedarse en Launch Deck"
+
+msgid "Opening subfolders"
+msgstr "Apertura de subcarpetas"
+
+msgid "Drag one app onto another to create one."
+msgstr "Para crear una, arrastra una aplicación sobre otra."
+
+msgid "Between the apps"
+msgstr "Entre las aplicaciones"
+
+msgid "In a panel"
+msgstr "En un panel"
+
+msgid "After middle-clicking a subfolder"
+msgstr "Tras pulsar una subcarpeta con el botón central"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "El botón central del ratón abre todas sus aplicaciones."
 
 msgid "Search bar and line"
 msgstr "Barra de búsqueda y línea"
@@ -342,6 +360,9 @@ msgstr "Ajustes de la carpeta {name}"
 msgid "Drag apps here"
 msgstr "Arrastra aplicaciones aquí"
 
+msgid "Subfolder {name}"
+msgstr "Subcarpeta {name}"
+
 msgid "Remove from “{name}”"
 msgstr "Quitar de «{name}»"
 
@@ -386,6 +407,18 @@ msgid_plural "{count} apps"
 msgstr[0] "{count} aplicación"
 msgstr[1] "{count} aplicaciones"
 
+msgid "Open all apps"
+msgstr "Abrir todas las aplicaciones"
+
+msgid "Rename"
+msgstr "Renombrar"
+
+msgid "Dissolve subfolder"
+msgstr "Deshacer subcarpeta"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "Subcarpeta «{name}» deshecha"
+
 msgid "Show {name}"
 msgstr "Mostrar {name}"
 
@@ -402,9 +435,6 @@ msgid "{name} hidden, right-click an empty area to show it again"
 msgstr ""
 "{name}: carpeta oculta; clic derecho en una zona vacía para volver a "
 "mostrarla"
-
-msgid "Rename"
-msgstr "Renombrar"
 
 msgid "Custom color"
 msgstr "Color propio"
@@ -453,6 +483,9 @@ msgstr "Aplicar y recordar el color"
 msgid "Group name"
 msgstr "Nombre del grupo"
 
+msgid "Folder name"
+msgstr "Nombre de la carpeta"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Intro guarda, Esc cancela"
 
@@ -492,14 +525,14 @@ msgstr "No se encontró ninguna aplicación"
 msgid "Empty folder"
 msgstr "Carpeta vacía"
 
+msgid "middle-click opens all on"
+msgstr "el botón central abre todo en"
+
 msgid "running, jump to"
 msgstr "abierta, ir a"
 
 msgid "bring to"
 msgstr "traer a"
-
-msgid "sort into"
-msgstr "ordenar en"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} tiene un área de trabajo fija: {workspace}"
@@ -511,6 +544,18 @@ msgstr[1] "(y {count} más)"
 
 msgid "{app} could not be started: {message}"
 msgstr "No se pudo iniciar {app}: {message}"
+
+msgid "new subfolder with"
+msgstr "nueva subcarpeta con"
+
+msgid "sort into"
+msgstr "ordenar en"
+
+msgid "Release to add it to the subfolder"
+msgstr "Suelta para añadirla a la subcarpeta"
+
+msgid "Release to create a subfolder"
+msgstr "Suelta para crear una subcarpeta"
 
 msgid "Release to place it here"
 msgstr "Suelta para colocarla aquí"
@@ -539,14 +584,20 @@ msgstr "Sistema"
 msgid "New folder"
 msgstr "Nueva carpeta"
 
+msgid "The folder needs a name."
+msgstr "La carpeta necesita un nombre."
+
+msgid "This folder no longer exists."
+msgstr "Esta carpeta ya no existe."
+
+msgid "“{name}” already exists."
+msgstr "«{name}» ya existe."
+
 msgid "The group needs a name."
 msgstr "El grupo necesita un nombre."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "«{name}» es fijo y conserva su nombre."
-
-msgid "“{name}” already exists."
-msgstr "«{name}» ya existe."
 
 msgid "Groups"
 msgstr "Grupos"
@@ -576,13 +627,17 @@ msgstr "Sincronizar la carpeta «Dash» con el Dash"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Desactivado: lo que quite, mueva u ordene en la carpeta «Dash» no cambia en el Dash."
+msgstr ""
+"Desactivado: lo que quite, mueva u ordene en la carpeta «Dash» no cambia en "
+"el Dash."
 
 msgid "Visibility when dimmed"
 msgstr "Visibilidad al atenuar"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "En porcentaje. Haga clic derecho en la carpeta «Dash» en Launch Deck para atenuarla."
+msgstr ""
+"En porcentaje. Haga clic derecho en la carpeta «Dash» en Launch Deck para "
+"atenuarla."
 
 msgid "Moving groups"
 msgstr "Mover grupos"
@@ -635,9 +690,6 @@ msgstr "Quitar también del Dash y poner en «Sin clasificar»"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Quitar de la carpeta y poner en «Sin clasificar»"
-
-msgid "Folder name"
-msgstr "Nombre de la carpeta"
 
 msgid "Create"
 msgstr "Crear"

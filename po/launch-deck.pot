@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,6 +48,24 @@ msgid "Go to workspace"
 msgstr ""
 
 msgid "Stay in Launch Deck"
+msgstr ""
+
+msgid "Opening subfolders"
+msgstr ""
+
+msgid "Drag one app onto another to create one."
+msgstr ""
+
+msgid "Between the apps"
+msgstr ""
+
+msgid "In a panel"
+msgstr ""
+
+msgid "After middle-clicking a subfolder"
+msgstr ""
+
+msgid "The middle mouse button opens all apps in it."
 msgstr ""
 
 msgid "Search bar and line"
@@ -334,6 +352,9 @@ msgstr ""
 msgid "Drag apps here"
 msgstr ""
 
+msgid "Subfolder {name}"
+msgstr ""
+
 msgid "Remove from “{name}”"
 msgstr ""
 
@@ -378,6 +399,18 @@ msgid_plural "{count} apps"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Open all apps"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Dissolve subfolder"
+msgstr ""
+
+msgid "Subfolder “{name}” dissolved"
+msgstr ""
+
 msgid "Show {name}"
 msgstr ""
 
@@ -391,9 +424,6 @@ msgid "Hide {name}"
 msgstr ""
 
 msgid "{name} hidden, right-click an empty area to show it again"
-msgstr ""
-
-msgid "Rename"
 msgstr ""
 
 msgid "Custom color"
@@ -443,6 +473,9 @@ msgstr ""
 msgid "Group name"
 msgstr ""
 
+msgid "Folder name"
+msgstr ""
+
 msgid "Enter saves, Esc cancels"
 msgstr ""
 
@@ -482,13 +515,13 @@ msgstr ""
 msgid "Empty folder"
 msgstr ""
 
+msgid "middle-click opens all on"
+msgstr ""
+
 msgid "running, jump to"
 msgstr ""
 
 msgid "bring to"
-msgstr ""
-
-msgid "sort into"
 msgstr ""
 
 msgid "{app} has a fixed workspace: {workspace}"
@@ -500,6 +533,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "{app} could not be started: {message}"
+msgstr ""
+
+msgid "new subfolder with"
+msgstr ""
+
+msgid "sort into"
+msgstr ""
+
+msgid "Release to add it to the subfolder"
+msgstr ""
+
+msgid "Release to create a subfolder"
 msgstr ""
 
 msgid "Release to place it here"
@@ -529,13 +574,19 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
+msgid "The folder needs a name."
+msgstr ""
+
+msgid "This folder no longer exists."
+msgstr ""
+
+msgid "“{name}” already exists."
+msgstr ""
+
 msgid "The group needs a name."
 msgstr ""
 
 msgid "“{name}” is fixed and keeps its name."
-msgstr ""
-
-msgid "“{name}” already exists."
 msgstr ""
 
 msgid "Groups"
@@ -620,9 +671,6 @@ msgid "Remove from the dashboard too and put into “Unsorted”"
 msgstr ""
 
 msgid "Remove from the folder and put into “Unsorted”"
-msgstr ""
-
-msgid "Folder name"
 msgstr ""
 
 msgid "Create"

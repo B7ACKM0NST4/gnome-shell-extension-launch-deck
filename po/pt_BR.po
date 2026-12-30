@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "Ir para o espaço"
 
 msgid "Stay in Launch Deck"
 msgstr "Ficar no Launch Deck"
+
+msgid "Opening subfolders"
+msgstr "Abertura de subpastas"
+
+msgid "Drag one app onto another to create one."
+msgstr "Para criar uma, arraste um aplicativo sobre outro."
+
+msgid "Between the apps"
+msgstr "Entre os aplicativos"
+
+msgid "In a panel"
+msgstr "Em um painel"
+
+msgid "After middle-clicking a subfolder"
+msgstr "Após clicar em uma subpasta com o botão do meio"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "O botão do meio do mouse abre todos os aplicativos dela."
 
 msgid "Search bar and line"
 msgstr "Barra de pesquisa e linha"
@@ -344,6 +362,9 @@ msgstr "Configurações da pasta {name}"
 msgid "Drag apps here"
 msgstr "Arraste aplicativos para cá"
 
+msgid "Subfolder {name}"
+msgstr "Subpasta {name}"
+
 msgid "Remove from “{name}”"
 msgstr "Remover de “{name}”"
 
@@ -388,6 +409,18 @@ msgid_plural "{count} apps"
 msgstr[0] "{count} aplicativo"
 msgstr[1] "{count} aplicativos"
 
+msgid "Open all apps"
+msgstr "Abrir todos os aplicativos"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Dissolve subfolder"
+msgstr "Desfazer subpasta"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "Subpasta “{name}” desfeita"
+
 msgid "Show {name}"
 msgstr "Mostrar {name}"
 
@@ -404,9 +437,6 @@ msgid "{name} hidden, right-click an empty area to show it again"
 msgstr ""
 "{name}: pasta oculta, clique com o botão direito em uma área vazia para "
 "mostrá-la de novo"
-
-msgid "Rename"
-msgstr "Renomear"
 
 msgid "Custom color"
 msgstr "Cor própria"
@@ -455,6 +485,9 @@ msgstr "Aplicar e lembrar a cor"
 msgid "Group name"
 msgstr "Nome do grupo"
 
+msgid "Folder name"
+msgstr "Nome da pasta"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter salva, Esc cancela"
 
@@ -494,14 +527,14 @@ msgstr "Nenhum aplicativo encontrado"
 msgid "Empty folder"
 msgstr "Pasta vazia"
 
+msgid "middle-click opens all on"
+msgstr "o botão do meio abre tudo em"
+
 msgid "running, jump to"
 msgstr "aberto, ir para"
 
 msgid "bring to"
 msgstr "trazer para"
-
-msgid "sort into"
-msgstr "inserir em"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} tem um espaço de trabalho fixo: {workspace}"
@@ -513,6 +546,18 @@ msgstr[1] "(e mais {count})"
 
 msgid "{app} could not be started: {message}"
 msgstr "Não foi possível iniciar {app}: {message}"
+
+msgid "new subfolder with"
+msgstr "nova subpasta com"
+
+msgid "sort into"
+msgstr "inserir em"
+
+msgid "Release to add it to the subfolder"
+msgstr "Solte para adicionar à subpasta"
+
+msgid "Release to create a subfolder"
+msgstr "Solte para criar uma subpasta"
 
 msgid "Release to place it here"
 msgstr "Solte para inserir aqui"
@@ -541,14 +586,20 @@ msgstr "Sistema"
 msgid "New folder"
 msgstr "Nova pasta"
 
+msgid "The folder needs a name."
+msgstr "A pasta precisa de um nome."
+
+msgid "This folder no longer exists."
+msgstr "Esta pasta não existe mais."
+
+msgid "“{name}” already exists."
+msgstr "“{name}” já existe."
+
 msgid "The group needs a name."
 msgstr "O grupo precisa de um nome."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "“{name}” é fixo e mantém o nome."
-
-msgid "“{name}” already exists."
-msgstr "“{name}” já existe."
 
 msgid "Groups"
 msgstr "Grupos"
@@ -578,13 +629,17 @@ msgstr "Sincronizar a pasta “Dash” com o Dash"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Desativado: o que você remover, mover ou ordenar na pasta “Dash” não muda no Dash."
+msgstr ""
+"Desativado: o que você remover, mover ou ordenar na pasta “Dash” não muda no "
+"Dash."
 
 msgid "Visibility when dimmed"
 msgstr "Visibilidade ao esmaecer"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "Em porcentagem. Clique com o botão direito na pasta “Dash” no Launch Deck para esmaecê-la."
+msgstr ""
+"Em porcentagem. Clique com o botão direito na pasta “Dash” no Launch Deck "
+"para esmaecê-la."
 
 msgid "Moving groups"
 msgstr "Mover grupos"
@@ -637,9 +692,6 @@ msgstr "Remover também do Dash e colocar em “Não classificados”"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Remover da pasta e colocar em “Não classificados”"
-
-msgid "Folder name"
-msgstr "Nome da pasta"
 
 msgid "Create"
 msgstr "Criar"

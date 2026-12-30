@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "转到工作区"
 
 msgid "Stay in Launch Deck"
 msgstr "留在 Launch Deck"
+
+msgid "Opening subfolders"
+msgstr "打开子文件夹的方式"
+
+msgid "Drag one app onto another to create one."
+msgstr "将一个应用拖到另一个应用上即可创建。"
+
+msgid "Between the apps"
+msgstr "在应用之间"
+
+msgid "In a panel"
+msgstr "在面板中"
+
+msgid "After middle-clicking a subfolder"
+msgstr "中键点击子文件夹后"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "鼠标中键会打开其中的所有应用。"
 
 msgid "Search bar and line"
 msgstr "搜索栏和连线"
@@ -329,6 +347,9 @@ msgstr "文件夹 {name} 的设置"
 msgid "Drag apps here"
 msgstr "将应用拖到这里"
 
+msgid "Subfolder {name}"
+msgstr "子文件夹 {name}"
+
 msgid "Remove from “{name}”"
 msgstr "从“{name}”移除"
 
@@ -372,6 +393,18 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} 个应用"
 
+msgid "Open all apps"
+msgstr "打开所有应用"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Dissolve subfolder"
+msgstr "解散子文件夹"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "子文件夹“{name}”已解散"
+
 msgid "Show {name}"
 msgstr "显示 {name}"
 
@@ -386,9 +419,6 @@ msgstr "隐藏{name}"
 
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr "{name}已隐藏，右键单击空白处可重新显示"
-
-msgid "Rename"
-msgstr "重命名"
 
 msgid "Custom color"
 msgstr "自定义颜色"
@@ -436,6 +466,9 @@ msgstr "应用并记住颜色"
 msgid "Group name"
 msgstr "分组名称"
 
+msgid "Folder name"
+msgstr "文件夹名称"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter 保存，Esc 取消"
 
@@ -475,14 +508,14 @@ msgstr "未找到应用"
 msgid "Empty folder"
 msgstr "空文件夹"
 
+msgid "middle-click opens all on"
+msgstr "中键全部打开到"
+
 msgid "running, jump to"
 msgstr "正在运行，跳转到"
 
 msgid "bring to"
 msgstr "移来到"
-
-msgid "sort into"
-msgstr "排入"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} 有固定的工作区：{workspace}"
@@ -493,6 +526,18 @@ msgstr[0] "（还有 {count} 个）"
 
 msgid "{app} could not be started: {message}"
 msgstr "无法启动 {app}：{message}"
+
+msgid "new subfolder with"
+msgstr "新建子文件夹，包含"
+
+msgid "sort into"
+msgstr "排入"
+
+msgid "Release to add it to the subfolder"
+msgstr "松开即可添加到子文件夹"
+
+msgid "Release to create a subfolder"
+msgstr "松开即可创建子文件夹"
 
 msgid "Release to place it here"
 msgstr "松开即可放在这里"
@@ -521,14 +566,20 @@ msgstr "系统"
 msgid "New folder"
 msgstr "新建文件夹"
 
+msgid "The folder needs a name."
+msgstr "文件夹需要一个名称。"
+
+msgid "This folder no longer exists."
+msgstr "此文件夹已不存在。"
+
+msgid "“{name}” already exists."
+msgstr "“{name}”已存在。"
+
 msgid "The group needs a name."
 msgstr "分组需要一个名称。"
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "“{name}”是固定的，名称不可更改。"
-
-msgid "“{name}” already exists."
-msgstr "“{name}”已存在。"
 
 msgid "Groups"
 msgstr "分组"
@@ -615,9 +666,6 @@ msgstr "同时从 Dash 移除并放入“未分类”"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "从文件夹移除并放入“未分类”"
-
-msgid "Folder name"
-msgstr "文件夹名称"
 
 msgid "Create"
 msgstr "创建"

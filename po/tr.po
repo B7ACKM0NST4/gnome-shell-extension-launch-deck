@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "Çalışma alanına git"
 
 msgid "Stay in Launch Deck"
 msgstr "Launch Deck'te kal"
+
+msgid "Opening subfolders"
+msgstr "Alt klasörleri açma"
+
+msgid "Drag one app onto another to create one."
+msgstr "Oluşturmak için bir uygulamayı başka birinin üzerine sürükleyin."
+
+msgid "Between the apps"
+msgstr "Uygulamaların arasında"
+
+msgid "In a panel"
+msgstr "Bir panelde"
+
+msgid "After middle-clicking a subfolder"
+msgstr "Alt klasöre orta tuşla tıkladıktan sonra"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "Orta fare tuşu içindeki tüm uygulamaları açar."
 
 msgid "Search bar and line"
 msgstr "Arama çubuğu ve çizgi"
@@ -342,6 +360,9 @@ msgstr "{name} klasörünün ayarları"
 msgid "Drag apps here"
 msgstr "Uygulamaları buraya sürükleyin"
 
+msgid "Subfolder {name}"
+msgstr "{name} alt klasörü"
+
 msgid "Remove from “{name}”"
 msgstr "“{name}” klasöründen kaldır"
 
@@ -385,6 +406,18 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} uygulama"
 
+msgid "Open all apps"
+msgstr "Tüm uygulamaları aç"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Dissolve subfolder"
+msgstr "Alt klasörü dağıt"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "“{name}” alt klasörü dağıtıldı"
+
 msgid "Show {name}"
 msgstr "{name} grubunu göster"
 
@@ -399,9 +432,6 @@ msgstr "Gizle: {name}"
 
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr "{name} gizlendi, yeniden göstermek için boş bir yere sağ tıklayın"
-
-msgid "Rename"
-msgstr "Yeniden adlandır"
 
 msgid "Custom color"
 msgstr "Özel renk"
@@ -449,6 +479,9 @@ msgstr "Uygula ve rengi hatırla"
 msgid "Group name"
 msgstr "Grup adı"
 
+msgid "Folder name"
+msgstr "Klasör adı"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter kaydeder, Esc iptal eder"
 
@@ -488,14 +521,14 @@ msgstr "Uygulama bulunamadı"
 msgid "Empty folder"
 msgstr "Boş klasör"
 
+msgid "middle-click opens all on"
+msgstr "orta tıklama tümünü şurada açar:"
+
 msgid "running, jump to"
 msgstr "açık, git:"
 
 msgid "bring to"
 msgstr "getir:"
-
-msgid "sort into"
-msgstr "yerleştir:"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} için sabit çalışma alanı: {workspace}"
@@ -506,6 +539,18 @@ msgstr[0] "(ve {count} tane daha)"
 
 msgid "{app} could not be started: {message}"
 msgstr "{app} başlatılamadı: {message}"
+
+msgid "new subfolder with"
+msgstr "yeni alt klasör, birlikte:"
+
+msgid "sort into"
+msgstr "yerleştir:"
+
+msgid "Release to add it to the subfolder"
+msgstr "Alt klasöre eklemek için bırakın"
+
+msgid "Release to create a subfolder"
+msgstr "Alt klasör oluşturmak için bırakın"
 
 msgid "Release to place it here"
 msgstr "Buraya yerleştirmek için bırakın"
@@ -534,14 +579,20 @@ msgstr "Sistem"
 msgid "New folder"
 msgstr "Yeni klasör"
 
+msgid "The folder needs a name."
+msgstr "Klasörün bir ada ihtiyacı var."
+
+msgid "This folder no longer exists."
+msgstr "Bu klasör artık yok."
+
+msgid "“{name}” already exists."
+msgstr "“{name}” zaten var."
+
 msgid "The group needs a name."
 msgstr "Grubun bir ada ihtiyacı var."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "“{name}” sabittir ve adını korur."
-
-msgid "“{name}” already exists."
-msgstr "“{name}” zaten var."
 
 msgid "Groups"
 msgstr "Gruplar"
@@ -571,13 +622,17 @@ msgstr "“Dash” klasörünü Dash ile eşitle"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Kapalı: “Dash” klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız şeyler Dash'te değişmez."
+msgstr ""
+"Kapalı: “Dash” klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız "
+"şeyler Dash'te değişmez."
 
 msgid "Visibility when dimmed"
 msgstr "Soluklaştırıldığında görünürlük"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "Yüzde olarak. Soluklaştırmak için Launch Deck'te “Dash” klasörüne sağ tıklayın."
+msgstr ""
+"Yüzde olarak. Soluklaştırmak için Launch Deck'te “Dash” klasörüne sağ "
+"tıklayın."
 
 msgid "Moving groups"
 msgstr "Grupları taşıma"
@@ -630,9 +685,6 @@ msgstr "Dash'ten de kaldır ve “Sıralanmamış” klasörüne koy"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Klasörden kaldır ve “Sıralanmamış” klasörüne koy"
-
-msgid "Folder name"
-msgstr "Klasör adı"
 
 msgid "Create"
 msgstr "Oluştur"

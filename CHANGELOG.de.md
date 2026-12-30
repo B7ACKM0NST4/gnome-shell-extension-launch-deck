@@ -4,6 +4,20 @@
 
 Alle wichtigen Änderungen für Nutzer des Launch Decks, die neueste Version zuerst.
 
+## 0.4 – 30.12.2026 (Zorin OS und Ubuntu)
+
+Getestet unter Zorin OS 18 (GNOME 46, X11) und Ubuntu 26.04 (GNOME 50, Wayland).
+
+### Neu
+
+- **Unterordner:** ein Programm auf die Mitte eines anderen ziehen legt beide in einen Unterordner. Ein Klick klappt ihn auf, die anderen Programme rücken zur Seite. Wer lieber ein Feld über dem Launch Deck hat, stellt es in den Einstellungen unter „Allgemein“ um.
+- **Programme herausnehmen:** mit gedrückter `Alt`-Taste aus dem Unterordner ziehen und links, rechts, über oder unter einer Kachel loslassen. Sie liegen dann im Ordner darüber.
+- **Alle Programme eines Unterordners öffnen:** mittlere Maustaste auf den Unterordner. Sie gehen auf der gewählten Fläche auf, Programme mit fester Arbeitsfläche aus „Auto Move Windows“ auf ihrer eigenen. Danach wechselt das Launch Deck zur Fläche oder bleibt offen, einstellbar unter „Allgemein“.
+
+### Geändert
+
+- **Programme mit der Maus sortieren:** zum Einsortieren auf den Rand einer Kachel zielen: links, rechts, oben oder unten. Die Mitte legt jetzt einen Unterordner an.
+
 ## 0.3 – 30.12.2026 (Zorin OS und Ubuntu)
 
 Ein gemeinsames Release für beide Systeme. Getestet unter Zorin OS 18 (GNOME 46, X11). Unter Ubuntu 26.04 (GNOME 50, Wayland) noch nicht getestet; es sollte auch dort laufen, weil die neuen Funktionen nur Teile von GNOME benutzen, die schon Launch Deck 0.2 benutzt hat.

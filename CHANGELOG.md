@@ -4,6 +4,20 @@
 
 All notable changes for users of Launch Deck, newest version first.
 
+## 0.4 – 2026-12-30 (Zorin OS and Ubuntu)
+
+Tested on Zorin OS 18 (GNOME 46, X11) and Ubuntu 26.04 (GNOME 50, Wayland).
+
+### Added
+
+- **Subfolders:** drag an app onto the middle of another one to put both into a subfolder. A click unfolds it and the other apps move aside. If you prefer a panel above Launch Deck, change it in the settings under "General".
+- **Take apps out:** hold `Alt`, drag them out of the subfolder and drop them to the left or right of a tile, above it or below it. They are then in the folder that contains the subfolder.
+- **Open all apps in a subfolder:** middle-click the subfolder. They open on the selected workspace, apps with a fixed workspace from "Auto Move Windows" on their own. Launch Deck then goes to the workspace or stays open; you can choose this under "General".
+
+### Changed
+
+- **Sorting apps with the mouse:** aim for an edge of a tile to place an app there: left, right, top or bottom. The middle now creates a subfolder.
+
 ## 0.3 – 2026-12-30 (Zorin OS and Ubuntu)
 
 One release for both systems. Tested on Zorin OS 18 (GNOME 46, X11). Not yet tested on Ubuntu 26.04 (GNOME 50, Wayland); it should work there too, because the new features only use parts of GNOME that Launch Deck 0.2 already used.

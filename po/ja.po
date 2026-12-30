@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "ワークスペースへ移動"
 
 msgid "Stay in Launch Deck"
 msgstr "Launch Deck に留まる"
+
+msgid "Opening subfolders"
+msgstr "サブフォルダーの開き方"
+
+msgid "Drag one app onto another to create one."
+msgstr "アプリを別のアプリの上にドラッグすると作成できます。"
+
+msgid "Between the apps"
+msgstr "アプリの間"
+
+msgid "In a panel"
+msgstr "パネル内"
+
+msgid "After middle-clicking a subfolder"
+msgstr "サブフォルダーを中クリックした後"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "マウスの中ボタンで中のアプリをすべて開きます。"
 
 msgid "Search bar and line"
 msgstr "検索バーと線"
@@ -342,6 +360,9 @@ msgstr "フォルダー {name} の設定"
 msgid "Drag apps here"
 msgstr "アプリをここにドラッグ"
 
+msgid "Subfolder {name}"
+msgstr "サブフォルダー {name}"
+
 msgid "Remove from “{name}”"
 msgstr "「{name}」から外す"
 
@@ -385,6 +406,18 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} 個のアプリ"
 
+msgid "Open all apps"
+msgstr "すべてのアプリを開く"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Dissolve subfolder"
+msgstr "サブフォルダーを解除"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "サブフォルダー「{name}」を解除しました"
+
 msgid "Show {name}"
 msgstr "{name} を表示"
 
@@ -399,9 +432,6 @@ msgstr "{name} を隠す"
 
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr "{name} を隠しました。空いている場所を右クリックすると再表示できます"
-
-msgid "Rename"
-msgstr "名前を変更"
 
 msgid "Custom color"
 msgstr "カスタム色"
@@ -449,6 +479,9 @@ msgstr "適用して色を記憶"
 msgid "Group name"
 msgstr "グループ名"
 
+msgid "Folder name"
+msgstr "フォルダー名"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter で保存、Esc でキャンセル"
 
@@ -488,14 +521,14 @@ msgstr "アプリが見つかりません"
 msgid "Empty folder"
 msgstr "空のフォルダー"
 
+msgid "middle-click opens all on"
+msgstr "中クリックですべて開く:"
+
 msgid "running, jump to"
 msgstr "実行中、移動先:"
 
 msgid "bring to"
 msgstr "呼び寄せ先:"
-
-msgid "sort into"
-msgstr "挿入先:"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} には固定のワークスペースがあります: {workspace}"
@@ -506,6 +539,18 @@ msgstr[0] "（他 {count} 件）"
 
 msgid "{app} could not be started: {message}"
 msgstr "{app} を起動できませんでした: {message}"
+
+msgid "new subfolder with"
+msgstr "新しいサブフォルダー:"
+
+msgid "sort into"
+msgstr "挿入先:"
+
+msgid "Release to add it to the subfolder"
+msgstr "離すとサブフォルダーに追加します"
+
+msgid "Release to create a subfolder"
+msgstr "離すとサブフォルダーを作成します"
 
 msgid "Release to place it here"
 msgstr "離すとここに配置します"
@@ -534,14 +579,20 @@ msgstr "システム"
 msgid "New folder"
 msgstr "新しいフォルダー"
 
+msgid "The folder needs a name."
+msgstr "フォルダーには名前が必要です。"
+
+msgid "This folder no longer exists."
+msgstr "このフォルダーはもう存在しません。"
+
+msgid "“{name}” already exists."
+msgstr "「{name}」はすでに存在します。"
+
 msgid "The group needs a name."
 msgstr "グループには名前が必要です。"
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "「{name}」は固定フォルダーのため、名前を変更できません。"
-
-msgid "“{name}” already exists."
-msgstr "「{name}」はすでに存在します。"
 
 msgid "Groups"
 msgstr "グループ"
@@ -571,13 +622,16 @@ msgstr "「Dash」フォルダーを Dash と同期"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "オフ: 「Dash」フォルダーで削除、移動、並べ替えをしても、Dash は変わりません。"
+msgstr ""
+"オフ: 「Dash」フォルダーで削除、移動、並べ替えをしても、Dash は変わりません。"
 
 msgid "Visibility when dimmed"
 msgstr "薄くしたときの見え方"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "パーセント単位。Launch Deck で「Dash」フォルダーを右クリックすると薄くできます。"
+msgstr ""
+"パーセント単位。Launch Deck で「Dash」フォルダーを右クリックすると薄くできま"
+"す。"
 
 msgid "Moving groups"
 msgstr "グループの移動"
@@ -630,9 +684,6 @@ msgstr "Dash からも外して「未分類」に入れる"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "フォルダーから外して「未分類」に入れる"
-
-msgid "Folder name"
-msgstr "フォルダー名"
 
 msgid "Create"
 msgstr "作成"

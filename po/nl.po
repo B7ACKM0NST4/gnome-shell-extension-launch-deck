@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:30+0100\n"
+"POT-Creation-Date: 2026-12-30 12:30+0100\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,6 +43,24 @@ msgstr "Naar werkblad gaan"
 
 msgid "Stay in Launch Deck"
 msgstr "In Launch Deck blijven"
+
+msgid "Opening subfolders"
+msgstr "Submappen openen"
+
+msgid "Drag one app onto another to create one."
+msgstr "Maak er een door een app op een andere te slepen."
+
+msgid "Between the apps"
+msgstr "Tussen de apps"
+
+msgid "In a panel"
+msgstr "In een paneel"
+
+msgid "After middle-clicking a subfolder"
+msgstr "Na middelklik op een submap"
+
+msgid "The middle mouse button opens all apps in it."
+msgstr "De middelste muisknop opent alle apps erin."
 
 msgid "Search bar and line"
 msgstr "Zoekbalk en lijn"
@@ -340,6 +358,9 @@ msgstr "Instellingen voor de map {name}"
 msgid "Drag apps here"
 msgstr "Sleep apps hierheen"
 
+msgid "Subfolder {name}"
+msgstr "Submap {name}"
+
 msgid "Remove from “{name}”"
 msgstr "Uit ‘{name}’ halen"
 
@@ -384,6 +405,18 @@ msgid_plural "{count} apps"
 msgstr[0] "{count} app"
 msgstr[1] "{count} apps"
 
+msgid "Open all apps"
+msgstr "Alle apps openen"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Dissolve subfolder"
+msgstr "Submap opheffen"
+
+msgid "Subfolder “{name}” dissolved"
+msgstr "Submap ‘{name}’ opgeheven"
+
 msgid "Show {name}"
 msgstr "{name} tonen"
 
@@ -399,9 +432,6 @@ msgstr "{name} verbergen"
 msgid "{name} hidden, right-click an empty area to show it again"
 msgstr ""
 "{name} verborgen, klik met rechts op een lege plek om de map weer te tonen"
-
-msgid "Rename"
-msgstr "Hernoemen"
 
 msgid "Custom color"
 msgstr "Eigen kleur"
@@ -450,6 +480,9 @@ msgstr "Toepassen en kleur onthouden"
 msgid "Group name"
 msgstr "Naam van de groep"
 
+msgid "Folder name"
+msgstr "Naam van de map"
+
 msgid "Enter saves, Esc cancels"
 msgstr "Enter slaat op, Esc annuleert"
 
@@ -489,14 +522,14 @@ msgstr "Geen app gevonden"
 msgid "Empty folder"
 msgstr "Lege map"
 
+msgid "middle-click opens all on"
+msgstr "middelklik opent alles op"
+
 msgid "running, jump to"
 msgstr "draait, ga naar"
 
 msgid "bring to"
 msgstr "halen naar"
-
-msgid "sort into"
-msgstr "invoegen in"
 
 msgid "{app} has a fixed workspace: {workspace}"
 msgstr "{app} heeft een vast werkblad: {workspace}"
@@ -508,6 +541,18 @@ msgstr[1] "(en nog {count})"
 
 msgid "{app} could not be started: {message}"
 msgstr "{app} kon niet worden gestart: {message}"
+
+msgid "new subfolder with"
+msgstr "nieuwe submap met"
+
+msgid "sort into"
+msgstr "invoegen in"
+
+msgid "Release to add it to the subfolder"
+msgstr "Loslaten om toe te voegen aan de submap"
+
+msgid "Release to create a subfolder"
+msgstr "Loslaten om een submap te maken"
 
 msgid "Release to place it here"
 msgstr "Loslaten om hier in te voegen"
@@ -536,14 +581,20 @@ msgstr "Systeem"
 msgid "New folder"
 msgstr "Nieuwe map"
 
+msgid "The folder needs a name."
+msgstr "De map heeft een naam nodig."
+
+msgid "This folder no longer exists."
+msgstr "Deze map bestaat niet meer."
+
+msgid "“{name}” already exists."
+msgstr "‘{name}’ bestaat al."
+
 msgid "The group needs a name."
 msgstr "De groep heeft een naam nodig."
 
 msgid "“{name}” is fixed and keeps its name."
 msgstr "‘{name}’ staat vast en behoudt zijn naam."
-
-msgid "“{name}” already exists."
-msgstr "‘{name}’ bestaat al."
 
 msgid "Groups"
 msgstr "Groepen"
@@ -573,13 +624,17 @@ msgstr "Map ‘Dash’ met het Dash synchroniseren"
 msgid ""
 "Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
 "in the dashboard."
-msgstr "Uit: wat je in de map ‘Dash’ verwijdert, verplaatst of sorteert, blijft in het Dash ongewijzigd."
+msgstr ""
+"Uit: wat je in de map ‘Dash’ verwijdert, verplaatst of sorteert, blijft in "
+"het Dash ongewijzigd."
 
 msgid "Visibility when dimmed"
 msgstr "Zichtbaarheid bij dimmen"
 
 msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
-msgstr "In procenten. Klik in Launch Deck met rechts op de map ‘Dash’ om deze te dimmen."
+msgstr ""
+"In procenten. Klik in Launch Deck met rechts op de map ‘Dash’ om deze te "
+"dimmen."
 
 msgid "Moving groups"
 msgstr "Groepen verplaatsen"
@@ -632,9 +687,6 @@ msgstr "Ook uit het Dash halen en in ‘Ongesorteerd’ plaatsen"
 
 msgid "Remove from the folder and put into “Unsorted”"
 msgstr "Uit de map halen en in ‘Ongesorteerd’ plaatsen"
-
-msgid "Folder name"
-msgstr "Naam van de map"
 
 msgid "Create"
 msgstr "Aanmaken"

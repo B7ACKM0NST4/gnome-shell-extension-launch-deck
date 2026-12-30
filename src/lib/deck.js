@@ -34,6 +34,9 @@ const SOFT = 3; // durchsichtiger Rand um gezeichnete Schrift und ihren Kasten
 const AUTO_MOVE = 'auto-move-windows@gnome-shell-extensions.gcampax.github.com';
 const NOTE_ROW = 24; // Zeilenhöhe der Hinweise unter den Flächen
 const WAYLAND = Meta.is_wayland_compositor?.() ?? true; // neuere GNOME-Versionen kennen nur noch Wayland
+// So breit sind die Streifen am Rand einer Kachel, in denen Loslassen sortiert, seitlich und oben und unten; dazwischen entsteht ein Unterordner
+const JOIN = 0.25;
+const JOIN_ROW = 0.2;
 const PULSE = 0.6; // Umläufe je Sekunde bei 100 %
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -141,6 +144,8 @@ export class Deck {
         this.tiles = [];
         this.groups = [];
         this.plates = [];
+        this.unfolded = null; // Kachel des offenen Unterordners
+        this.panel = null; // Feld über dem Launch Deck, in dem er auf Wunsch aufgeht
         this.notes = []; // Hinweise auf Vorgabe-Arbeitsflächen
         this.picked = new Set(); // mit Strg oder Umschalt ausgewählte Kacheln
         this.anchor = null; // hier beginnt eine Reihe mit Umschalt
@@ -447,14 +452,12 @@ export class Deck {
         this.tiles = [];
         this.groups = [];
         const system = Shell.AppSystem.get_default();
-        let x = 0;
-        for (const {name, color, dim, apps: ids} of Groups.visible(this.settings)) {
-            const apps = ids.map(id => system.lookup_app(id)).filter(Boolean);
-            if (!apps.length && ids.length)
+        const lookup = ids => ids.map(id => system.lookup_app(id)).filter(Boolean);
+        for (const {name, color, dim, items} of Groups.visible(this.settings)) {
+            const entries = items.map(item => ({...item, apps: lookup(item.ids ?? [item.id])})).filter(({apps}) => apps.length);
+            if (!entries.length && items.length)
                 continue; // Programme, die die Shell nicht kennt
-            const cols = Math.max(3, Math.ceil(apps.length / ROWS));
-            const rows = Math.ceil(apps.length / cols);
-            const group = {name, color: '', dim, x0: x, cols, mid: x + (cols - 1) / 2, cx0: x, cmid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
+            const group = {name, color: '', dim, index: this.groups.length};
             group.actor = new Schrift(Groups.title(name), 'ld-group', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 0.5})});
             group.actor.group = group;
             this.ring.add_child(group.actor);
@@ -462,14 +465,74 @@ export class Deck {
             group.gear = new St.Bin({style_class: 'ld-folder-gear', reactive: true, track_hover: true, width: 32, height: 32, x: -34, pivot_point: new Graphene.Point({x: 34 / 32, y: 0.5}), child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 20}), accessible_name: fill(_('Settings for the folder {name}'), {name: Groups.title(name)})});
             group.gear.group = group.gear.settingsOf = group;
             this.ring.add_child(group.gear);
-            apps.forEach((app, i) => this.tiles.push(this._tile(app, group, x + i % cols, group.top + Math.floor(i / cols))));
-            group.empty = apps.length ? null : this._emptyFolder(group);
+            for (const {sub, first, apps} of entries) {
+                if (sub === undefined) {
+                    this.tiles.push(this._appTile(apps[0], group));
+                    continue;
+                }
+                const folder = this._folderTile(sub, first, apps, group);
+                folder.members = apps.map(app => Object.assign(this._appTile(app, group), {parent: folder}));
+                this.tiles.push(folder, ...folder.members);
+            }
+            group.empty = entries.length ? null : this._emptyFolder(group);
             this._rulerItem(group);
             this._paintFolder(group, color);
             this.groups.push(group);
+        }
+        this._layout(true);
+    }
+
+    /**
+     * Verteilt die Kacheln auf ihre Spalten. Ein offener Unterordner belegt eigene Spalten rechts neben seiner Kachel,
+     * alles dahinter rückt zur Seite. atOnce: ohne Gleiten.
+     */
+    _layout(atOnce = false) {
+        const open = this.panel ? null : this.unfolded;
+        let x = 0;
+        for (const group of this.groups) {
+            const top = this._topTiles(group);
+            const base = Math.max(3, Math.ceil(top.length / ROWS));
+            const y = Math.min(0.5, (ROWS - Math.ceil(top.length / base)) / 2);
+            top.forEach((tile, i) => (tile.home = {x: x + i % base, y: y + Math.floor(i / base)}));
+            let cols = base;
+            if (open?.group === group) {
+                const {x: column, y: row} = open.home;
+                const count = open.members.length, room = ROWS - Math.ceil(y);
+                const wide = Math.ceil(count / room), high = Math.ceil(count / wide);
+                const start = y + clamp(row - y - Math.floor((high - 1) / 2), 0, room - high);
+                top.filter(tile => tile.home.x > column).forEach(tile => (tile.home.x += wide));
+                open.members.forEach((tile, i) => (tile.home = {x: column + 1 + i % wide, y: start + Math.floor(i / wide)}));
+                open.middle = column + wide / 2;
+                cols += wide;
+            }
+            // Eingeklappt liegen die Programme unsichtbar hinter ihrem Unterordner
+            for (const folder of top.filter(({members}) => members)) {
+                if (folder === open)
+                    continue;
+                folder.members.forEach(tile => (tile.home = {...folder.home}));
+            }
+            Object.assign(group, {x0: x, cols, base, mid: x + (cols - 1) / 2, top: y});
+            if (atOnce)
+                Object.assign(group, {cx0: group.x0, cmid: group.mid});
             x += cols + 1;
         }
         this.length = x;
+        if (atOnce)
+            this.tiles.forEach(tile => Object.assign(tile, tile.home, {cx: tile.home.x, cy: tile.home.y}));
+    }
+
+    /** Was in einer Gruppe nebeneinander liegt: Programme und Unterordner, ohne deren Inhalt. */
+    _topTiles(group) {
+        return this.tiles.filter(tile => tile.group === group && !tile.parent);
+    }
+
+    /** Alle Programme hinter diesen Kacheln, ein Unterordner zählt mit seinem Inhalt. */
+    _apps(tiles) {
+        return [...new Set([...tiles].flatMap(({app, members}) => members ? members.map(member => member.app) : [app]))];
+    }
+
+    _ids(tiles) {
+        return this._apps(tiles).map(app => app.get_id());
     }
 
     /** Feld in einem leeren Ordner: zeigt ihn und nimmt Programme an. */
@@ -496,14 +559,36 @@ export class Deck {
             group.empty.style = color ? `border-image: url("${Style.fillFile(color)}") 16; color: ${dark ? this.colors.background : this.colors.text};` : null;
     }
 
-    _tile(app, group, x, y) {
+    _appTile(app, group) {
+        const makeIcon = size => app.create_icon_texture(size);
+        return Object.assign(this._tile(group, app.get_name(), makeIcon(Math.round(this.g.t * 0.38))), {app, makeIcon, words: searchWords(app)});
+    }
+
+    /** Kachel eines Unterordners: kleine Symbole seiner ersten vier Programme. */
+    _folderTile(sub, first, apps, group) {
+        const makeIcon = size => {
+            const small = Math.floor((size - 14) / 2);
+            const box = new St.Widget({style_class: 'ld-mini', width: size, height: size, layout_manager: new Clutter.FixedLayout()});
+            apps.slice(0, 4).forEach((app, i) => {
+                const icon = app.create_icon_texture(small);
+                icon.set_position(5 + i % 2 * (small + 4), 5 + Math.floor(i / 2) * (small + 4));
+                box.add_child(icon);
+            });
+            return box;
+        };
+        const tile = this._tile(group, sub, makeIcon(Math.round(this.g.t * 0.42)));
+        tile.actor.accessible_name = fill(_('Subfolder {name}'), {name: sub});
+        tile.face.add_style_class_name('ld-folder');
+        return Object.assign(tile, {app: null, sub, first, makeIcon, words: []});
+    }
+
+    _tile(group, title, icon) {
         const {t} = this.g;
-        const actor = new St.Widget({width: t, height: t, x: -t / 2, y: -t / 2, pivot_point: new Graphene.Point({x: 0.5, y: 0.5}), layout_manager: new Clutter.BinLayout(), accessible_name: app.get_name()});
+        const actor = new St.Widget({width: t, height: t, x: -t / 2, y: -t / 2, pivot_point: new Graphene.Point({x: 0.5, y: 0.5}), layout_manager: new Clutter.BinLayout(), accessible_name: title});
         const face = new St.Widget({style_class: 'ld-tile', reactive: true, width: Math.round(t * 0.9), height: Math.round(t * 0.9), x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, layout_manager: new Clutter.BinLayout(), pivot_point: new Graphene.Point({x: 0.5, y: 0.5})});
         const box = column({x_expand: true, y_expand: true, y_align: Clutter.ActorAlign.CENTER});
-        const icon = app.create_icon_texture(Math.round(t * 0.38));
         icon.x_align = Clutter.ActorAlign.CENTER;
-        const name = new Schrift(hyphenate(app.get_name()), 'ld-name', {width: Math.round(t * 0.9) - 16, lines: 2, x_align: Clutter.ActorAlign.CENTER, style: 'margin-top: 4px;'});
+        const name = new Schrift(hyphenate(title), 'ld-name', {width: Math.round(t * 0.9) - 16, lines: 2, x_align: Clutter.ActorAlign.CENTER, style: 'margin-top: 4px;'});
         box.add_child(icon);
         box.add_child(name);
         const badge = new Schrift('', 'ld-badge', {visible: false, x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START});
@@ -515,7 +600,8 @@ export class Deck {
         face.add_child(badge);
         actor.add_child(face);
         this.ring.add_child(actor);
-        const tile = {app, group, actor, face, fill, icon, badge, home: {x, y}, x, y, cx: x, cy: y, off: false, shown: 0, name: app.get_name().toLowerCase(), words: searchWords(app)};
+        // members: Kacheln im Unterordner; parent: Unterordner, in dem diese Kachel liegt; floating: sie liegt im Feld statt auf dem Ring
+        const tile = {group, actor, face, fill, badge, text: name, members: null, parent: null, floating: false, home: {x: 0, y: 0}, x: 0, y: 0, cx: 0, cy: 0, off: false, shown: 0, name: title.toLowerCase()};
         face.tile = tile; // auf der sichtbaren Kachel, damit Klicks auch beim Hereinklappen stimmen
         return tile;
     }
@@ -545,8 +631,11 @@ export class Deck {
         const tiles = this.picked.has(tile) ? [...this.picked] : [tile];
         const targets = Groups.targets(this.settings);
         const menu = column({style_class: 'ld-menu', reactive: true});
+        if (tiles.length === 1)
+            this._subfolderItems(tile, x, y).forEach(item => menu.add_child(item));
         const pinned = Groups.favorites();
-        const add = tiles.some(({app}) => !pinned.includes(app.get_id()));
+        const ids = this._ids(tiles);
+        const add = ids.some(id => !pinned.includes(id));
         const from = tiles.every(({group}) => group === tile.group) ? targets.find(({name}) => name === tile.group.name) : null;
         if (from?.favorites) {
             menu.add_child(this._menuItem(fill(_('Remove from “{name}”'), {name: Groups.title(from.name)}), () => this._unstar(tiles, from.name)));
@@ -555,7 +644,7 @@ export class Deck {
         menu.add_child(this._menuItem(add ? _('Add to dashboard') : _('Remove from dashboard'), () => this._pinToDash(tiles, add)));
         // Aus eigenen Ordnern lassen sich Programme entfernen; sie kommen zurück in den Ordner ihrer Art
         if (from && Groups.isOwn(from)) {
-            const homes = Groups.homes(this.settings, tiles.map(({app}) => app.get_id()));
+            const homes = Groups.homes(this.settings, ids);
             menu.add_child(this._menuItem(fill(_('Remove from “{name}”'), {name: Groups.title(from.name)}), () => this._sendHome(tiles, homes)));
             menu.add_child(label(fill(_('Back to: {names}'), {names: this._titles(homes)}), 'ld-menu-note'));
         }
@@ -582,7 +671,7 @@ export class Deck {
     _unstar(tiles, name) {
         this._closeMenu();
         const what = this._what(tiles);
-        Groups.unstar(this.settings, tiles.map(({app}) => app.get_id()));
+        Groups.unstar(this.settings, this._ids(tiles));
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
         this.hint.text = fill(_('{what}: no longer in “{name}”'), {what, name: Groups.title(name)});
@@ -606,15 +695,54 @@ export class Deck {
     _pinToDash(tiles, add) {
         this._closeMenu();
         const what = this._what(tiles);
-        Groups.pin(this.settings, tiles.map(({app}) => app.get_id()), add);
+        Groups.pin(this.settings, this._ids(tiles), add);
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
         this.hint.text = fill(add ? _('{what}: now in the dashboard') : _('{what}: no longer in the dashboard'), {what});
     }
 
-    /** Name des Programms oder ihre Anzahl. */
+    /** Name des Programms oder Unterordners, sonst die Anzahl der Programme. */
     _what(tiles) {
-        return tiles.length === 1 ? tiles[0].app.get_name() : n_('{count} app', '{count} apps', tiles.length);
+        return tiles.length === 1 ? this._titleOf(tiles[0]) : n_('{count} app', '{count} apps', this._apps(tiles).length);
+    }
+
+    _titleOf({app, sub}) {
+        return app?.get_name() ?? sub;
+    }
+
+    /** Menüeinträge für einen Unterordner und für ein Programm darin. */
+    _subfolderItems(tile, x, y) {
+        if (tile.parent) {
+            return [this._menuItem(fill(_('Remove from “{name}”'), {name: tile.parent.sub}), () => {
+                const top = this._topTiles(tile.group);
+                this._moveTo([tile], tile.group.name, {before: this._firstId(top[top.indexOf(tile.parent) + 1])});
+            })];
+        }
+        if (!tile.members)
+            return [];
+        return [
+            this._menuItem(_('Open all apps'), () => {
+                this._closeMenu();
+                this._launchFolder(tile);
+            }),
+            this._menuItem(_('Rename'), () => {
+                this._closeMenu();
+                this._renameSub(tile);
+            }),
+            this._menuItem(_('Dissolve subfolder'), () => {
+                this._closeMenu();
+                if (!Groups.dissolve(this.settings, tile.group.name, tile.sub))
+                    return;
+                groupProfiles.keep(this.settings);
+                this._rebuildGroups();
+                this.hint.text = fill(_('Subfolder “{name}” dissolved'), {name: tile.sub});
+            }),
+        ];
+    }
+
+    /** Programm, vor dem etwas landet, das vor diese Kachel soll. */
+    _firstId(tile) {
+        return tile?.first ?? tile?.app.get_id() ?? null;
     }
 
     _menuItem(text, action) {
@@ -782,10 +910,10 @@ export class Deck {
         this._endRename();
         if (this.entry.text)
             this.entry.text = '';
-        const ids = tiles.map(({app}) => app.get_id());
+        const ids = this._ids(tiles);
         const name = Groups.add(this.settings);
         if (ids.length)
-            Groups.move(this.settings, ids, name);
+            Groups.move(this.settings, ids, name, {subs: this._units(tiles)});
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
         const group = this.groups.find(other => other.name === name);
@@ -793,10 +921,14 @@ export class Deck {
         this.selected = this.tiles.find(tile => tile.group === group) ?? null;
         this._mark();
         // Das Eingabefeld braucht die Lage der neuen Leiste, die erst mit dem nächsten Bild feststeht
+        this._renameSoon(60, () => this._rename(group));
+    }
+
+    _renameSoon(time, action) {
         this._dropRenameTimer();
-        this.renameTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 60, () => {
+        this.renameTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, time, () => {
             this.renameTimer = 0;
-            this._rename(group);
+            action();
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -807,33 +939,61 @@ export class Deck {
         this.renameTimer = 0;
     }
 
-    _moveTo(tiles, name, before = null) {
+    /** Unterordner unter diesen Kacheln, wie Groups.move sie erwartet. */
+    _units(tiles) {
+        return tiles.filter(({members}) => members).map(({group, sub}) => ({group: group.name, name: sub}));
+    }
+
+    /** options wie bei Groups.move. Ein Unterordner geht als Ganzes mit. */
+    _moveTo(tiles, name, options = {}) {
         this._closeMenu();
-        const ids = tiles.map(({app}) => app.get_id());
         const what = this._what(tiles);
-        if (!Groups.move(this.settings, ids, name, {before}))
+        const moved = Groups.move(this.settings, this._ids(tiles), name, {...options, subs: this._units(tiles)});
+        if (!moved)
             return;
         groupProfiles.keep(this.settings);
         this._rebuildGroups();
-        this.hint.text = fill(_('{what}: now in “{name}”'), {what, name: Groups.title(name)});
+        this.hint.text = fill(_('{what}: now in “{name}”'), {what, name: moved === true ? Groups.title(name) : moved});
+        if (options.onto === undefined)
+            return;
+        // Der neue Unterordner bekommt gleich seinen Namen, sobald seine Kachel zu sehen ist
+        const find = () => this.tiles.find(tile => tile.members && tile.sub === moved && tile.group.name === name);
+        this.selected = find() ?? this.selected;
+        this._mark();
+        this._renameSoon(120, () => {
+            const tile = find();
+            if (tile && !this.query)
+                this._renameSub(tile);
+        });
     }
 
     /** Baut Kacheln und Leiste bei offenem Launch Deck neu auf und bleibt bei derselben Gruppe stehen. */
     _rebuildGroups() {
         this._endOpening();
         const shown = this.groups[this.group]?.name;
+        const open = this.unfolded && {group: this.unfolded.group.name, sub: this.unfolded.sub, panel: !!this.panel};
+        this._dropPanel();
+        this.unfolded = null;
         this._setPicks([]);
         this.selected = this.marked = null;
         this.dirty = true;
         this._prepare();
         this._place();
         this._fillPlates();
+        const again = open && this.tiles.find(tile => tile.members && tile.sub === open.sub && tile.group.name === open.group);
+        if (again && !this.query) {
+            this.unfolded = again;
+            this._markOpen(again, true);
+            if (open.panel)
+                this._showPanel(again, false);
+            this._layout(true);
+        }
         const index = this.groups.findIndex(({name}) => name === shown);
         this._placeTiles(this.query);
         this._turn(index < 0 ? Math.min(this.group, this.groups.length - 1) : index);
         if (this.query)
             this.goal = 0;
-        this.selected = this.tiles.find(tile => this.query ? !tile.off : tile.group.index === this.group) ?? null;
+        this.selected = (open?.panel && this.unfolded?.members[0]) || (this.tiles.find(tile => this.query ? !tile.off : tile.group.index === this.group) ?? null);
         this._pose();
         this._mark();
     }
@@ -847,17 +1007,43 @@ export class Deck {
         return twice;
     }
 
-    /** Eingabefeld über dem Namen in der Leiste. Enter und ein Klick daneben speichern, Esc verwirft. */
     _rename(group) {
+        this._editName(group.item, Groups.title(group.name), _('Group name'), text => this._saveName(group, text));
+    }
+
+    _renameSub(tile) {
+        this._editName(tile.text, tile.sub, _('Folder name'), text => {
+            const name = text.trim();
+            if (name === tile.sub)
+                return '';
+            const problem = Groups.renameSub(this.settings, tile.group.name, tile.sub, name);
+            if (problem)
+                return problem;
+            groupProfiles.keep(this.settings);
+            tile.sub = name;
+            tile.name = name.toLowerCase();
+            tile.text.text = hyphenate(name);
+            tile.actor.accessible_name = fill(_('Subfolder {name}'), {name});
+            if (this.panel?.folder === tile)
+                this.panel.title.text = name;
+            this._mark();
+            return '';
+        });
+    }
+
+    /** Eingabefeld über einem Namen. Enter und ein Klick daneben speichern, Esc verwirft. save gibt den Hinderungsgrund zurück. */
+    _editName(actor, now, title, save) {
         this._endRename();
         if (!this.opened || this.busy)
             return;
-        const {x, y, w, h} = this._bounds(group.item);
+        const {x, y, w, h} = this._bounds(actor);
+        if (![x, y, w, h].every(Number.isFinite))
+            return;
         const width = Math.max(w, 240);
-        const field = new St.Entry({text: Groups.title(group.name), style_class: 'ld-rename', can_focus: true, accessible_name: _('Group name'), width, x: clamp(x, 8, this.g.W - width - 8), y, height: Math.max(h, 36)});
+        const field = new St.Entry({text: now, style_class: 'ld-rename', can_focus: true, accessible_name: title, width, x: clamp(x, 8, this.g.W - width - 8), y, height: Math.max(h, 36)});
         const text = field.clutter_text;
         text.max_length = 40;
-        this.renamer = {group, field};
+        this.renamer = {save, field};
         this._syncSay();
         this.actor.add_child(field);
         text.connect('key-press-event', (_, event) => {
@@ -865,7 +1051,7 @@ export class Deck {
             if (symbol === Clutter.KEY_Escape) {
                 this._endRename(false);
             } else if ([Clutter.KEY_Return, Clutter.KEY_KP_Enter, Clutter.KEY_ISO_Enter].includes(symbol)) {
-                const problem = this._saveName(group, field.text);
+                const problem = save(field.text);
                 if (problem)
                     this.hint.text = problem;
                 else
@@ -887,7 +1073,7 @@ export class Deck {
             return;
         this.renamer = null; // zuerst, weil das Feld beim Entfernen den Fokus verliert
         if (keep)
-            this._saveName(renamer.group, renamer.field.text);
+            renamer.save(renamer.field.text);
         if (this.opened)
             this.entry.grab_key_focus();
         renamer.field.destroy();
@@ -975,7 +1161,7 @@ export class Deck {
         const margin = Math.round(W * 0.14);
         this.ruler.set_position(margin, H - 92);
         this.ruler.set_size(W - 2 * margin, 40);
-        this.ruler.get_children().forEach((item, i) => item.set_width((W - 2 * margin) * this.groups[i].cols / this.groups.reduce((sum, group) => sum + group.cols, 0) - 6));
+        this.ruler.get_children().forEach((item, i) => item.set_width((W - 2 * margin) * this.groups[i].base / this.groups.reduce((sum, group) => sum + group.base, 0) - 6));
         // Auf schmaleren Bildschirmen braucht die Fußzeile mehr Breite als die Leiste darüber
         const edge = W < 2300 ? Math.round(W * 0.035) : margin;
         this.footRow.set_position(edge, H - 44);
@@ -1059,7 +1245,7 @@ export class Deck {
             }
         }
         for (const tile of this.tiles) {
-            const where = this._runsOn(tile.app);
+            const where = tile.app ? this._runsOn(tile.app) : -1;
             tile.badge.visible = where >= 0;
             tile.badge.text = where >= 0 ? `${this.numbers.of(where)}` : '';
         }
@@ -1194,7 +1380,7 @@ export class Deck {
         const time = this._ms(520);
         this.actor.ease({opacity: 255, duration: Math.min(time, 160), mode: EASE_OUT_CUBIC});
         // Neu gebaute Kacheln sind noch ausgeblendet; die Animation nimmt aber nur sichtbare mit
-        this.tiles.forEach(tile => Object.assign(tile, {cx: tile.x, cy: tile.y, shown: 1}));
+        this.tiles.forEach(tile => Object.assign(tile, {cx: tile.x, cy: tile.y, shown: tile.off ? 0 : 1}));
         this._run(0, 1, time);
         this._pose();
         this.tiles.forEach(({face}) => {
@@ -1276,6 +1462,7 @@ export class Deck {
         this._endNotes();
         this._dropRenameTimer();
         this._moveWaiting();
+        this._dropPanel();
         this.opened = false;
         this.closing = true;
         this._dropHold();
@@ -1329,6 +1516,11 @@ export class Deck {
         this._endRename(false);
         this._endNotes();
         this._setPicks([]);
+        this._dropPanel();
+        if (this.unfolded) {
+            this._endUnfolded();
+            this._layout(true);
+        }
         this._moveWaiting();
         this._releaseGrab();
         this._dropGhost();
@@ -1355,7 +1547,7 @@ export class Deck {
             return this.pin;
         if (this.picked.size)
             return this.current;
-        const running = this.selected && this.row === 'apps' ? this._runsOn(this.selected.app) : -1;
+        const running = this.selected?.app && this.row === 'apps' ? this._runsOn(this.selected.app) : -1;
         return running < 0 ? this.current : running;
     }
 
@@ -1384,6 +1576,8 @@ export class Deck {
     }
 
     _stepGroup(direction) {
+        if (this.panel)
+            this._fold();
         if (this.query || !this.groups.length)
             return;
         const [min, max] = this._span(this.groups[this.group]);
@@ -1424,7 +1618,7 @@ export class Deck {
     _selectNear() {
         if (this.query || (this.selected && Math.abs(around(this.selected.x - this.goal, this.loop)) <= this.g.V / 2 + 0.6))
             return;
-        const near = this.tiles.filter(tile => tile.group.index === this.group).sort((a, b) => Math.abs(a.x - this.goal) + a.y * 0.01 - Math.abs(b.x - this.goal) - b.y * 0.01)[0];
+        const near = this.tiles.filter(tile => tile.group.index === this.group && !tile.off).sort((a, b) => Math.abs(a.x - this.goal) + a.y * 0.01 - Math.abs(b.x - this.goal) - b.y * 0.01)[0];
         this.selected = near ?? this.selected;
         this.row = 'apps';
     }
@@ -1433,12 +1627,12 @@ export class Deck {
     _placeTiles(query) {
         if (!query) {
             for (const tile of this.tiles)
-                Object.assign(tile, tile.home, {off: false});
+                Object.assign(tile, tile.home, {off: tile.parent !== null && tile.parent !== this.unfolded});
             return [];
         }
         // Zuerst Namen, danach auf Wunsch die Suchbegriffe der Programme: „discord“ findet so auch Vesktop
         const related = this.settings.get_boolean('search-keywords');
-        const rank = tile => tile.name.startsWith(query) ? 0 : tile.name.includes(query) ? 1 : related && tile.words.some(word => word.startsWith(query)) ? 2 : 3;
+        const rank = tile => !tile.app ? 3 : tile.name.startsWith(query) ? 0 : tile.name.includes(query) ? 1 : related && tile.words.some(word => word.startsWith(query)) ? 2 : 3;
         const hits = this.tiles.filter(tile => rank(tile) < 3).sort((a, b) => rank(a) - rank(b)).slice(0, 20);
         this.tiles.forEach(tile => (tile.off = true));
         const cols = clamp(Math.ceil(Math.sqrt(hits.length * 1.6)), 1, Math.min(7, Math.floor(this.g.V) + 1));
@@ -1450,6 +1644,10 @@ export class Deck {
     _search() {
         this._endOpening();
         this._syncSay();
+        if (this.panel) {
+            this._endUnfolded();
+            this._dropPanel();
+        }
         const hits = this._placeTiles(this.query);
         this.row = 'apps';
         if (this.query) {
@@ -1493,7 +1691,7 @@ export class Deck {
         const more = (state & Clutter.ModifierType.CONTROL_MASK) !== 0;
         const picks = new Set(more ? this.picked : []);
         if (state & Clutter.ModifierType.SHIFT_MASK) {
-            const line = this.query ? this.tiles.filter(({off}) => !off).sort((a, b) => a.y - b.y || a.x - b.x) : this.tiles.filter(({group}) => group === tile.group);
+            const line = this.query ? this.tiles.filter(({off}) => !off).sort((a, b) => a.y - b.y || a.x - b.x) : this.tiles.filter(({group, off}) => group === tile.group && !off);
             if (!line.includes(this.anchor))
                 this.anchor = tile;
             const [from, to] = [line.indexOf(this.anchor), line.indexOf(tile)].sort((a, b) => a - b);
@@ -1522,11 +1720,15 @@ export class Deck {
     _launchPicked(stay, target = this._aim(), from = null) {
         if (this.busy || !this.picked.size)
             return;
-        const lead = this._lead();
-        const starts = [...this.picked].map(({app}) => ({app, land: this._landing(app, target)}));
+        this._launchMany([...this.picked], this._lead(), stay, target, from);
+    }
+
+    /** Öffnet diese Kacheln auf einer Fläche, Unterordner mit allen Programmen darin. */
+    _launchMany(tiles, lead, stay, target, from = null) {
+        const starts = this._apps(tiles).map(app => ({app, land: this._landing(app, target)}));
         const diverted = starts.filter(({land}) => land !== target);
         this.busy = true;
-        this._fly(lead, this._landing(lead.app, target), from ?? (lead.actor.visible ? null : {x: this.g.W / 2, y: this.g.sayY}), stay, () => {
+        this._fly(lead, lead.app ? this._landing(lead.app, target) : target, from ?? (lead.actor.visible ? null : {x: this.g.W / 2, y: this.g.sayY}), stay, () => {
             this.busy = false;
             for (const {app, land} of starts) {
                 if (!this._windowsOf(app, land).length)
@@ -1574,16 +1776,173 @@ export class Deck {
             name = this.query ? _('No app found') : _('Empty folder');
         } else {
             const {app} = this.selected;
-            name = app.get_name();
-            verb = this._windowsOf(app, aim).length && !this.drag ? _('running, jump to') : this._mustMove(app) ? _('bring to') : _('open on');
+            name = this._titleOf(this.selected);
+            verb = !app ? this.drag ? _('open on') : _('middle-click opens all on') : this._windowsOf(app, aim).length && !this.drag ? _('running, jump to') : this._mustMove(app) ? _('bring to') : _('open on');
         }
         this.appLabel.text = name;
         this.verbLabel.text = verb;
         this.targetLabel.text = this._plateName(aim);
         if (this.drag?.slot)
-            [this.verbLabel.text, this.targetLabel.text] = [_('sort into'), Groups.title(this.drag.slot.group.name)];
+            [this.verbLabel.text, this.targetLabel.text] = this._slotText(this.drag.slot);
         this.verbLabel.visible = this.targetLabel.visible = verb !== '';
         this._wake();
+    }
+
+    // ---------- Unterordner ----------
+    /** Klappt einen Unterordner auf oder zu. Je nach Einstellung geht er zwischen den Programmen auf oder in einem Feld darüber. */
+    _toggleFolder(tile, byKey = false) {
+        const now = GLib.get_monotonic_time() / 1000;
+        // Ein Doppelklick soll ihn nicht gleich wieder schließen, und in der Suche gibt es keine Ordner
+        if (tile.off || this.query || now - (this.unfoldedAt ?? 0) < 350)
+            return;
+        this.unfoldedAt = now;
+        if (this.unfolded === tile) {
+            this._fold();
+            return;
+        }
+        this._endOpening();
+        this._endUnfolded();
+        this._dropPanel();
+        this.unfolded = tile;
+        this._markOpen(tile, true);
+        if (this.settings.get_string('subfolder-view') === 'feld') {
+            this._showPanel(tile);
+        } else {
+            // Die Programme kommen aus der Kachel ihres Unterordners
+            for (const member of tile.members) {
+                if (member.shown < 0.03)
+                    Object.assign(member, {cx: tile.cx, cy: tile.cy, shown: 0.03});
+            }
+        }
+        this._layout();
+        this._placeTiles('');
+        this._turn(tile.group.index, this.panel ? tile.home.x : tile.middle);
+        this.selected = byKey ? tile.members[0] : tile;
+        this.row = 'apps';
+        this._tidySelection();
+        this._mark();
+    }
+
+    /** Klappt den offenen Unterordner zu. */
+    _fold() {
+        const {unfolded: folder} = this;
+        if (!folder)
+            return;
+        this._endUnfolded();
+        if (this.panel)
+            this._closePanel();
+        this._layout();
+        if (!this.query) {
+            this._placeTiles('');
+            this._turn(folder.group.index);
+        }
+        if (!this.drag)
+            this._tidySelection();
+        this._mark();
+    }
+
+    _endUnfolded() {
+        if (this.unfolded)
+            this._markOpen(this.unfolded, false);
+        this.unfolded = null;
+    }
+
+    /** Offener Unterordner und seine Programme heben sich von den übrigen ab. */
+    _markOpen(folder, on) {
+        for (const {face} of [folder, ...folder.members])
+            face[on ? 'add_style_class_name' : 'remove_style_class_name']('ld-open');
+    }
+
+    /** Eingeklappte Programme sind weder gewählt noch ausgewählt. */
+    _tidySelection() {
+        if (this.query)
+            return;
+        const hidden = tile => tile.parent !== null && tile.parent !== this.unfolded;
+        if (this.selected && hidden(this.selected))
+            this.selected = this.selected.parent;
+        if ([...this.picked].some(hidden))
+            this._setPicks([...this.picked].filter(tile => !hidden(tile)));
+    }
+
+    /** Feld über dem Launch Deck. Die Kacheln selbst ziehen hinein, darum gilt darin alles, was sonst auch gilt. */
+    _showPanel(folder, animate = true) {
+        const {W, H, t, sayY} = this.g;
+        const count = folder.members.length, edge = 18, head = 44;
+        const cols = Math.min(count, Math.max(Math.ceil(Math.sqrt(count * 1.6)), Math.ceil(count / ROWS)));
+        const width = Math.max(cols * t, 260) + 2 * edge, height = Math.ceil(count / cols) * t + head + edge;
+        const panel = new St.Widget({style_class: 'ld-panel', reactive: true, width, height, layout_manager: new Clutter.FixedLayout(), pivot_point: new Graphene.Point({x: 0.5, y: 0.5})});
+        const title = label(folder.sub, 'ld-panel-title', {x: edge, y: 8, width: width - 2 * edge});
+        panel.add_child(title);
+        const left = (width - cols * t) / 2;
+        folder.members.forEach((tile, i) => {
+            tile.floating = true;
+            tile.cell = {x: i % cols, y: Math.floor(i / cols)};
+            this.ring.remove_child(tile.actor);
+            tile.actor.set({x: left + tile.cell.x * t, y: head + tile.cell.y * t, translation_x: 0, translation_y: 0, translation_z: 0, rotation_angle_y: 0, scale_x: 1, scale_y: 1, opacity: 255, visible: true});
+            panel.add_child(tile.actor);
+        });
+        this.panel = Object.assign(panel, {folder, title});
+        this.actor.add_child(panel);
+        const top = sayY + 34, bottom = H - 100;
+        // Sehr viele Programme: das ganze Feld wird kleiner
+        const scale = Math.min(1, (W - 40) / width, (bottom - top) / height);
+        panel.set_position(Math.round((W - width) / 2), Math.round((top + bottom - height) / 2));
+        const from = this._bounds(folder.face);
+        if (!animate || !this._ms(100) || !Number.isFinite(from.x)) {
+            panel.set({scale_x: scale, scale_y: scale});
+            return;
+        }
+        panel.set({opacity: 0, scale_x: 0.2, scale_y: 0.2, translation_x: from.x + from.w / 2 - panel.x - width / 2, translation_y: from.y + from.h / 2 - panel.y - height / 2});
+        panel.ease({opacity: 255, scale_x: scale, scale_y: scale, translation_x: 0, translation_y: 0, duration: this._ms(260), mode: EASE_OUT_CUBIC});
+    }
+
+    _closePanel() {
+        const {panel} = this;
+        const to = this._bounds(panel.folder.face);
+        if (!this._ms(100) || !Number.isFinite(to.x)) {
+            this._dropPanel();
+            return;
+        }
+        panel.closing = true;
+        panel.ease({
+            opacity: 0, scale_x: 0.2, scale_y: 0.2, translation_x: to.x + to.w / 2 - panel.x - panel.width / 2, translation_y: to.y + to.h / 2 - panel.y - panel.height / 2,
+            duration: this._ms(180), mode: EASE_OUT_CUBIC, onComplete: () => this._dropPanel(),
+        });
+    }
+
+    /** Legt die Kacheln zurück auf den Ring und entfernt das Feld. */
+    _dropPanel() {
+        const {panel} = this;
+        if (!panel)
+            return;
+        this.panel = null;
+        panel.remove_all_transitions();
+        const {t} = this.g;
+        for (const tile of panel.folder.members) {
+            panel.remove_child(tile.actor);
+            this.ring.add_child(tile.actor);
+            tile.actor.set({x: -t / 2, y: -t / 2, visible: false});
+            Object.assign(tile, {floating: false, shown: 0, off: true});
+        }
+        panel.destroy();
+    }
+
+    /** Öffnet alle Programme eines Unterordners auf der gewählten Fläche, solche mit Vorgabe auf ihrer eigenen. */
+    _launchFolder(tile) {
+        if (this.busy)
+            return;
+        const target = this._aim();
+        if (this.settings.get_string('subfolder-launch') === 'bleiben') {
+            this._launchMany([tile], tile, true, target);
+            return;
+        }
+        // Wie bei einem einzelnen Programm: sofort wechseln, ohne Flug und Hinweis
+        const starts = this._apps([tile]).map(app => ({app, land: this._landing(app, target)}));
+        for (const {app, land} of starts) {
+            if (!this._windowsOf(app, land).length)
+                this._start(app, land, false);
+        }
+        this.close(starts.some(({land}) => land === target) ? target : starts[0].land, null, true);
     }
 
     // ---------- Bild ----------
@@ -1641,7 +2000,7 @@ export class Deck {
         this.arcTurned = near(this.arcTurned, this.arcGoal);
         let moving = before[0] !== this.turned || before[1] !== this.arcTurned;
         for (const tile of this.tiles) {
-            if (tile.cx === tile.x && tile.cy === tile.y && tile.shown === (tile.off ? 0 : 1))
+            if (tile.floating || (tile.cx === tile.x && tile.cy === tile.y && tile.shown === (tile.off ? 0 : 1)))
                 continue;
             tile.cx = tile.shown < 0.02 ? tile.x : near(tile.cx, tile.x);
             tile.cy = tile.shown < 0.02 ? tile.y : near(tile.cy, tile.y);
@@ -1704,6 +2063,8 @@ export class Deck {
         const dimmed = this.query ? 1 : this.settings.get_int('dash-visibility') / 100;
         const pale = group => group.dim ? dimmed : 1;
         for (const tile of this.tiles) {
+            if (tile.floating)
+                continue;
             const way = around(tile.cx - this.turned, loop);
             const angle = way * step;
             const shown = Math.abs(way) * t > W * 0.8 ? 0 : fade(angle, 60, half) * tile.shown * seam(way) * pale(tile.group);
@@ -1712,6 +2073,9 @@ export class Deck {
                 continue;
             tile.actor.opacity = Math.round(shown * (tile.group === lifted ? 150 : 255));
             put(tile.actor, angle, R, (tile.cy - (ROWS - 1) / 2) * t);
+            // Aus einem Unterordner wachsen die Programme heraus und schrumpfen wieder hinein
+            const size = tile.parent ? lerp(0.35, 1, tile.shown) : 1;
+            tile.actor.set({scale_x: size, scale_y: size});
         }
         const gears = this.settings.get_boolean('show-controls');
         for (const group of this.groups) {
@@ -1804,7 +2168,7 @@ export class Deck {
             this._hideBeam();
             return;
         }
-        const path = this.settings.get_string('line-path') === 'luecken' && !this.drag ? this._aisle(lead, to.x + to.w / 2) : [];
+        const path = this.settings.get_string('line-path') === 'luecken' && !this.drag && !lead.floating ? this._aisle(lead, to.x + to.w / 2) : [];
         const X = Math.round(to.x + to.w / 2), Y = Math.round(to.y + to.h);
         const x = Math.round(this.drag ? this.drag.x : from.x + from.w / 2), y = Math.round(this.drag ? this.drag.y - 38 : from.y);
         const middle = Math.round(this.g.lineY);
@@ -1825,7 +2189,7 @@ export class Deck {
         const {monitor} = this.g;
         // Die echten Ecken, denn im Halbrund stehen die Kacheln schräg: oben links, oben rechts, unten links, unten rechts
         const corners = tile => tile.face.get_abs_allocation_vertices().map(({x, y}) => [x - monitor.x, y - monitor.y]);
-        const at = (x, y) => this.tiles.find(tile => !tile.off && tile.actor.visible && tile.x === x && tile.y === y);
+        const at = (x, y) => this.tiles.find(tile => !tile.off && !tile.floating && tile.actor.visible && tile.x === x && tile.y === y);
         const center = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
         const own = corners(lead);
         const start = center(own[0], own[1]);
@@ -1937,6 +2301,10 @@ export class Deck {
 
     /** Mittlere Maustaste: startet und wechselt sofort auf die Fläche, ohne Flug und Hinweis und unabhängig vom Schalter unten links. */
     _launchAndGo(tile) {
+        if (tile.members) {
+            this._launchFolder(tile);
+            return;
+        }
         if (this.busy)
             return;
         const {app} = tile;
@@ -2090,7 +2458,7 @@ export class Deck {
             // Eine nicht sichtbare Kachel hat noch keine Lage, dann kommt das Symbol von unten
             return Number.isFinite(x + y) ? {x: x + w / 2, y: y + h / 2} : {x: this.g.W / 2, y: this.g.H * 0.75};
         };
-        const ghost = this._ghost(tile.app.create_icon_texture(48));
+        const ghost = this._ghost(tile.makeIcon(48));
         const info = {from: from ?? middle(tile.face), to: middle(plate.actor), line: this.g.lineY, hand: from !== null};
         this.flight = new Player(chosen, [{actor: ghost, info}], {
             width: this.g.W, height: this.g.H, done,
@@ -2303,11 +2671,13 @@ export class Deck {
     // ---------- Maus ----------
     _hit(event) {
         let actor = global.stage.get_event_actor(event);
-        const hit = {tile: null, plate: null, window: null, group: null, sign: null, gear: false, control: false};
+        const hit = {tile: null, plate: null, window: null, group: null, sign: null, gear: false, control: false, menu: false, panel: false};
         for (; actor && actor !== this.actor; actor = actor.get_parent()) {
             hit.tile ??= actor.tile ?? null;
             hit.window ??= actor.window ?? null;
             hit.gear ||= !!actor.settingsOf;
+            hit.menu ||= actor === this.menu;
+            hit.panel ||= actor === this.panel;
             if (actor.group && !hit.group)
                 Object.assign(hit, {group: actor.group, sign: actor});
             hit.plate ??= actor.plate ?? null;
@@ -2324,10 +2694,16 @@ export class Deck {
     _press(event) {
         const hit = this._hit(event);
         const button = event.get_button();
-        const onTile = hit.tile && button === Clutter.BUTTON_SECONDARY && this.opened && !this.busy && this.settings.get_boolean('app-menu');
+        const onTile = hit.tile && button === Clutter.BUTTON_SECONDARY && this.opened && !this.busy && (hit.tile.members !== null || hit.tile.parent !== null || this.settings.get_boolean('app-menu'));
         if (this.menu && !hit.control) {
             this._closeMenu();
             if (!onTile && !(hit.group && button === Clutter.BUTTON_SECONDARY))
+                return EVENT_STOP;
+        }
+        // Neben das Feld klicken schließt es; Arbeitsflächen bleiben wählbar
+        if (this.panel && this.opened && !hit.panel && !hit.menu && !hit.plate) {
+            this._fold();
+            if (!hit.control)
                 return EVENT_STOP;
         }
         if (onTile) {
@@ -2340,8 +2716,13 @@ export class Deck {
             this._openFolderMenu(hit.group, ...this._point(event));
             return EVENT_STOP;
         }
-        if (button === Clutter.BUTTON_SECONDARY && this.opened && !this.busy && !this.renamer && !hit.control && !hit.tile && !hit.plate && !hit.window) {
+        if (button === Clutter.BUTTON_SECONDARY && this.opened && !this.busy && !this.renamer && !hit.panel && !hit.control && !hit.tile && !hit.plate && !hit.window) {
             this._openEmptyMenu(...this._point(event));
+            return EVENT_STOP;
+        }
+        if (hit.panel && !hit.tile && !hit.control && !this.renamer) {
+            if (button === Clutter.BUTTON_SECONDARY && this.unfolded && this.opened && !this.busy)
+                this._openMenu(this.unfolded, ...this._point(event));
             return EVENT_STOP;
         }
         if (hit.group && this.opened && button === Clutter.BUTTON_PRIMARY && this._tappedTwice(hit.group)) {
@@ -2423,7 +2804,10 @@ export class Deck {
                 this._mark();
             }
             this.drag.moved ||= Math.hypot(dx, dy) > 8;
-            this._showSlot(this.drag.window || this.query || found !== null ? null : this._slotUnder(press.sort ? this._nearest(event, x, y) : this._hit(event), x));
+            // Wer ein Programm aus dem Feld zieht, braucht den Platz dahinter
+            if (this.panel && !this.panel.closing && !this._inside(event, this.panel))
+                this._fold();
+            this._showSlot(this.drag.window || this.query || found !== null ? null : this._slotUnder(press.sort || press.tile?.parent ? this._nearest(event, x, y) : this._hit(event), x, y));
         }
         return EVENT_STOP;
     }
@@ -2447,34 +2831,62 @@ export class Deck {
         this.holdTimer = 0;
     }
 
-    /** Ziel beim Ziehen mit Alt: was unter der Maus liegt, in den Lücken die nächste Kachel; weit daneben nichts. */
+    /**
+     * Ziel beim Ziehen mit Alt und aus einem Unterordner: was unter der Maus liegt, in den Lücken die nächste Kachel; weit daneben nichts.
+     * In den Unterordner geht es nur direkt bei seinen Programmen, alles andere darum herum gehört zum Ordner darüber.
+     */
     _nearest(event, x, y) {
         const hit = this._hit(event);
         if (hit.tile || hit.group)
             return hit;
-        const far = ({face}) => {
-            const {x: left, y: top, w, h} = this._bounds(face);
-            return Math.hypot(left + w / 2 - x, top + h / 2 - y);
-        };
-        const near = this.tiles.filter(tile => tile.actor.visible).map(tile => ({tile, away: far(tile)})).sort((a, b) => a.away - b.away)[0];
-        return near?.away < this.g.t * 1.5 ? {tile: near.tile} : {tile: null};
+        const inPanel = this.panel !== null && !this.panel.closing;
+        const near = this.tiles.filter(tile => tile.actor.visible && !tile.off && (!inPanel || tile.floating)).map(tile => {
+            const {x: left, y: top, w, h} = this._bounds(tile.face);
+            const [dx, dy] = [left + w / 2 - x, top + h / 2 - y];
+            return {tile, away: Math.hypot(dx, dy), beside: Math.max(Math.abs(dx) / w, Math.abs(dy) / h) < 0.62};
+        }).filter(({tile, beside}) => inPanel || !tile.parent || beside).sort((a, b) => a.away - b.away)[0];
+        return near?.away < this.g.t * 2.5 ? {tile: near.tile} : {tile: null};
     }
 
-    /** Einfügestelle neben der Kachel unter der Maus: linke Hälfte davor, rechte dahinter. */
-    _slotAt(tile, x) {
-        if (!tile || tile.off || tile === this.press.tile)
+    /** Was gerade gezogen wird: die Auswahl oder die gegriffene Kachel. */
+    _dragged(tile) {
+        return this.picked.has(tile) ? [...this.picked] : [tile];
+    }
+
+    /** Einfügestelle an der Kachel unter der Maus: links, rechts, darüber oder darunter. In der Mitte entsteht oder füllt sich ein Unterordner. */
+    _slotAt(tile, x, y) {
+        const dragged = this._dragged(this.press.tile);
+        if (!tile || tile.off || dragged.includes(tile))
             return null;
-        const {x: left, w} = this._bounds(tile.face);
-        return {group: tile.group, face: tile.face, tile, after: x > left + w / 2};
+        const {x: left, y: top, w, h} = this._bounds(tile.face);
+        const across = (x - left) / w - 0.5, down = (y - top) / h - 0.5;
+        const slot = {group: tile.group, face: tile.face, tile, side: across > 0 ? 'right' : 'left', join: false};
+        const folders = dragged.some(({members}) => members);
+        if (tile.parent)
+            return folders ? null : slot; // Unterordner lassen sich nicht verschachteln
+        // Auf dem eigenen Unterordner heißt immer: heraus, daneben
+        const leaving = dragged.every(({parent}) => parent === tile);
+        if (!folders && !leaving && Math.abs(across) < 0.5 - JOIN && Math.abs(down) < 0.5 - JOIN_ROW)
+            return {...slot, join: true};
+        if (Math.abs(down) > 0.5 - JOIN_ROW && Math.abs(down) > Math.abs(across))
+            slot.side = down < 0 ? 'above' : 'below';
+        return slot;
+    }
+
+    /** Worte in der Suchleiste zu einer Einfügestelle. */
+    _slotText({group, tile, join}) {
+        if (join && !tile.members)
+            return [_('new subfolder with'), this._titleOf(tile)];
+        return [_('sort into'), join ? tile.sub : tile?.parent?.sub ?? Groups.title(group.name)];
     }
 
     /** Neben einer Kachel oder auf dem Namen oder Feld eines Ordners, dann ans Ende. */
-    _slotUnder({tile, group, sign}, x) {
-        return tile ? this._slotAt(tile, x) : group ? {group, face: sign, tile: null, after: false} : null;
+    _slotUnder({tile, group, sign}, x, y) {
+        return tile ? this._slotAt(tile, x, y) : group ? {group, face: sign, tile: null, side: 'left', join: false} : null;
     }
 
     _showSlot(slot) {
-        const changed = this.drag.slot?.face !== slot?.face;
+        const changed = this.drag.slot?.face !== slot?.face || this.drag.slot?.join !== slot?.join;
         this.drag.slot = slot;
         if (changed)
             this._mark();
@@ -2484,8 +2896,21 @@ export class Deck {
         }
         this.slotMark ??= this._addSlotMark();
         const {x, y, w, h} = this._bounds(slot.face);
-        this.slotMark.set_position(Math.round(slot.after ? x + w + 1 : x - 5), Math.round(y));
-        this.slotMark.set_size(4, Math.round(h));
+        this.slotMark.style_class = slot.join ? 'ld-join' : 'ld-slot';
+        this.actor.set_child_above_sibling(this.slotMark, this.ghost && this.ghost.get_parent() === this.actor ? this.ghost : null);
+        if (slot.join) {
+            this.slotMark.set_position(Math.round(x) - 2, Math.round(y) - 2);
+            this.slotMark.set_size(Math.round(w) + 4, Math.round(h) + 4);
+            this.hint.text = slot.tile.members ? _('Release to add it to the subfolder') : _('Release to create a subfolder');
+            return;
+        }
+        if (slot.side === 'above' || slot.side === 'below') {
+            this.slotMark.set_position(Math.round(x), Math.round(slot.side === 'below' ? y + h + 1 : y - 5));
+            this.slotMark.set_size(Math.round(w), 4);
+        } else {
+            this.slotMark.set_position(Math.round(slot.side === 'right' ? x + w + 1 : x - 5), Math.round(y));
+            this.slotMark.set_size(4, Math.round(h));
+        }
         this.hint.text = _('Release to place it here');
     }
 
@@ -2504,22 +2929,39 @@ export class Deck {
     }
 
     /** Legt die gezogene Kachel oder die ganze Auswahl an die Einfügestelle. */
-    _sortIn(dragged, {group, tile, after}) {
-        const tiles = this.picked.has(dragged) ? [...this.picked] : [dragged];
-        const row = this.tiles.filter(other => other.group === group);
-        const next = tile && row.slice(row.indexOf(tile) + (after ? 1 : 0)).find(other => !tiles.includes(other));
-        this._moveTo(tiles, group.name, next?.app.get_id() ?? null);
+    _sortIn(dragged, {group, tile, side, join}) {
+        const tiles = this._dragged(dragged);
+        if (join) {
+            this._moveTo(tiles, group.name, tile.members ? {into: tile.sub} : {onto: tile.app.get_id()});
+            return;
+        }
+        const row = (tile?.parent ? tile.parent.members : this._topTiles(group)).filter(other => !tiles.includes(other));
+        const next = tile ? row[this._placeAt(row, tiles, tile, side)] : undefined;
+        this._moveTo(tiles, group.name, {before: this._firstId(next), into: tile?.parent?.sub ?? null});
+    }
+
+    /** Stelle in der Reihe, an der das Gezogene links, rechts, über oder unter dieser Kachel liegt. row ist die Reihe ohne das Gezogene. */
+    _placeAt(row, tiles, tile, side) {
+        const at = row.indexOf(tile);
+        if (side === 'left' || side === 'right')
+            return at + (side === 'right' ? 1 : 0);
+        const added = tiles.filter(({parent}) => !parent).length || 1;
+        const cols = Math.max(3, Math.ceil((row.length + added) / ROWS));
+        if (side === 'below')
+            return Math.min(row.length, at + cols);
+        // Was davor eingefügt wird, schiebt die Kachel selbst weiter
+        return at < cols ? at : Math.min(at, at + tiles.length - cols);
     }
 
     _startDrag(press) {
-        const app = press.tile?.app ?? Shell.WindowTracker.get_default().get_window_app(press.window);
+        const app = press.tile ? press.tile.app : Shell.WindowTracker.get_default().get_window_app(press.window);
         if (press.tile) {
             this.selected = press.tile;
             this.row = 'apps';
         }
         this.drag = {window: press.tile ? null : press.window, x: press.x, y: press.y, over: null};
         if (!this.drag.window || !this._liftWindow(press))
-            this._ghost(app?.create_icon_texture(48) ?? new St.Icon({icon_name: 'window-symbolic', icon_size: 48}));
+            this._ghost(press.tile?.makeIcon(48) ?? app?.create_icon_texture(48) ?? new St.Icon({icon_name: 'window-symbolic', icon_size: 48}));
         this._mark();
     }
 
@@ -2554,10 +2996,14 @@ export class Deck {
                     const from = {x: drag.x, y: drag.y};
                     if (this.picked.has(press.tile))
                         this._launchPicked(true, drag.over, from);
+                    else if (press.tile.members)
+                        this._launchMany([press.tile], press.tile, true, drag.over, from);
                     else
                         this._launch(press.tile, true, drag.over, from);
                 }
             }
+            if (!this.busy)
+                this._tidySelection();
             this._mark();
             return EVENT_STOP;
         }
@@ -2579,6 +3025,9 @@ export class Deck {
                 this._pick(press.tile, state);
             } else if (this.picked.has(press.tile)) {
                 this._launchPicked(this._stays(0));
+            } else if (press.tile.members) {
+                this._setPicks([]);
+                this._toggleFolder(press.tile);
             } else {
                 this._setPicks([]);
                 this._mark();
@@ -2588,6 +3037,8 @@ export class Deck {
             if (!press.plate && !press.group && this.picked.size) {
                 this._setPicks([]);
                 this._mark();
+            } else if (!press.plate && !press.group) {
+                this._fold();
             }
             this._clickPlate(press);
         }
@@ -2606,6 +3057,8 @@ export class Deck {
                 return EVENT_PROPAGATE;
             this._endRename();
             this._closeMenu();
+            if (this.panel)
+                this._fold();
             // Nach dem Umbenennen oder Abbrechen kann sich die Liste geändert haben
             if (!this.groups.includes(group))
                 return EVENT_STOP;
@@ -2950,6 +3403,8 @@ export class Deck {
                 this._launchPicked(this._stays(state));
             else if (this.row === 'flaechen')
                 this.close(this._aim());
+            else if (this.selected?.members)
+                this._toggleFolder(this.selected, true);
             else if (this.selected)
                 this._launch(this.selected, this._stays(state));
             return EVENT_STOP;
@@ -2959,6 +3414,8 @@ export class Deck {
             } else if (this.picked.size) {
                 this._setPicks([]);
                 this._mark();
+            } else if (this.unfolded) {
+                this._fold();
             } else {
                 this.close(this.current);
             }
@@ -2987,19 +3444,28 @@ export class Deck {
             return;
         }
         let best = null, bestScore = Infinity;
+        // Im Feld bleibt die Auswahl darin
+        const inPanel = this.panel !== null && !this.panel.closing;
+        const at = tile => inPanel ? tile.cell : tile;
+        if (inPanel && !selected.floating) {
+            this.selected = this.panel.folder.members[0];
+            this._mark();
+            return;
+        }
         for (const tile of this.tiles) {
-            if (tile.off || tile === selected)
+            if (tile.off || tile === selected || (inPanel && !tile.floating))
                 continue;
-            const way = around(tile.x - selected.x, this.loop);
-            const along = way * dx + (tile.y - selected.y) * dy;
-            const aside = Math.abs(way * dy) + Math.abs((tile.y - selected.y) * dx);
+            const way = around(at(tile).x - at(selected).x, inPanel ? 0 : this.loop);
+            const down = at(tile).y - at(selected).y;
+            const along = way * dx + down * dy;
+            const aside = Math.abs(way * dy) + Math.abs(down * dx);
             const score = along + aside * 2.5;
             if (along >= 0.4 && !(dy && aside > 1.6) && score < bestScore)
                 [best, bestScore] = [tile, score];
         }
         if (best) {
             this.selected = best;
-            if (!this.query)
+            if (!this.query && !inPanel)
                 this._turn(best.group.index, best.x);
         } else if (dy < 0) {
             this.pin = this._aim();

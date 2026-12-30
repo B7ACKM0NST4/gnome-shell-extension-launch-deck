@@ -2,6 +2,8 @@
 // Gespeichert wird JSON: [{"name": "Werkzeuge", "apps": ["gparted.desktop"], "hidden": false, "color": "#23508c"}, …]
 // Die Gruppe mit "favorites": true heißt „Dash“ und zeigt die angehefteten Programme der Shell; "dim": abgeschwächt. Ohne Abgleich merkt sie sich
 // eigene Änderungen: "apps" ist ihre Reihenfolge, "extra" kam hier dazu, "removed" wurde hier entfernt.
+// Unterordner stehen in "subs": [{"name": "Büro", "apps": […]}]. Ihre Programme bleiben zugleich in "apps" der Gruppe; das erste davon
+// bestimmt den Platz des Unterordners. Ein Unterordner hat mindestens zwei Programme, sonst löst er sich auf.
 import Gio from 'gi://Gio';
 import {_, fill} from './i18n.js';
 
@@ -54,6 +56,40 @@ export function favoriteApps(settings, group) {
     return [...known, ...pinned.filter(id => !known.includes(id) && !removed.includes(id))];
 }
 
+const strings = value => (Array.isArray(value) ? value : []).filter(id => typeof id === 'string');
+
+/** Gespeicherte Unterordner; jedes Programm liegt höchstens in einem und muss zur Gruppe gehören. */
+function readSubs(value, members) {
+    const seen = new Set(), names = new Set();
+    return (Array.isArray(value) ? value : []).filter(sub => typeof sub?.name === 'string' && sub.name).map(sub => ({
+        name: sub.name.slice(0, 40), apps: strings(sub.apps).filter(id => members.includes(id) && !seen.has(id) && seen.add(id)),
+    })).filter(({name, apps}) => apps.length > 1 && !names.has(name) && names.add(name));
+}
+
+function freeSubName(subs, wanted) {
+    let name = wanted;
+    for (let i = 2; subs.some(sub => sub.name === name); i++)
+        name = `${wanted} ${i}`;
+    return name;
+}
+
+/**
+ * Was in einer Gruppe nebeneinander liegt: {id} für ein Programm, {sub, ids, first} für einen Unterordner.
+ * first ist das Programm, das in der Gruppe seinen Platz bestimmt.
+ */
+export function arrange(ids, subs = []) {
+    const done = new Set();
+    return ids.flatMap(id => {
+        const sub = subs.find(({apps}) => apps.includes(id));
+        if (!sub)
+            return [{id, first: id}];
+        if (done.has(sub))
+            return [];
+        done.add(sub);
+        return [{sub: sub.name, ids: sub.apps.filter(other => ids.includes(other)), first: id}];
+    });
+}
+
 function suggest(app) {
     const categories = app.get_categories() ?? '';
     return BY_ID.get(app.get_id()) ?? BY_CATEGORY.find(([pattern]) => pattern.test(categories))?.[1] ?? 'Werkzeuge';
@@ -80,15 +116,16 @@ export function load(settings, apps = installed()) {
     if (!Array.isArray(stored))
         return defaults(apps);
     const seen = new Set();
-    const ids = value => (Array.isArray(value) ? value : []).filter(id => typeof id === 'string');
     const groups = stored.filter(group => typeof group?.name === 'string').map(group => {
         const favorites = group.favorites === true;
-        return {
+        const read = {
             name: group.name.slice(0, 40), favorites, hidden: group.hidden === true, color: isColor(group.color) ? group.color : '',
             // Favoriten liegen zusätzlich in ihrem gewöhnlichen Ordner
-            apps: favorites ? ids(group.apps) : ids(group.apps).filter(id => !seen.has(id) && seen.add(id)),
-            ...favorites && {extra: ids(group.extra), removed: ids(group.removed), dim: group.dim === true},
+            apps: favorites ? strings(group.apps) : strings(group.apps).filter(id => !seen.has(id) && seen.add(id)),
+            ...favorites && {extra: strings(group.extra), removed: strings(group.removed), dim: group.dim === true},
         };
+        const subs = readSubs(group.subs, favorites ? favoriteApps(settings, read) : read.apps);
+        return subs.length ? {...read, subs} : read;
     });
     // Der alte Name wird frei, damit ein gewöhnlicher Ordner so heißen kann
     const old = groups.find(({name, favorites: pinned}) => pinned && name === OLD_DASH);
@@ -106,7 +143,10 @@ export function load(settings, apps = installed()) {
 }
 
 export function save(settings, groups) {
-    settings.set_string('groups', JSON.stringify(groups));
+    settings.set_string('groups', JSON.stringify(groups.map(({subs = [], ...group}) => {
+        const kept = subs.filter(({apps}) => apps.length > 1);
+        return kept.length ? {...group, subs: kept} : group;
+    })));
 }
 
 /** Ein noch freier Name, bei Bedarf mit Nummer. */
@@ -210,37 +250,70 @@ export function showFavorites(settings, state) {
  * und das Verschieben von dort löst; ohne Abgleich ändert sich nur der Ordner im Launch Deck.
  * before: Kennung des Programms, vor dem sie landen; ohne Angabe ans Ende.
  * unpin: aus den Favoriten nehmen, wenn sie woanders hinkommen.
+ * into: Name des Unterordners, in den sie kommen. onto: Programm, mit dem sie einen neuen Unterordner bilden.
+ * subs: Unterordner, die als Ganzes mitgehen, als {group, name}; sonst verlassen die Programme ihren Unterordner.
+ * Gibt den Namen des Unterordners zurück, in dem sie liegen, sonst true; false: die Gruppe gibt es nicht.
  */
-export function move(settings, ids, name, {before = null, unpin = true} = {}) {
+export function move(settings, ids, name, {before = null, unpin = true, into = null, onto = null, subs = []} = {}) {
     const groups = load(settings);
     const target = groups.find(group => group.name === name);
-    if (!target)
+    if (!target || (into !== null && !target.subs?.some(sub => sub.name === into)))
         return false;
     const shell = new Gio.Settings({schema_id: 'org.gnome.shell'});
     const synced = settings.get_boolean('sync-favorites');
-    const without = list => list.filter(id => !ids.includes(id));
+    const without = (list, gone = ids) => list.filter(id => !gone.includes(id));
+    const units = subs.map(wanted => groups.find(group => group.name === wanted.group)?.subs?.find(sub => sub.name === wanted.name)).filter(Boolean).map(sub => ({...sub}));
+    // Ein Unterordner nimmt auch Programme mit, die gerade nicht zu sehen sind, etwa weil sie im Dash stehen
+    const all = target.favorites ? ids : [...new Set([...ids, ...units.flatMap(({apps}) => apps)])];
+    target.subs ??= [];
+    if (onto !== null) {
+        into = freeSubName(target.subs, _('New folder'));
+        target.subs.push({name: into, apps: [onto]});
+    }
+    const leave = group => {
+        group.subs = group.subs?.map(sub => ({...sub, apps: without(sub.apps, all)})).filter(sub => sub.apps.length || (group === target && sub.name === into));
+    };
     const insert = list => {
-        const rest = without(list);
-        const at = rest.indexOf(before);
-        rest.splice(at < 0 ? rest.length : at, 0, ...ids);
+        const rest = without(list, all);
+        // Im Unterordner hinter dessen Programme, damit er an seinem Platz bleibt
+        const members = into === null ? [] : target.subs.find(sub => sub.name === into).apps;
+        const last = rest.findLastIndex(id => members.includes(id));
+        // Zieht das Programm an der Einfügestelle selbst mit um, zählt das nächste, das bleibt
+        const anchor = all.includes(before) ? list.slice(list.indexOf(before)).find(id => !all.includes(id)) : before;
+        const at = last < 0 ? rest.indexOf(anchor) : last + 1;
+        rest.splice(at < 0 ? rest.length : at, 0, ...all);
         return rest;
     };
+    const fillSubs = () => {
+        for (const sub of target.subs.filter(other => other.name === into)) {
+            const at = sub.apps.indexOf(before);
+            sub.apps.splice(at < 0 ? sub.apps.length : at, 0, ...all);
+        }
+        for (const unit of units)
+            target.subs.push({name: freeSubName(target.subs, unit.name), apps: unit.apps.filter(id => all.includes(id))});
+    };
     if (target.favorites) {
+        leave(target);
         const next = insert(favoriteApps(settings, target));
+        fillSubs();
         if (synced) {
             shell.set_strv('favorite-apps', next);
         } else {
             const pinned = favorites();
             Object.assign(target, {apps: next, extra: next.filter(id => !pinned.includes(id)), removed: without(target.removed ?? [])});
-            save(settings, groups);
         }
-        return true;
+        save(settings, groups);
+        return into ?? true;
     }
     for (const group of groups) {
-        if (!group.favorites)
-            group.apps = without(group.apps);
+        if (group.favorites)
+            continue;
+        leave(group);
+        if (group !== target)
+            group.apps = without(group.apps, all);
     }
     target.apps = insert(target.apps);
+    fillSubs();
     // Nur herausnehmen, wenn es die Favoriten hier gibt, sonst liegt das Programm ohnehin schon in seiner Gruppe
     const from = unpin && groups.find(group => group.favorites && !group.hidden);
     const leaving = from ? favoriteApps(settings, from).filter(id => ids.includes(id)) : [];
@@ -249,7 +322,40 @@ export function move(settings, ids, name, {before = null, unpin = true} = {}) {
     save(settings, groups);
     if (leaving.length && synced)
         shell.set_strv('favorite-apps', without(favorites()));
+    return into ?? true;
+}
+
+/** Löst einen Unterordner auf; seine Programme liegen danach an seinem Platz in der Gruppe. */
+export function dissolve(settings, groupName, name) {
+    const groups = load(settings);
+    const group = groups.find(other => other.name === groupName);
+    const sub = group?.subs?.find(other => other.name === name);
+    if (!sub)
+        return false;
+    group.subs = group.subs.filter(other => other !== sub);
+    if (!group.favorites) {
+        const at = group.apps.findIndex(id => sub.apps.includes(id));
+        group.apps = group.apps.filter(id => !sub.apps.includes(id));
+        group.apps.splice(at, 0, ...sub.apps);
+    }
+    save(settings, groups);
     return true;
+}
+
+/** Benennt einen Unterordner um und gibt sonst den Hinderungsgrund zurück. */
+export function renameSub(settings, groupName, name, wanted) {
+    if (!wanted)
+        return _('The folder needs a name.');
+    const groups = load(settings);
+    const group = groups.find(other => other.name === groupName);
+    const sub = group?.subs?.find(other => other.name === name);
+    if (!sub)
+        return _('This folder no longer exists.');
+    if (wanted !== name && group.subs.some(other => other.name === wanted))
+        return fill(_('“{name}” already exists.'), {name: wanted});
+    sub.name = wanted;
+    save(settings, groups);
+    return '';
 }
 
 /** Ein selbst angelegter Ordner: weder mitgeliefert noch „Unsortiert“ oder die Favoriten. */
@@ -308,6 +414,6 @@ export function visible(settings) {
     return groups.map(group => {
         const own = group.apps.filter(id => apps.has(id));
         const shown = group.favorites ? pinned : own.filter(id => !pinned.includes(id));
-        return {name: group.name, color: group.color ?? '', dim: group.dim === true, apps: shown, empty: !own.length && !group.favorites && group.name !== NEW_GROUP};
-    }).filter(group => group.apps.length || group.empty);
+        return {name: group.name, color: group.color ?? '', dim: group.dim === true, items: arrange(shown, group.subs), empty: !own.length && !group.favorites && group.name !== NEW_GROUP};
+    }).filter(group => group.items.length || group.empty);
 }

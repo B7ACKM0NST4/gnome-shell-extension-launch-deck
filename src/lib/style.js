@@ -82,6 +82,8 @@ const css = (c, file) => `
 .ld-dim { color: ${c.muted}; }
 .ld-back { background-gradient-direction: vertical; background-gradient-start: ${c.background}; background-gradient-end: ${mix(c.surface, c.accent, 0.09)}; }
 .ld-tile { border-image: url("${file('tile.svg')}") 16; padding: 4px; }
+.ld-tile.ld-open { border-image: url("${file('tile-sub.svg')}") 16; }
+.ld-mini { border-image: url("${file('tile.svg')}") 16; }
 .ld-tile:selected { border-image: url("${file('tile-on.svg')}") 16; }
 .ld-tile:checked { border-image: url("${file('tile-pick.svg')}") 16; }
 .ld-name { font-size: 10pt; text-align: center; padding: 1px 4px; }
@@ -140,6 +142,9 @@ StButton:checked .ld-toggle { background-color: ${c.accent}; }
 StButton:hover .ld-foot { color: ${c.text}; }
 .ld-foot .slider, .ld-menu .slider { width: 190px; height: 20px; -barlevel-height: 4px; -barlevel-active-background-color: ${c.accent}; -barlevel-background-color: ${c.border}; -slider-handle-border-width: 0; color: ${c.text}; }
 .ld-slot { background-color: ${c.accent}; }
+.ld-join { border: 3px solid ${c.accent}; border-radius: 10px; }
+.ld-panel { background-color: ${c.background}; border: 2px solid ${c.accent}; border-radius: 10px; }
+.ld-panel-title { color: ${c.text}; font-size: 15pt; font-weight: bold; }
 .ld-ghost { background-color: ${c.surface}; border: 2px solid ${c.accent}; padding: 10px; }
 `;
 
@@ -169,6 +174,7 @@ export function write(settings) {
     // Durchsichtiger Rand, damit die Kanten auch gekippt glatt aussehen
     const tile = (fill, line, width) => `<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52"><rect x="3" y="3" width="46" height="46" rx="8" fill="${fill}" stroke="${line}" stroke-width="${width}"/></svg>`;
     GLib.file_set_contents(file('tile.svg'), tile(mix(c.background, c.surface, 0.55), c.border, 1.2));
+    GLib.file_set_contents(file('tile-sub.svg'), tile(mix(c.background, c.accent, 0.22), c.accent, 1.4));
     GLib.file_set_contents(file('tile-on.svg'), tile(c.surface, c.accent, 2.4));
     GLib.file_set_contents(file('tile-pick.svg'), tile(mix(c.surface, c.accent, 0.3), c.accent, 2.4));
     // Die Linie liegt mittig auf der Kante der Fläche, 8 Pixel vom Bildrand (RIM in deck.js)

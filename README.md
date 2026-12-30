@@ -60,6 +60,9 @@ cd gnome-shell-extension-launch-deck
 | Eye at the top right | show or hide the search bar; typing still searches |
 | Click a workspace, `1` to `9` | choose the target |
 | Double-click a workspace | go there |
+| Drag an app onto another (middle of the tile) | create a subfolder; dropping it on a subfolder adds it |
+| Click a subfolder, `Enter` | unfold and fold it, `Esc` folds it too |
+| Middle-click a subfolder | open all apps in it on the selected workspace |
 | Drag an app upwards | open it on that workspace, Launch Deck stays open |
 | Mouse wheel, `Page Up/Down` | rotate the groups |
 | Double-click a group name, `F2` | rename the group; `Enter` saves, `Esc` cancels |
@@ -69,13 +72,23 @@ cd gnome-shell-extension-launch-deck
 
 If "Auto Move Windows" assigns a fixed workspace to an app, the app always opens there. If you had chosen another one, the assigned workspace flashes three times.
 
+### Subfolders
+
+Hold an app briefly and drag it onto the middle of another one: both are now in a subfolder, and you can name it right away. A click unfolds it between the apps and the others move aside. In the settings under "General" you can choose a panel instead.
+
+The middle mouse button opens all apps in it on the selected workspace. Apps with a fixed workspace from "Auto Move Windows" open on their own. Launch Deck then goes to the workspace; in the settings you can choose to stay in Launch Deck.
+
+To take an app out, hold `Alt` (or hold the app briefly), drag it out of the subfolder and drop it to the left or right of a tile, above it or below it; it is then in the folder that contains the subfolder. Right-clicking the app works too. Right-click the subfolder to rename it, dissolve it or move it to another folder. With only one app left, it dissolves by itself. Subfolders cannot contain other subfolders.
+
+To place an app next to another one, aim for an edge of the tile (left, right, top or bottom); the middle creates a subfolder.
+
 ## Settings
 
 ```bash
 gnome-extensions prefs launch-deck@andi.local
 ```
 
-- **General:** line, dots, workspace numbers, curvature, transparency at the sides, size, search and scrolling
+- **General:** line, dots, workspace numbers, curvature, transparency at the sides, size, subfolders, search and scrolling
 - **Animation:** animations for opening and launching, each with its own controls
 - **Colors** and **Groups:** current values and profiles you can save and load
 - **Extensions:** lists the compatible extensions
