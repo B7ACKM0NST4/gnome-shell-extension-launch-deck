@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -348,6 +348,12 @@ msgstr "Aggiungi al Dash"
 msgid "Remove from dashboard"
 msgstr "Rimuovi dal Dash"
 
+msgid "Remove from “{name}”"
+msgstr "Rimuovi da «{name}»"
+
+msgid "Back to: {names}"
+msgstr "Torna in: {names}"
+
 msgid "Move {what} to"
 msgstr "Sposta {what} in"
 
@@ -359,6 +365,9 @@ msgstr "modifica anche il Dash"
 
 msgid "New folder …"
 msgstr "Nuova cartella…"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: ora in «{name}»"
 
 msgid "{what}: now in the dashboard"
 msgstr "{what}: ora nel Dash"
@@ -418,9 +427,6 @@ msgstr "Luminosità"
 msgid "Apply and remember color"
 msgstr "Applica e ricorda il colore"
 
-msgid "{what}: now in “{name}”"
-msgstr "{what}: ora in «{name}»"
-
 msgid "Group name"
 msgstr "Nome del gruppo"
 
@@ -462,9 +468,6 @@ msgstr "Nessuna applicazione trovata"
 
 msgid "Empty folder"
 msgstr "Cartella vuota"
-
-msgid "already running on"
-msgstr "già aperta in"
 
 msgid "running, jump to"
 msgstr "aperta, vai a"

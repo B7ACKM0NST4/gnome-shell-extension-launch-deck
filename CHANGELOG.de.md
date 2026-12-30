@@ -4,6 +4,20 @@
 
 Alle wichtigen Änderungen für Nutzer des Launch Decks, die neueste Version zuerst.
 
+## 0.2.2 – 30.12.2026 (Zorin OS)
+
+Für Zorin OS 18 (GNOME 46, X11) entwickelt und dort getestet. Unter Ubuntu ist die neue Funktion noch nicht getestet.
+
+### Neu
+
+- **Programme aus eigenen Ordnern entfernen:** Rechtsklick auf ein Programm in einem selbst angelegten Ordner, dann „Aus … entfernen“. Das Programm wird nicht deinstalliert, es kommt zurück in den Ordner seiner Kategorie. Gibt es den nicht oder ist er ausgeblendet, kommt es in „Unsortiert“.
+
+## 0.2.1 – 29.12.2026
+
+### Behoben
+
+- **Bereits geöffnete Programme:** Ein Klick darauf führt jetzt immer zu ihrem Fenster. Stand der Schalter unten links auf Bleiben, passierte bisher nichts.
+
 ## 0.2 – 29.12.2026
 
 ### Neu

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -349,6 +349,12 @@ msgstr "Dodaj do Dash"
 msgid "Remove from dashboard"
 msgstr "Usuń z Dash"
 
+msgid "Remove from “{name}”"
+msgstr "Usuń z „{name}”"
+
+msgid "Back to: {names}"
+msgstr "Powrót do: {names}"
+
 msgid "Move {what} to"
 msgstr "Przenieś do folderu: {what}"
 
@@ -360,6 +366,9 @@ msgstr "zmienia także Dash"
 
 msgid "New folder …"
 msgstr "Nowy folder…"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: teraz w „{name}”"
 
 msgid "{what}: now in the dashboard"
 msgstr "{what}: teraz w Dash"
@@ -421,9 +430,6 @@ msgstr "Jasność"
 msgid "Apply and remember color"
 msgstr "Zastosuj i zapamiętaj kolor"
 
-msgid "{what}: now in “{name}”"
-msgstr "{what}: teraz w „{name}”"
-
 msgid "Group name"
 msgstr "Nazwa grupy"
 
@@ -465,9 +471,6 @@ msgstr "Nie znaleziono programu"
 
 msgid "Empty folder"
 msgstr "Pusty folder"
-
-msgid "already running on"
-msgstr "już działa na:"
 
 msgid "running, jump to"
 msgstr "działa, przejdź do:"

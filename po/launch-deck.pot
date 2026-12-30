@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -340,6 +340,12 @@ msgstr ""
 msgid "Remove from dashboard"
 msgstr ""
 
+msgid "Remove from “{name}”"
+msgstr ""
+
+msgid "Back to: {names}"
+msgstr ""
+
 msgid "Move {what} to"
 msgstr ""
 
@@ -350,6 +356,9 @@ msgid "also changes the dashboard"
 msgstr ""
 
 msgid "New folder …"
+msgstr ""
+
+msgid "{what}: now in “{name}”"
 msgstr ""
 
 msgid "{what}: now in the dashboard"
@@ -410,9 +419,6 @@ msgstr ""
 msgid "Apply and remember color"
 msgstr ""
 
-msgid "{what}: now in “{name}”"
-msgstr ""
-
 msgid "Group name"
 msgstr ""
 
@@ -453,9 +459,6 @@ msgid "No app found"
 msgstr ""
 
 msgid "Empty folder"
-msgstr ""
-
-msgid "already running on"
 msgstr ""
 
 msgid "running, jump to"

@@ -218,6 +218,22 @@ export function move(settings, ids, name, {before = null, unpin = true} = {}) {
     return true;
 }
 
+/** Ein selbst angelegter Ordner: weder mitgeliefert noch „Unsortiert“ oder die Favoriten. */
+export const isOwn = ({name, favorites: pinned}) => !pinned && name !== NEW_GROUP && !Object.hasOwn(KNOWN, name);
+
+/** Wohin Programme nach ihrer Art gehören, als Map von Ordnername zu Kennungen. Fehlt der Ordner oder ist er ausgeblendet: „Unsortiert“. */
+export function homes(settings, ids) {
+    const apps = installed();
+    const names = targets(settings).filter(({favorites: pinned}) => !pinned).map(({name}) => name);
+    const found = new Map();
+    for (const id of ids) {
+        const wanted = apps.has(id) ? suggest(apps.get(id)) : NEW_GROUP;
+        const name = names.includes(wanted) ? wanted : NEW_GROUP;
+        found.set(name, [...found.get(name) ?? [], id]);
+    }
+    return found;
+}
+
 /** Heftet Programme im Dashboard der Shell an oder löst sie dort. Ihr gewöhnlicher Ordner bleibt gemerkt. */
 export function pin(settings, ids, on) {
     const shell = new Gio.Settings({schema_id: 'org.gnome.shell'});

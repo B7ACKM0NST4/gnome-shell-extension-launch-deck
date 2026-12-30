@@ -46,14 +46,14 @@ cd gnome-shell-extension-launch-deck
 |---|---|
 | Windows-Taste, Knopf mit neun Punkten, `Super+A` | öffnen |
 | Tippen | Programme suchen, auch nach ihren Suchbegriffen: „discord“ findet Vesktop |
-| Programm anklicken, `Enter` | auf der gewählten Fläche öffnen |
+| Programm anklicken, `Enter` | auf der gewählten Fläche öffnen; ist es dort schon offen, zu seinem Fenster wechseln |
 | Programm mit der mittleren Maustaste anklicken | öffnen und sofort zu seiner Fläche wechseln, egal wie der Schalter unten links steht |
 | Schalter unten links | nach dem Klick zur Fläche wechseln oder hier bleiben und weitere Programme verteilen; `Umschalt`+`Enter` kehrt es einmalig um |
 | `Strg`+Klick | einzelne Programme auswählen, auch aus verschiedenen Gruppen |
 | `Umschalt`+Klick | alle Programme vom zuletzt angeklickten bis hierher auswählen, innerhalb einer Gruppe |
 | `Strg`+`Umschalt`+Klick | eine weitere Reihe zur Auswahl hinzufügen |
 | `Enter`, „Öffnen“, Klick auf ein ausgewähltes Programm | die ganze Auswahl auf der gewählten Fläche öffnen; Ziehen auf eine Fläche geht auch |
-| Programm rechts anklicken | in einen anderen Ordner verschieben, auch eine ganze Auswahl; abschaltbar mit „Ordnermenü“ unten rechts |
+| Programm rechts anklicken | in einen anderen Ordner verschieben, auch eine ganze Auswahl; in selbst angelegten Ordnern legt „Aus … entfernen“ es zurück in den Ordner seiner Kategorie; abschaltbar mit „Ordnermenü“ unten rechts |
 | Auge oben rechts | Suchleiste ein- und ausblenden, Tippen sucht trotzdem |
 | Schalter „Einstellungen“ rechts unten | Einstellungen in der Fußzeile und Zahnräder an den Ordnern ein- und ausblenden |
 | Fläche anklicken, `1` bis `9` | Ziel wählen |

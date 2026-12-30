@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -346,6 +346,12 @@ msgstr "Lägg till i Dash"
 msgid "Remove from dashboard"
 msgstr "Ta bort från Dash"
 
+msgid "Remove from “{name}”"
+msgstr "Ta bort från ”{name}”"
+
+msgid "Back to: {names}"
+msgstr "Tillbaka till: {names}"
+
 msgid "Move {what} to"
 msgstr "Flytta {what} till"
 
@@ -357,6 +363,9 @@ msgstr "ändrar även Dash"
 
 msgid "New folder …"
 msgstr "Ny mapp…"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: nu i ”{name}”"
 
 msgid "{what}: now in the dashboard"
 msgstr "{what}: nu i Dash"
@@ -416,9 +425,6 @@ msgstr "Ljushet"
 msgid "Apply and remember color"
 msgstr "Använd och kom ihåg färgen"
 
-msgid "{what}: now in “{name}”"
-msgstr "{what}: nu i ”{name}”"
-
 msgid "Group name"
 msgstr "Gruppens namn"
 
@@ -460,9 +466,6 @@ msgstr "Inget program hittades"
 
 msgid "Empty folder"
 msgstr "Tom mapp"
-
-msgid "already running on"
-msgstr "körs redan på"
 
 msgid "running, jump to"
 msgstr "körs, gå till"

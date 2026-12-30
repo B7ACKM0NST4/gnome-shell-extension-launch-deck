@@ -544,6 +544,13 @@ export class Deck {
         const pinned = Groups.favorites();
         const add = tiles.some(({app}) => !pinned.includes(app.get_id()));
         menu.add_child(this._menuItem(add ? _('Add to dashboard') : _('Remove from dashboard'), () => this._pinToDash(tiles, add)));
+        // Aus eigenen Ordnern lassen sich Programme entfernen; sie kommen zurück in den Ordner ihrer Art
+        const from = targets.find(({name}) => name === tile.group.name);
+        if (from && Groups.isOwn(from) && tiles.every(({group}) => group === tile.group)) {
+            const homes = Groups.homes(this.settings, tiles.map(({app}) => app.get_id()));
+            menu.add_child(this._menuItem(fill(_('Remove from “{name}”'), {name: Groups.title(from.name)}), () => this._sendHome(tiles, homes)));
+            menu.add_child(label(fill(_('Back to: {names}'), {names: this._titles(homes)}), 'ld-menu-note'));
+        }
         menu.add_child(label(fill(_('Move {what} to'), {what: this._what(tiles)}), 'ld-menu-title'));
         for (const {name, favorites} of targets) {
             const here = tiles.every(({group}) => group.name === name);
@@ -562,6 +569,21 @@ export class Deck {
         this.selected = tile;
         this.row = 'apps';
         this._mark();
+    }
+
+    _titles(homes) {
+        return [...homes.keys()].map(Groups.title).join(', ');
+    }
+
+    /** Legt Programme aus einem eigenen Ordner zurück in die Ordner ihrer Art. Gelöscht wird nichts. */
+    _sendHome(tiles, homes) {
+        this._closeMenu();
+        const what = this._what(tiles);
+        for (const [name, ids] of homes)
+            Groups.move(this.settings, ids, name, {unpin: false});
+        groupProfiles.keep(this.settings);
+        this._rebuildGroups();
+        this.hint.text = fill(_('{what}: now in “{name}”'), {what, name: this._titles(homes)});
     }
 
     _pinToDash(tiles, add) {
@@ -1493,7 +1515,7 @@ export class Deck {
         } else {
             const {app} = this.selected;
             name = app.get_name();
-            verb = this._windowsOf(app, aim).length && !this.drag ? this._stays(0) ? _('already running on') : _('running, jump to') : this._mustMove(app) ? _('bring to') : _('open on');
+            verb = this._windowsOf(app, aim).length && !this.drag ? _('running, jump to') : this._mustMove(app) ? _('bring to') : _('open on');
         }
         this.appLabel.text = name;
         this.verbLabel.text = verb;
@@ -1834,9 +1856,9 @@ export class Deck {
             return;
         const {app} = tile;
         const [there] = this._windowsOf(app, target);
+        // Zu starten gibt es nichts, darum geht es auch mit „hier bleiben“ zum offenen Fenster
         if (there && !from) {
-            if (!stay)
-                this.close(target, there, this._skipsFlight(stay));
+            this.close(target, there, this._skipsFlight(false));
             return;
         }
         const land = this._landing(app, target);

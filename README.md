@@ -47,14 +47,14 @@ cd gnome-shell-extension-launch-deck
 |---|---|
 | Windows key, nine-dot button, `Super+A` | open |
 | Type | search apps, including their keywords: "discord" finds Vesktop |
-| Click an app, `Enter` | open it on the selected workspace |
+| Click an app, `Enter` | open it on the selected workspace; if it is already open there, go to its window |
 | Middle-click an app | open it and go to its workspace right away, whatever the switch at the bottom left says |
 | Switch at the bottom left | after launching, go to the workspace or stay and place more apps; `Shift`+`Enter` reverses this once |
 | `Ctrl`+click | select individual apps, also across groups |
 | `Shift`+click | select all apps from the last clicked one to this one, within a group |
 | `Ctrl`+`Shift`+click | add another range to the selection |
 | `Enter`, "Open", click a selected app | open the whole selection on the selected workspace; dragging onto a workspace works too |
-| Right-click an app | move it, or the whole selection, to another folder |
+| Right-click an app | move it, or the whole selection, to another folder; in a folder you created, "Remove from …" puts it back into the folder for its category |
 | Eye at the top right | show or hide the search bar; typing still searches |
 | Click a workspace, `1` to `9` | choose the target |
 | Double-click a workspace | go there |

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -348,6 +348,12 @@ msgstr "Dash'e ekle"
 msgid "Remove from dashboard"
 msgstr "Dash'ten kaldır"
 
+msgid "Remove from “{name}”"
+msgstr "“{name}” klasöründen kaldır"
+
+msgid "Back to: {names}"
+msgstr "Geri döneceği yer: {names}"
+
 msgid "Move {what} to"
 msgstr "Şuraya taşı: {what}"
 
@@ -359,6 +365,9 @@ msgstr "Dash'i de değiştirir"
 
 msgid "New folder …"
 msgstr "Yeni klasör…"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: artık “{name}” içinde"
 
 msgid "{what}: now in the dashboard"
 msgstr "{what}: artık Dash'te"
@@ -416,9 +425,6 @@ msgstr "Açıklık"
 msgid "Apply and remember color"
 msgstr "Uygula ve rengi hatırla"
 
-msgid "{what}: now in “{name}”"
-msgstr "{what}: artık “{name}” içinde"
-
 msgid "Group name"
 msgstr "Grup adı"
 
@@ -460,9 +466,6 @@ msgstr "Uygulama bulunamadı"
 
 msgid "Empty folder"
 msgstr "Boş klasör"
-
-msgid "already running on"
-msgstr "zaten açık:"
 
 msgid "running, jump to"
 msgstr "açık, git:"

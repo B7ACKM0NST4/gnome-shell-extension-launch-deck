@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:16+0100\n"
+"POT-Creation-Date: 2026-12-30 01:05+0100\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -348,6 +348,12 @@ msgstr "Dash に追加"
 msgid "Remove from dashboard"
 msgstr "Dash から削除"
 
+msgid "Remove from “{name}”"
+msgstr "「{name}」から外す"
+
+msgid "Back to: {names}"
+msgstr "戻り先: {names}"
+
 msgid "Move {what} to"
 msgstr "{what} の移動先"
 
@@ -359,6 +365,9 @@ msgstr "Dash も変更されます"
 
 msgid "New folder …"
 msgstr "新しいフォルダー…"
+
+msgid "{what}: now in “{name}”"
+msgstr "{what}: 「{name}」に移動しました"
 
 msgid "{what}: now in the dashboard"
 msgstr "{what}: Dash に追加しました"
@@ -416,9 +425,6 @@ msgstr "明度"
 msgid "Apply and remember color"
 msgstr "適用して色を記憶"
 
-msgid "{what}: now in “{name}”"
-msgstr "{what}: 「{name}」に移動しました"
-
 msgid "Group name"
 msgstr "グループ名"
 
@@ -460,9 +466,6 @@ msgstr "アプリが見つかりません"
 
 msgid "Empty folder"
 msgstr "空のフォルダー"
-
-msgid "already running on"
-msgstr "すでに実行中:"
 
 msgid "running, jump to"
 msgstr "実行中、移動先:"

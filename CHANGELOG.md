@@ -4,6 +4,20 @@
 
 All notable changes for users of Launch Deck, newest version first.
 
+## 0.2.2 – 2026-12-30 (Zorin OS)
+
+Developed for and tested on Zorin OS 18 (GNOME 46, X11). The new feature has not been tested on Ubuntu yet.
+
+### Added
+
+- **Remove apps from your own folders:** right-click an app in a folder you created and choose "Remove from …". The app is not uninstalled, it goes back to the folder for its category. If that folder does not exist or is hidden, it goes to "Unsorted".
+
+## 0.2.1 – 2026-12-29
+
+### Fixed
+
+- **Apps that are already open:** clicking one now always takes you to its window. With the switch at the bottom left set to stay, nothing happened before.
+
 ## 0.2 – 2026-12-29
 
 ### Added
