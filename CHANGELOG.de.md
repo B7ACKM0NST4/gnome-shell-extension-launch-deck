@@ -4,6 +4,19 @@
 
 Alle wichtigen Änderungen für Nutzer des Launch Decks, die neueste Version zuerst.
 
+## 0.3 – 30.12.2026 (Zorin OS und Ubuntu)
+
+Ein gemeinsames Release für beide Systeme. Getestet unter Zorin OS 18 (GNOME 46, X11). Unter Ubuntu 26.04 (GNOME 50, Wayland) noch nicht getestet; es sollte auch dort laufen, weil die neuen Funktionen nur Teile von GNOME benutzen, die schon Launch Deck 0.2 benutzt hat.
+
+### Neu
+
+- **Programme aus dem Ordner „Dash“ entfernen:** Rechtsklick auf ein Programm darin, dann „Aus ‚Dash‘ entfernen“. Im Dashboard bleibt es. Soll es auch dort verschwinden, in den Einstellungen unter „Gruppen“ den Schalter „Ordner ‚Dash‘ mit dem Dashboard abgleichen“ einschalten (Standard: aus).
+- **„Dash“ abschwächen oder ausblenden:** Rechtsklick auf den Namen des Ordners oder eine freie Stelle. Abgeschwächt ist der Ordner noch zu 25 % sichtbar und weiter benutzbar; der Wert lässt sich in den Einstellungen unter „Gruppen“ ändern. Ausgeblendet stehen seine Programme in ihren gewöhnlichen Ordnern.
+
+### Geändert
+
+- **„Favoriten“ heißt jetzt „Dash“:** Der Ordner mit den Programmen aus dem Dashboard hat einen neuen Namen. Wer ihn selbst umbenannt hat, behält seinen Namen. Andere Ordner können jetzt „Favoriten“ heißen.
+
 ## 0.2.2 – 30.12.2026 (Zorin OS)
 
 Für Zorin OS 18 (GNOME 46, X11) entwickelt und dort getestet. Unter Ubuntu ist die neue Funktion noch nicht getestet.

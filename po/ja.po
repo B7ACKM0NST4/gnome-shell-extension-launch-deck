@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -342,14 +342,20 @@ msgstr "フォルダー {name} の設定"
 msgid "Drag apps here"
 msgstr "アプリをここにドラッグ"
 
+msgid "Remove from “{name}”"
+msgstr "「{name}」から外す"
+
+msgid "also changes the dashboard"
+msgstr "Dash も変更されます"
+
+msgid "stays in the dashboard"
+msgstr "Dash には残ります"
+
 msgid "Add to dashboard"
 msgstr "Dash に追加"
 
 msgid "Remove from dashboard"
 msgstr "Dash から削除"
-
-msgid "Remove from “{name}”"
-msgstr "「{name}」から外す"
 
 msgid "Back to: {names}"
 msgstr "戻り先: {names}"
@@ -360,11 +366,11 @@ msgstr "{what} の移動先"
 msgid "{name} (already here)"
 msgstr "{name}（現在の場所）"
 
-msgid "also changes the dashboard"
-msgstr "Dash も変更されます"
-
 msgid "New folder …"
 msgstr "新しいフォルダー…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}: 「{name}」から外しました"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}: 「{name}」に移動しました"
@@ -378,6 +384,21 @@ msgstr "{what}: Dash から削除しました"
 msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} 個のアプリ"
+
+msgid "Show {name}"
+msgstr "{name} を表示"
+
+msgid "Show {name} fully"
+msgstr "{name} を完全に表示"
+
+msgid "Dim {name} to {percent} %"
+msgstr "{name} を {percent} % に薄くする"
+
+msgid "Hide {name}"
+msgstr "{name} を隠す"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr "{name} を隠しました。空いている場所を右クリックすると再表示できます"
 
 msgid "Rename"
 msgstr "名前を変更"
@@ -492,9 +513,6 @@ msgstr "離すとここに配置します"
 msgid "Group “{name}” moved"
 msgstr "グループ「{name}」を移動しました"
 
-msgid "Favorites"
-msgstr "お気に入り"
-
 msgid "Unsorted"
 msgstr "未分類"
 
@@ -534,8 +552,8 @@ msgstr "アプリのグループ"
 msgid "Expand to rename and sort."
 msgstr "展開すると名前の変更や並べ替えができます。"
 
-msgid "Add favorites"
-msgstr "お気に入りを追加"
+msgid "Add “Dash”"
+msgstr "「Dash」を追加"
 
 msgid "Group profiles"
 msgstr "グループのプロファイル"
@@ -547,14 +565,19 @@ msgstr ""
 "すべてのグループの名前、順序、アプリを保存します。自分のプロファイルでは、変"
 "更がすぐに保存されます。Dash はそのままです。"
 
-msgid "Sync favorites with the dashboard"
-msgstr "お気に入りを Dash と同期"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "「Dash」フォルダーを Dash と同期"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr ""
-"オフ: お気に入りフォルダーでの削除、移動、並べ替えは Dash に反映されません。"
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "オフ: 「Dash」フォルダーで削除、移動、並べ替えをしても、Dash は変わりません。"
+
+msgid "Visibility when dimmed"
+msgstr "薄くしたときの見え方"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "パーセント単位。Launch Deck で「Dash」フォルダーを右クリックすると薄くできます。"
 
 msgid "Moving groups"
 msgstr "グループの移動"
@@ -580,9 +603,6 @@ msgstr "現在のグループ"
 
 msgid "hidden"
 msgstr "非表示"
-
-msgid "Show {name}"
-msgstr "{name} を表示"
 
 msgid "Show"
 msgstr "表示"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -342,14 +342,20 @@ msgstr "{name} klasörünün ayarları"
 msgid "Drag apps here"
 msgstr "Uygulamaları buraya sürükleyin"
 
+msgid "Remove from “{name}”"
+msgstr "“{name}” klasöründen kaldır"
+
+msgid "also changes the dashboard"
+msgstr "Dash'i de değiştirir"
+
+msgid "stays in the dashboard"
+msgstr "Dash'te kalır"
+
 msgid "Add to dashboard"
 msgstr "Dash'e ekle"
 
 msgid "Remove from dashboard"
 msgstr "Dash'ten kaldır"
-
-msgid "Remove from “{name}”"
-msgstr "“{name}” klasöründen kaldır"
 
 msgid "Back to: {names}"
 msgstr "Geri döneceği yer: {names}"
@@ -360,11 +366,11 @@ msgstr "Şuraya taşı: {what}"
 msgid "{name} (already here)"
 msgstr "{name} (zaten burada)"
 
-msgid "also changes the dashboard"
-msgstr "Dash'i de değiştirir"
-
 msgid "New folder …"
 msgstr "Yeni klasör…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}: artık “{name}” içinde değil"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}: artık “{name}” içinde"
@@ -378,6 +384,21 @@ msgstr "{what}: artık Dash'te değil"
 msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} uygulama"
+
+msgid "Show {name}"
+msgstr "{name} grubunu göster"
+
+msgid "Show {name} fully"
+msgstr "Tamamen göster: {name}"
+
+msgid "Dim {name} to {percent} %"
+msgstr "Soluklaştır (%{percent}): {name}"
+
+msgid "Hide {name}"
+msgstr "Gizle: {name}"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr "{name} gizlendi, yeniden göstermek için boş bir yere sağ tıklayın"
 
 msgid "Rename"
 msgstr "Yeniden adlandır"
@@ -492,9 +513,6 @@ msgstr "Buraya yerleştirmek için bırakın"
 msgid "Group “{name}” moved"
 msgstr "“{name}” grubu taşındı"
 
-msgid "Favorites"
-msgstr "Favoriler"
-
 msgid "Unsorted"
 msgstr "Sıralanmamış"
 
@@ -534,8 +552,8 @@ msgstr "Uygulama grupları"
 msgid "Expand to rename and sort."
 msgstr "Yeniden adlandırmak ve sıralamak için genişletin."
 
-msgid "Add favorites"
-msgstr "Favorileri ekle"
+msgid "Add “Dash”"
+msgstr "“Dash” ekle"
 
 msgid "Group profiles"
 msgstr "Grup profilleri"
@@ -547,15 +565,19 @@ msgstr ""
 "Tüm grupların adlarını, sırasını ve uygulamalarını kaydeder. Kendi "
 "profillerinizde her değişiklik hemen kaydedilir. Dash'iniz olduğu gibi kalır."
 
-msgid "Sync favorites with the dashboard"
-msgstr "Favorileri Dash ile eşitle"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "“Dash” klasörünü Dash ile eşitle"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr ""
-"Kapalı: favoriler klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız "
-"her şey Dash'te değişmeden kalır."
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "Kapalı: “Dash” klasöründe kaldırdığınız, taşıdığınız veya sıraladığınız şeyler Dash'te değişmez."
+
+msgid "Visibility when dimmed"
+msgstr "Soluklaştırıldığında görünürlük"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "Yüzde olarak. Soluklaştırmak için Launch Deck'te “Dash” klasörüne sağ tıklayın."
 
 msgid "Moving groups"
 msgstr "Grupları taşıma"
@@ -581,9 +603,6 @@ msgstr "Geçerli gruplar"
 
 msgid "hidden"
 msgstr "gizli"
-
-msgid "Show {name}"
-msgstr "{name} grubunu göster"
 
 msgid "Show"
 msgstr "Göster"

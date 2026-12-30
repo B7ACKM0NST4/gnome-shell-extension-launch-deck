@@ -55,6 +55,8 @@ cd gnome-shell-extension-launch-deck
 | `Ctrl`+`Shift`+click | add another range to the selection |
 | `Enter`, "Open", click a selected app | open the whole selection on the selected workspace; dragging onto a workspace works too |
 | Right-click an app | move it, or the whole selection, to another folder; in a folder you created, "Remove from …" puts it back into the folder for its category |
+| Right-click an app in the "Dash" folder | "Remove from “Dash”" removes it from the folder only; it also leaves the dashboard if "Sync the “Dash” folder with the dashboard" is on (off by default) |
+| Right-click the name "Dash" or an empty area | dim the "Dash" folder, hide it or show it again; how faint it gets is set under "Groups" (25% by default) |
 | Eye at the top right | show or hide the search bar; typing still searches |
 | Click a workspace, `1` to `9` | choose the target |
 | Double-click a workspace | go there |

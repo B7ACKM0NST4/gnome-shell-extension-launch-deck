@@ -208,6 +208,10 @@ export class Deck {
         this._listen(settings, 'changed::show-search', () => this._syncSay());
         this._listen(settings, 'changed::show-controls', () => this._syncControls());
         this._listen(settings, 'changed::side-fade', () => this._sideFadeChanged());
+        this._listen(settings, 'changed::dash-visibility', () => {
+            if (this.opened)
+                this._pose();
+        });
         this._listen(settings, 'changed::line', () => {
             if (!this.opened)
                 return; // beim Öffnen wird ohnehin neu gemessen
@@ -444,13 +448,13 @@ export class Deck {
         this.groups = [];
         const system = Shell.AppSystem.get_default();
         let x = 0;
-        for (const {name, color, apps: ids} of Groups.visible(this.settings)) {
+        for (const {name, color, dim, apps: ids} of Groups.visible(this.settings)) {
             const apps = ids.map(id => system.lookup_app(id)).filter(Boolean);
             if (!apps.length && ids.length)
                 continue; // Programme, die die Shell nicht kennt
             const cols = Math.max(3, Math.ceil(apps.length / ROWS));
             const rows = Math.ceil(apps.length / cols);
-            const group = {name, color: '', x0: x, cols, mid: x + (cols - 1) / 2, cx0: x, cmid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
+            const group = {name, color: '', dim, x0: x, cols, mid: x + (cols - 1) / 2, cx0: x, cmid: x + (cols - 1) / 2, top: Math.min(0.5, (ROWS - rows) / 2), index: this.groups.length};
             group.actor = new Schrift(Groups.title(name), 'ld-group', {reactive: true, pivot_point: new Graphene.Point({x: 0, y: 0.5})});
             group.actor.group = group;
             this.ring.add_child(group.actor);
@@ -543,10 +547,14 @@ export class Deck {
         const menu = column({style_class: 'ld-menu', reactive: true});
         const pinned = Groups.favorites();
         const add = tiles.some(({app}) => !pinned.includes(app.get_id()));
+        const from = tiles.every(({group}) => group === tile.group) ? targets.find(({name}) => name === tile.group.name) : null;
+        if (from?.favorites) {
+            menu.add_child(this._menuItem(fill(_('Remove from “{name}”'), {name: Groups.title(from.name)}), () => this._unstar(tiles, from.name)));
+            menu.add_child(label(this.settings.get_boolean('sync-favorites') ? _('also changes the dashboard') : _('stays in the dashboard'), 'ld-menu-note'));
+        }
         menu.add_child(this._menuItem(add ? _('Add to dashboard') : _('Remove from dashboard'), () => this._pinToDash(tiles, add)));
         // Aus eigenen Ordnern lassen sich Programme entfernen; sie kommen zurück in den Ordner ihrer Art
-        const from = targets.find(({name}) => name === tile.group.name);
-        if (from && Groups.isOwn(from) && tiles.every(({group}) => group === tile.group)) {
+        if (from && Groups.isOwn(from)) {
             const homes = Groups.homes(this.settings, tiles.map(({app}) => app.get_id()));
             menu.add_child(this._menuItem(fill(_('Remove from “{name}”'), {name: Groups.title(from.name)}), () => this._sendHome(tiles, homes)));
             menu.add_child(label(fill(_('Back to: {names}'), {names: this._titles(homes)}), 'ld-menu-note'));
@@ -569,6 +577,15 @@ export class Deck {
         this.selected = tile;
         this.row = 'apps';
         this._mark();
+    }
+
+    _unstar(tiles, name) {
+        this._closeMenu();
+        const what = this._what(tiles);
+        Groups.unstar(this.settings, tiles.map(({app}) => app.get_id()));
+        groupProfiles.keep(this.settings);
+        this._rebuildGroups();
+        this.hint.text = fill(_('{what}: no longer in “{name}”'), {what, name: Groups.title(name)});
     }
 
     _titles(homes) {
@@ -629,6 +646,45 @@ export class Deck {
         return menu;
     }
 
+    /** Einträge zum Abschwächen, Aus- und Einblenden des Favoriten-Ordners; leer, wenn es ihn nicht gibt. */
+    _favoritesItems() {
+        const starred = Groups.load(this.settings).find(({favorites}) => favorites);
+        if (!starred)
+            return [];
+        const name = Groups.title(starred.name);
+        const item = (text, state, done) => this._menuItem(fill(text, {name, percent: this.settings.get_int('dash-visibility')}), () => {
+            this._closeMenu();
+            Groups.showFavorites(this.settings, state);
+            groupProfiles.keep(this.settings);
+            this._rebuildGroups();
+            done?.();
+        });
+        if (starred.hidden) {
+            return [item(_('Show {name}'), {hidden: false}, () => {
+                const group = this.groups.find(other => other.name === starred.name);
+                if (group && !this.query) {
+                    this._turn(group.index);
+                    this.selected = this.tiles.find(tile => tile.group === group) ?? null;
+                    this._mark();
+                }
+            })];
+        }
+        return [
+            starred.dim ? item(_('Show {name} fully'), {dim: false}) : item(_('Dim {name} to {percent} %'), {dim: true}),
+            item(_('Hide {name}'), {hidden: true}, () => (this.hint.text = fill(_('{name} hidden, right-click an empty area to show it again'), {name}))),
+        ];
+    }
+
+    /** Rechtsklick auf eine freie Stelle. */
+    _openEmptyMenu(x, y) {
+        const items = this._favoritesItems();
+        if (!items.length)
+            return;
+        const menu = column({style_class: 'ld-menu', reactive: true});
+        items.forEach(item => menu.add_child(item));
+        this._showMenu(menu, x, y);
+    }
+
     _openFolderMenu(group, x, y) {
         const menu = this._newMenu(Groups.title(group.name));
         if (group.name !== Groups.NEW_GROUP) {
@@ -638,6 +694,11 @@ export class Deck {
             }));
         }
         menu.add_child(this._menuItem(_('New folder …'), () => this._newFolder()));
+        const all = Groups.load(this.settings);
+        const stored = all.find(({name}) => name === group.name);
+        // Beim Favoriten-Ordner selbst alles, bei den anderen nur, um ihn zurückzuholen
+        if (stored?.favorites || all.some(other => other.favorites && other.hidden))
+            this._favoritesItems().forEach(item => menu.add_child(item));
         menu.add_child(label(_('Background color'), 'ld-menu-title'));
         const own = Groups.savedColors(this.settings).map(color => [_('Custom color'), color]);
         const choices = [[_('No color'), ''], ...Style.FOLDER_COLORS, ...own];
@@ -654,7 +715,6 @@ export class Deck {
             menu.add_child(row);
         }
         menu.add_child(this._menuItem(_('Mix custom color …'), () => this._openMixer(group, x, y)));
-        const stored = Groups.load(this.settings).find(({name}) => name === group.name);
         if (stored && !stored.favorites && stored.name !== Groups.NEW_GROUP)
             menu.add_child(this._menuItem(_('Delete folder'), () => this._confirmDelete(group, stored.apps.length, x, y)));
         this._showMenu(menu, x, y);
@@ -1640,10 +1700,13 @@ export class Deck {
         // Gegenüber der Mitte springen Kacheln von einer Seite zur anderen, dort sind sie unsichtbar
         const seam = way => loop ? clamp(loop / 2 - Math.abs(way), 0, 1) : 1;
         const lifted = this.groupDrag?.group; // die gerade verschobene Gruppe ist blasser
+        // In der Suche zählt der Treffer, nicht sein Ordner
+        const dimmed = this.query ? 1 : this.settings.get_int('dash-visibility') / 100;
+        const pale = group => group.dim ? dimmed : 1;
         for (const tile of this.tiles) {
             const way = around(tile.cx - this.turned, loop);
             const angle = way * step;
-            const shown = Math.abs(way) * t > W * 0.8 ? 0 : fade(angle, 60, half) * tile.shown * seam(way);
+            const shown = Math.abs(way) * t > W * 0.8 ? 0 : fade(angle, 60, half) * tile.shown * seam(way) * pale(tile.group);
             tile.actor.visible = shown > 0.01;
             if (!tile.actor.visible)
                 continue;
@@ -1654,7 +1717,7 @@ export class Deck {
         for (const group of this.groups) {
             const way = around(group.cx0 - 0.45 - this.turned, loop);
             const angle = way * step;
-            const shown = this.query ? 0 : fade(angle, 56, half) * open * seam(way);
+            const shown = this.query ? 0 : fade(angle, 56, half) * open * seam(way) * pale(group);
             group.actor.visible = shown > 0.01 && Math.abs(way) * t < W * 0.8;
             group.actor.opacity = Math.round(shown * 255);
             const top = (group.top - ROWS / 2) * t - group.actor.height - 2;
@@ -2275,6 +2338,10 @@ export class Deck {
         if (hit.group && this.opened && !this.busy && (button === Clutter.BUTTON_SECONDARY || (hit.gear && button === Clutter.BUTTON_PRIMARY))) {
             this._endRename();
             this._openFolderMenu(hit.group, ...this._point(event));
+            return EVENT_STOP;
+        }
+        if (button === Clutter.BUTTON_SECONDARY && this.opened && !this.busy && !this.renamer && !hit.control && !hit.tile && !hit.plate && !hit.window) {
+            this._openEmptyMenu(...this._point(event));
             return EVENT_STOP;
         }
         if (hit.group && this.opened && button === Clutter.BUTTON_PRIMARY && this._tappedTwice(hit.group)) {

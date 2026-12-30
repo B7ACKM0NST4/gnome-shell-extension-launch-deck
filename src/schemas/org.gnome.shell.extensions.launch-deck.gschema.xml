@@ -21,6 +21,7 @@
     <key name="reverse-scroll" type="b"><default>false</default><summary>Richtung des Mausrads umkehren</summary></key>
     <key name="folder-colors" type="as"><default>[]</default><summary>Selbst gemischte Hintergrundfarben für Ordner</summary></key>
     <key name="sync-favorites" type="b"><default>false</default><summary>Änderungen am Favoriten-Ordner auch im Dashboard der Shell vornehmen</summary></key>
+    <key name="dash-visibility" type="i"><range min="5" max="100"/><default>25</default><summary>Sichtbarkeit des Ordners „Dash“ in Prozent, wenn er abgeschwächt ist</summary></key>
     <key name="app-menu" type="b"><default>true</default><summary>Rechtsklick auf ein Programm öffnet das Menü zum Verschieben in einen Ordner</summary></key>
     <key name="search-keywords" type="b"><default>true</default><summary>Suche findet Programme auch über ihre Suchbegriffe</summary></key>
     <key name="show-search" type="b"><default>true</default><summary>Suchleiste mit Hinweisen im Launch Deck anzeigen</summary></key>

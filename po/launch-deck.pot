@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -334,13 +334,19 @@ msgstr ""
 msgid "Drag apps here"
 msgstr ""
 
+msgid "Remove from “{name}”"
+msgstr ""
+
+msgid "also changes the dashboard"
+msgstr ""
+
+msgid "stays in the dashboard"
+msgstr ""
+
 msgid "Add to dashboard"
 msgstr ""
 
 msgid "Remove from dashboard"
-msgstr ""
-
-msgid "Remove from “{name}”"
 msgstr ""
 
 msgid "Back to: {names}"
@@ -352,10 +358,10 @@ msgstr ""
 msgid "{name} (already here)"
 msgstr ""
 
-msgid "also changes the dashboard"
+msgid "New folder …"
 msgstr ""
 
-msgid "New folder …"
+msgid "{what}: no longer in “{name}”"
 msgstr ""
 
 msgid "{what}: now in “{name}”"
@@ -371,6 +377,21 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Show {name}"
+msgstr ""
+
+msgid "Show {name} fully"
+msgstr ""
+
+msgid "Dim {name} to {percent} %"
+msgstr ""
+
+msgid "Hide {name}"
+msgstr ""
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr ""
 
 msgid "Rename"
 msgstr ""
@@ -487,9 +508,6 @@ msgstr ""
 msgid "Group “{name}” moved"
 msgstr ""
 
-msgid "Favorites"
-msgstr ""
-
 msgid "Unsorted"
 msgstr ""
 
@@ -529,7 +547,7 @@ msgstr ""
 msgid "Expand to rename and sort."
 msgstr ""
 
-msgid "Add favorites"
+msgid "Add “Dash”"
 msgstr ""
 
 msgid "Group profiles"
@@ -540,12 +558,18 @@ msgid ""
 "change is saved immediately. Your dashboard stays as it is."
 msgstr ""
 
-msgid "Sync favorites with the dashboard"
+msgid "Sync the “Dash” folder with the dashboard"
 msgstr ""
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr ""
+
+msgid "Visibility when dimmed"
+msgstr ""
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
 msgstr ""
 
 msgid "Moving groups"
@@ -569,9 +593,6 @@ msgid "Current groups"
 msgstr ""
 
 msgid "hidden"
-msgstr ""
-
-msgid "Show {name}"
 msgstr ""
 
 msgid "Show"

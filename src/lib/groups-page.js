@@ -17,7 +17,7 @@ export class GroupsPage {
         this.page = new Adw.PreferencesPage({title: _('Groups'), icon_name: 'view-grid-symbolic'});
         this.list = new Adw.PreferencesGroup({title: _('App groups'), description: _('Expand to rename and sort.')});
         const tools = new Gtk.Box({spacing: 6, valign: Gtk.Align.CENTER});
-        this.pinButton = button(_('Add favorites'), () => this._addFavorites());
+        this.pinButton = button(_('Add “Dash”'), () => this._addFavorites());
         tools.append(this.pinButton);
         tools.append(button(_('New folder'), () => this._askName(), 'suggested-action'));
         this.list.set_header_suffix(tools);
@@ -29,11 +29,14 @@ export class GroupsPage {
                 this._load();
             },
         });
-        const favorites = new Adw.PreferencesGroup({title: _('Favorites')});
-        const synced = new Adw.SwitchRow({title: _('Sync favorites with the dashboard'), subtitle: _('Off: whatever you remove, move or sort in the favorites folder stays unchanged in the dashboard.')});
+        const favorites = new Adw.PreferencesGroup({title: 'Dash'});
+        const synced = new Adw.SwitchRow({title: _('Sync the “Dash” folder with the dashboard'), subtitle: _('Off: whatever you remove, move or sort in the “Dash” folder stays unchanged in the dashboard.')});
         settings.bind('sync-favorites', synced, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.connect('changed::sync-favorites', () => this._load());
         favorites.add(synced);
+        const visibility = new Adw.SpinRow({title: _('Visibility when dimmed'), subtitle: _('In percent. Right-click the “Dash” folder in Launch Deck to dim it.'), adjustment: new Gtk.Adjustment({lower: 5, upper: 100, step_increment: 5, page_increment: 10})});
+        settings.bind('dash-visibility', visibility, 'value', Gio.SettingsBindFlags.DEFAULT);
+        favorites.add(visibility);
         const moving = new Adw.PreferencesGroup({title: _('Moving groups'), description: _('In Launch Deck, hold Alt and drag the name of a group, above its apps or in the bar at the bottom.')});
         const ways = ['ruecken', 'strich'];
         const way = new Adw.ComboRow({title: _('While dragging'), model: Gtk.StringList.new([_('Groups move aside immediately'), _('A line marks the new place')]), selected: ways.indexOf(settings.get_string('group-drag'))});
@@ -206,10 +209,7 @@ export class GroupsPage {
     }
 
     _addFavorites() {
-        let name = 'Favoriten';
-        for (let i = 2; this.groups.some(group => group.name === name); i++)
-            name = `${Groups.title('Favoriten')} ${i}`;
-        this.groups.unshift({name, favorites: true, apps: [], hidden: false});
+        this.groups.unshift({name: Groups.freeName(this.groups, Groups.DASH), favorites: true, apps: [], hidden: false});
         this._save();
     }
 }

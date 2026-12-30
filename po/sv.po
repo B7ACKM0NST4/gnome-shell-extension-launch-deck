@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -340,14 +340,20 @@ msgstr "Inställningar för mappen {name}"
 msgid "Drag apps here"
 msgstr "Dra program hit"
 
+msgid "Remove from “{name}”"
+msgstr "Ta bort från ”{name}”"
+
+msgid "also changes the dashboard"
+msgstr "ändrar även Dash"
+
+msgid "stays in the dashboard"
+msgstr "finns kvar i Dash"
+
 msgid "Add to dashboard"
 msgstr "Lägg till i Dash"
 
 msgid "Remove from dashboard"
 msgstr "Ta bort från Dash"
-
-msgid "Remove from “{name}”"
-msgstr "Ta bort från ”{name}”"
 
 msgid "Back to: {names}"
 msgstr "Tillbaka till: {names}"
@@ -358,11 +364,11 @@ msgstr "Flytta {what} till"
 msgid "{name} (already here)"
 msgstr "{name} (redan här)"
 
-msgid "also changes the dashboard"
-msgstr "ändrar även Dash"
-
 msgid "New folder …"
 msgstr "Ny mapp…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}: inte längre i ”{name}”"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}: nu i ”{name}”"
@@ -377,6 +383,21 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} program"
 msgstr[1] "{count} program"
+
+msgid "Show {name}"
+msgstr "Visa {name}"
+
+msgid "Show {name} fully"
+msgstr "Visa {name} helt"
+
+msgid "Dim {name} to {percent} %"
+msgstr "Tona ned {name} till {percent} %"
+
+msgid "Hide {name}"
+msgstr "Dölj {name}"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr "{name} dold, högerklicka på en tom yta för att visa mappen igen"
 
 msgid "Rename"
 msgstr "Byt namn"
@@ -493,9 +514,6 @@ msgstr "Släpp för att placera här"
 msgid "Group “{name}” moved"
 msgstr "Gruppen ”{name}” har flyttats"
 
-msgid "Favorites"
-msgstr "Favoriter"
-
 msgid "Unsorted"
 msgstr "Osorterat"
 
@@ -535,8 +553,8 @@ msgstr "Programgrupper"
 msgid "Expand to rename and sort."
 msgstr "Fäll ut för att byta namn och sortera."
 
-msgid "Add favorites"
-msgstr "Lägg till favoriter"
+msgid "Add “Dash”"
+msgstr "Lägg till ”Dash”"
 
 msgid "Group profiles"
 msgstr "Grupprofiler"
@@ -548,15 +566,19 @@ msgstr ""
 "Sparar namn, ordning och program för alla grupper. I dina egna profiler "
 "sparas varje ändring direkt. Din Dash förblir som den är."
 
-msgid "Sync favorites with the dashboard"
-msgstr "Synkronisera favoriter med Dash"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "Synkronisera mappen ”Dash” med Dash"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr ""
-"Av: det du tar bort, flyttar eller sorterar i favoritmappen förblir "
-"oförändrat i Dash."
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "Av: det du tar bort, flyttar eller sorterar i mappen ”Dash” förblir oförändrat i Dash."
+
+msgid "Visibility when dimmed"
+msgstr "Synlighet vid nedtoning"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "I procent. Högerklicka på mappen ”Dash” i Launch Deck för att tona ned den."
 
 msgid "Moving groups"
 msgstr "Flytta grupper"
@@ -582,9 +604,6 @@ msgstr "Aktuella grupper"
 
 msgid "hidden"
 msgstr "dold"
-
-msgid "Show {name}"
-msgstr "Visa {name}"
 
 msgid "Show"
 msgstr "Visa"

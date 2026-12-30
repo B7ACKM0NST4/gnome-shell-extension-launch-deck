@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -344,14 +344,20 @@ msgstr "Configurações da pasta {name}"
 msgid "Drag apps here"
 msgstr "Arraste aplicativos para cá"
 
+msgid "Remove from “{name}”"
+msgstr "Remover de “{name}”"
+
+msgid "also changes the dashboard"
+msgstr "também altera o Dash"
+
+msgid "stays in the dashboard"
+msgstr "continua no Dash"
+
 msgid "Add to dashboard"
 msgstr "Adicionar ao Dash"
 
 msgid "Remove from dashboard"
 msgstr "Remover do Dash"
-
-msgid "Remove from “{name}”"
-msgstr "Remover de “{name}”"
 
 msgid "Back to: {names}"
 msgstr "Volta para: {names}"
@@ -362,11 +368,11 @@ msgstr "Mover {what} para"
 msgid "{name} (already here)"
 msgstr "{name} (já está aqui)"
 
-msgid "also changes the dashboard"
-msgstr "também altera o Dash"
-
 msgid "New folder …"
 msgstr "Nova pasta…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}: não está mais em “{name}”"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}: agora em “{name}”"
@@ -381,6 +387,23 @@ msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} aplicativo"
 msgstr[1] "{count} aplicativos"
+
+msgid "Show {name}"
+msgstr "Mostrar {name}"
+
+msgid "Show {name} fully"
+msgstr "Mostrar {name} por completo"
+
+msgid "Dim {name} to {percent} %"
+msgstr "Esmaecer {name} para {percent} %"
+
+msgid "Hide {name}"
+msgstr "Ocultar {name}"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr ""
+"{name}: pasta oculta, clique com o botão direito em uma área vazia para "
+"mostrá-la de novo"
 
 msgid "Rename"
 msgstr "Renomear"
@@ -497,9 +520,6 @@ msgstr "Solte para inserir aqui"
 msgid "Group “{name}” moved"
 msgstr "Grupo “{name}” movido"
 
-msgid "Favorites"
-msgstr "Favoritos"
-
 msgid "Unsorted"
 msgstr "Não classificados"
 
@@ -539,8 +559,8 @@ msgstr "Grupos de aplicativos"
 msgid "Expand to rename and sort."
 msgstr "Expanda para renomear e organizar."
 
-msgid "Add favorites"
-msgstr "Adicionar favoritos"
+msgid "Add “Dash”"
+msgstr "Adicionar “Dash”"
 
 msgid "Group profiles"
 msgstr "Perfis de grupos"
@@ -552,15 +572,19 @@ msgstr ""
 "Salva os nomes, a ordem e os aplicativos de todos os grupos. Nos seus "
 "próprios perfis, cada alteração é salva na hora. Seu Dash continua como está."
 
-msgid "Sync favorites with the dashboard"
-msgstr "Sincronizar favoritos com o Dash"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "Sincronizar a pasta “Dash” com o Dash"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr ""
-"Desativado: o que você remove, move ou ordena na pasta de favoritos não muda "
-"no Dash."
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "Desativado: o que você remover, mover ou ordenar na pasta “Dash” não muda no Dash."
+
+msgid "Visibility when dimmed"
+msgstr "Visibilidade ao esmaecer"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "Em porcentagem. Clique com o botão direito na pasta “Dash” no Launch Deck para esmaecê-la."
 
 msgid "Moving groups"
 msgstr "Mover grupos"
@@ -586,9 +610,6 @@ msgstr "Grupos atuais"
 
 msgid "hidden"
 msgstr "oculto"
-
-msgid "Show {name}"
-msgstr "Mostrar {name}"
 
 msgid "Show"
 msgstr "Mostrar"

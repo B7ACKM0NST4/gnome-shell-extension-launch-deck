@@ -4,6 +4,19 @@
 
 All notable changes for users of Launch Deck, newest version first.
 
+## 0.3 – 2026-12-30 (Zorin OS and Ubuntu)
+
+One release for both systems. Tested on Zorin OS 18 (GNOME 46, X11). Not yet tested on Ubuntu 26.04 (GNOME 50, Wayland); it should work there too, because the new features only use parts of GNOME that Launch Deck 0.2 already used.
+
+### Added
+
+- **Remove apps from the "Dash" folder:** right-click an app there and choose "Remove from “Dash”". It stays in the dashboard. To remove it there too, turn on "Sync the “Dash” folder with the dashboard" in the settings under "Groups" (off by default).
+- **Dim or hide "Dash":** right-click the name of the folder or an empty area. Dimmed, the folder is still 25% visible and usable; the value can be changed in the settings under "Groups". While it is hidden, its apps appear in their usual folders.
+
+### Changed
+
+- **"Favorites" is now called "Dash":** the folder with the apps from the dashboard has a new name. If you renamed it yourself, it keeps your name. Other folders can now be called "Favorites".
+
 ## 0.2.2 – 2026-12-30 (Zorin OS)
 
 Developed for and tested on Zorin OS 18 (GNOME 46, X11). The new feature has not been tested on Ubuntu yet.

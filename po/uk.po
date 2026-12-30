@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -342,14 +342,20 @@ msgstr "Налаштування теки {name}"
 msgid "Drag apps here"
 msgstr "Перетягніть програми сюди"
 
+msgid "Remove from “{name}”"
+msgstr "Вилучити з «{name}»"
+
+msgid "also changes the dashboard"
+msgstr "змінює також Dash"
+
+msgid "stays in the dashboard"
+msgstr "залишиться в Dash"
+
 msgid "Add to dashboard"
 msgstr "Додати до Dash"
 
 msgid "Remove from dashboard"
 msgstr "Вилучити з Dash"
-
-msgid "Remove from “{name}”"
-msgstr "Вилучити з «{name}»"
 
 msgid "Back to: {names}"
 msgstr "Повернеться до: {names}"
@@ -360,11 +366,11 @@ msgstr "Перемістити до теки: {what}"
 msgid "{name} (already here)"
 msgstr "{name} (вже тут)"
 
-msgid "also changes the dashboard"
-msgstr "змінює також Dash"
-
 msgid "New folder …"
 msgstr "Нова тека…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}: більше не в «{name}»"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}: тепер у «{name}»"
@@ -380,6 +386,22 @@ msgid_plural "{count} apps"
 msgstr[0] "{count} програма"
 msgstr[1] "{count} програми"
 msgstr[2] "{count} програм"
+
+msgid "Show {name}"
+msgstr "Показувати {name}"
+
+msgid "Show {name} fully"
+msgstr "Показати повністю: {name}"
+
+msgid "Dim {name} to {percent} %"
+msgstr "Приглушити до {percent} %: {name}"
+
+msgid "Hide {name}"
+msgstr "Сховати: {name}"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr ""
+"Сховано: {name}. Щоб повернути, клацніть правою кнопкою на вільному місці"
 
 msgid "Rename"
 msgstr "Перейменувати"
@@ -498,9 +520,6 @@ msgstr "Відпустіть, щоб вставити тут"
 msgid "Group “{name}” moved"
 msgstr "Групу «{name}» переміщено"
 
-msgid "Favorites"
-msgstr "Улюблені"
-
 msgid "Unsorted"
 msgstr "Невпорядковані"
 
@@ -540,8 +559,8 @@ msgstr "Групи програм"
 msgid "Expand to rename and sort."
 msgstr "Розгорніть, щоб перейменувати й упорядкувати."
 
-msgid "Add favorites"
-msgstr "Додати улюблені"
+msgid "Add “Dash”"
+msgstr "Додати «Dash»"
 
 msgid "Group profiles"
 msgstr "Профілі груп"
@@ -553,15 +572,19 @@ msgstr ""
 "Зберігає назви, порядок і програми всіх груп. У власних профілях кожна зміна "
 "зберігається одразу. Ваш Dash лишається без змін."
 
-msgid "Sync favorites with the dashboard"
-msgstr "Синхронізувати улюблені з Dash"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "Синхронізувати теку «Dash» з Dash"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr ""
-"Вимкнено: те, що ви вилучаєте, переміщуєте чи впорядковуєте в теці "
-"улюблених, не змінюється в Dash."
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "Вимкнено: усе, що ви вилучаєте, переміщуєте чи впорядковуєте в теці «Dash», у Dash не змінюється."
+
+msgid "Visibility when dimmed"
+msgstr "Видимість після приглушення"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "У відсотках. Щоб приглушити теку «Dash», клацніть її правою кнопкою в Launch Deck."
 
 msgid "Moving groups"
 msgstr "Переміщення груп"
@@ -587,9 +610,6 @@ msgstr "Поточні групи"
 
 msgid "hidden"
 msgstr "приховано"
-
-msgid "Show {name}"
-msgstr "Показувати {name}"
 
 msgid "Show"
 msgstr "Показувати"

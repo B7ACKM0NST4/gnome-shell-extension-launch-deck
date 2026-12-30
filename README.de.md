@@ -79,9 +79,11 @@ Mit der Extension „Grid Workspace Mover“ lassen sich die Arbeitsflächen auc
 - **Erweiterungen:** zeigt die kompatiblen Extensions
 - **Info:** Version, Entwickler, Links zu GitHub und Discord, kompatible Extensions
 
-### Ordner und Favoriten
+### Ordner und Dash
 
-Der Ordner „Favoriten“ zeigt die Programme aus dem Dashboard. Rechtsklick auf ein Programm fügt es zum Dashboard hinzu oder entfernt es dort. Andere Änderungen am Ordner bleiben im Launch Deck, außer „Favoriten mit dem Dashboard abgleichen“ ist an.
+Der Ordner „Dash“ zeigt die Programme aus dem Dashboard. Rechtsklick auf ein Programm, dann „Aus ‚Dash‘ entfernen“ nimmt es nur aus dem Ordner, im Dashboard bleibt es. Soll es auch dort verschwinden, in den Einstellungen unter „Gruppen“ den Schalter „Ordner ‚Dash‘ mit dem Dashboard abgleichen“ einschalten (Standard: aus). „Zum Dashboard hinzufügen“ und „Aus dem Dashboard entfernen“ ändern immer das Dashboard.
+
+Rechtsklick auf den Namen „Dash“ oder eine freie Stelle schwächt den Ordner ab, blendet ihn aus oder zeigt ihn wieder. Abgeschwächt ist er noch zu 25 % sichtbar; der Wert steht in den Einstellungen unter „Gruppen“. Ausgeblendet stehen seine Programme in ihren gewöhnlichen Ordnern.
 
 Ordner im Launch Deck: Das Zahnrad links am Namen eines Ordners oder ein Rechtsklick darauf öffnet Umbenennen, neuer Ordner, Löschen und Hintergrundfarbe, auch zum Mischen eigener Farben. Die Leiste unten übernimmt die Farbe. Programme aus einem gelöschten Ordner landen in „Unsortiert“. Doppelklick benennt direkt um. Programme lassen sich auf den Namen eines Ordners ziehen.
 

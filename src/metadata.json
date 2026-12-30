@@ -4,7 +4,7 @@
   "description": "A start menu on the Windows key: workspaces at the top, apps in groups below. A line shows where the selected app will open. Available in English, German, French, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Ukrainian, Russian, Turkish, Czech, Swedish, Japanese and Chinese (simplified).",
   "shell-version": ["46", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.launch-deck",
-  "version-name": "0.2.2",
+  "version-name": "0.3",
   "url": "https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck",
   "gettext-domain": "launch-deck"
 }

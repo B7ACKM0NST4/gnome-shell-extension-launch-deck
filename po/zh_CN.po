@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: launch-deck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 01:05+0100\n"
+"POT-Creation-Date: 2026-12-30 01:30+0100\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -329,14 +329,20 @@ msgstr "文件夹 {name} 的设置"
 msgid "Drag apps here"
 msgstr "将应用拖到这里"
 
+msgid "Remove from “{name}”"
+msgstr "从“{name}”移除"
+
+msgid "also changes the dashboard"
+msgstr "也会更改 Dash"
+
+msgid "stays in the dashboard"
+msgstr "仍保留在 Dash 中"
+
 msgid "Add to dashboard"
 msgstr "添加到 Dash"
 
 msgid "Remove from dashboard"
 msgstr "从 Dash 移除"
-
-msgid "Remove from “{name}”"
-msgstr "从“{name}”移除"
 
 msgid "Back to: {names}"
 msgstr "移回：{names}"
@@ -347,11 +353,11 @@ msgstr "将 {what} 移动到"
 msgid "{name} (already here)"
 msgstr "{name}（已在此处）"
 
-msgid "also changes the dashboard"
-msgstr "也会更改 Dash"
-
 msgid "New folder …"
 msgstr "新建文件夹…"
+
+msgid "{what}: no longer in “{name}”"
+msgstr "{what}：已不在“{name}”中"
 
 msgid "{what}: now in “{name}”"
 msgstr "{what}：已移到“{name}”"
@@ -365,6 +371,21 @@ msgstr "{what}：已从 Dash 移除"
 msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} 个应用"
+
+msgid "Show {name}"
+msgstr "显示 {name}"
+
+msgid "Show {name} fully"
+msgstr "完整显示{name}"
+
+msgid "Dim {name} to {percent} %"
+msgstr "将{name}淡化至 {percent} %"
+
+msgid "Hide {name}"
+msgstr "隐藏{name}"
+
+msgid "{name} hidden, right-click an empty area to show it again"
+msgstr "{name}已隐藏，右键单击空白处可重新显示"
 
 msgid "Rename"
 msgstr "重命名"
@@ -479,9 +500,6 @@ msgstr "松开即可放在这里"
 msgid "Group “{name}” moved"
 msgstr "已移动分组“{name}”"
 
-msgid "Favorites"
-msgstr "收藏"
-
 msgid "Unsorted"
 msgstr "未分类"
 
@@ -521,8 +539,8 @@ msgstr "应用分组"
 msgid "Expand to rename and sort."
 msgstr "展开以重命名和排序。"
 
-msgid "Add favorites"
-msgstr "添加收藏"
+msgid "Add “Dash”"
+msgstr "添加“Dash”"
 
 msgid "Group profiles"
 msgstr "分组方案"
@@ -534,13 +552,19 @@ msgstr ""
 "保存所有分组的名称、顺序和应用。在您自己的方案中，每次更改都会立即保存。您的 "
 "Dash 保持不变。"
 
-msgid "Sync favorites with the dashboard"
-msgstr "将收藏与 Dash 同步"
+msgid "Sync the “Dash” folder with the dashboard"
+msgstr "将“Dash”文件夹与 Dash 同步"
 
 msgid ""
-"Off: whatever you remove, move or sort in the favorites folder stays "
-"unchanged in the dashboard."
-msgstr "关闭：您在收藏文件夹中移除、移动或排序的内容不会影响 Dash。"
+"Off: whatever you remove, move or sort in the “Dash” folder stays unchanged "
+"in the dashboard."
+msgstr "关闭：在“Dash”文件夹中移除、移动或排序的内容不会影响 Dash。"
+
+msgid "Visibility when dimmed"
+msgstr "淡化时的可见度"
+
+msgid "In percent. Right-click the “Dash” folder in Launch Deck to dim it."
+msgstr "百分比。在 Launch Deck 中右键单击“Dash”文件夹即可淡化。"
 
 msgid "Moving groups"
 msgstr "移动分组"
@@ -564,9 +588,6 @@ msgstr "当前分组"
 
 msgid "hidden"
 msgstr "已隐藏"
-
-msgid "Show {name}"
-msgstr "显示 {name}"
 
 msgid "Show"
 msgstr "显示"
