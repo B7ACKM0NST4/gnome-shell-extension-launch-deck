@@ -3,12 +3,15 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {ExtensionState} from 'resource:///org/gnome/shell/misc/extensionUtils.js';
 
 import {Deck} from './lib/deck.js';
 import {_} from './lib/i18n.js';
 import * as Style from './lib/style.js';
 
-const NEXUS = 'nexus-hud@andi.local';
+const NEXUS = 'nexus-hud@';
+const OWN = 'launch-deck@';
+const RUNNING = [ExtensionState.ACTIVATING, ExtensionState.ACTIVE, ExtensionState.DEACTIVATING];
 
 let settings = null;
 
@@ -20,7 +23,7 @@ export default class LaunchDeckExtension extends Extension {
         this._loadStyle();
         this.colorSignals = Object.keys(Style.COLORS).map(name => this.settings.connect(`changed::color-${name}`, () => this._styleSoon()));
         this.nexusSignal = Main.extensionManager.connect('extension-state-changed', (manager, extension) => {
-            if (extension.uuid === NEXUS)
+            if (extension.uuid.startsWith(NEXUS) || this._isOld(extension))
                 this._sync();
         });
         this._sync();
@@ -31,7 +34,9 @@ export default class LaunchDeckExtension extends Extension {
         this.colorSignals.forEach(id => this.settings.disconnect(id));
         if (this.styleTimer)
             GLib.source_remove(this.styleTimer);
-        this.styleTimer = 0;
+        if (this.oldTimer)
+            GLib.source_remove(this.oldTimer);
+        this.styleTimer = this.oldTimer = 0;
         this.deck?.destroy();
         this.deck = null;
         this._theme().unload_stylesheet(this.style);
@@ -40,9 +45,36 @@ export default class LaunchDeckExtension extends Extension {
         this.warned = false;
     }
 
+    /** Bis 0.4 hatte Launch Deck eine andere Kennung. Für GNOME sind das zwei Extensions, die beide laufen können. */
+    _isOld(extension) {
+        return extension.uuid.startsWith(OWN) && extension.uuid !== this.uuid;
+    }
+
+    _extensions() {
+        return Main.extensionManager.getUuids().map(uuid => Main.extensionManager.lookup(uuid));
+    }
+
+    /** Schaltet die alte Fassung ab. Verzögert, weil GNOME beim Ein- und Ausschalten nicht unterbrochen werden darf. */
+    _stopOld(uuid) {
+        this.oldTimer ||= GLib.timeout_add(GLib.PRIORITY_DEFAULT, 200, () => {
+            this.oldTimer = 0;
+            Main.extensionManager.disableExtension(uuid);
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     /** NexusHUD bringt dasselbe Startmenü mit. Nur eines von beiden darf die Windows-Taste haben. */
     _sync() {
-        const taken = !!Main.extensionManager.lookup(NEXUS)?.stateObj?.leitstand;
+        const old = this._extensions().find(extension => this._isOld(extension) && RUNNING.includes(extension.state));
+        if (old) {
+            this.deck?.destroy();
+            this.deck = null;
+            // Erst wenn sie ganz abgemeldet ist, ist die Windows-Taste frei. Der nächste Zustand ruft wieder hierher.
+            if (old.state === ExtensionState.ACTIVE)
+                this._stopOld(old.uuid);
+            return;
+        }
+        const taken = this._extensions().some(extension => extension.uuid.startsWith(NEXUS) && extension.stateObj?.leitstand);
         if (taken) {
             this.deck?.destroy();
             this.deck = null;

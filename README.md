@@ -21,16 +21,16 @@ GNOME Shell 46, 50 or 51. Installing from source also needs `python3`, `msgfmt` 
 
 ## Installation
 
-**With the ZIP file:** download `launch-deck@andi.local.zip` from the [latest release](https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck/releases/latest), then run in the download folder:
+**With the ZIP file:** download `launch-deck.zip` from the [latest release](https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck/releases/latest), then run in the download folder:
 
 ```bash
-gnome-extensions install --force launch-deck@andi.local.zip
+gnome-extensions install --force launch-deck.zip
 ```
 
 Log out and back in, then enable the extension:
 
 ```bash
-gnome-extensions enable launch-deck@andi.local
+gnome-extensions enable launch-deck@b7ackm0nst4
 ```
 
 **From source:**
@@ -85,7 +85,7 @@ To place an app next to another one, aim for an edge of the tile (left, right, t
 ## Settings
 
 ```bash
-gnome-extensions prefs launch-deck@andi.local
+gnome-extensions prefs launch-deck@b7ackm0nst4
 ```
 
 - **General:** line, dots, workspace numbers, curvature, transparency at the sides, size, subfolders, search and scrolling
@@ -107,7 +107,7 @@ In the project folder:
 ./scripts/uninstall.sh --settings  # also deletes colors and groups
 ```
 
-Without the project folder: `gnome-extensions uninstall launch-deck@andi.local`
+Without the project folder: `gnome-extensions uninstall launch-deck@b7ackm0nst4`
 
 ## Project structure
 

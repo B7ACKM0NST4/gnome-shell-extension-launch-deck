@@ -74,7 +74,8 @@ function searchWords(app) {
  * Auch der Kasten dahinter (-ld-fill, links -ld-bar) gehört ins Bild: Eine CSS-Farbe endet an der
  * Schnittkante des Körpers, die gekippt immer zackig ist. Der durchsichtige Rand SOFT hält sie davon fern.
  */
-const Schrift = GObject.registerClass(class LaunchDeckSchrift extends St.Widget {
+// Eigener Name: Unter dem automatischen stößt sie mit Launch Deck bis 0.4 zusammen, falls das noch installiert ist.
+const Schrift = GObject.registerClass({GTypeName: 'LaunchDeckB7Schrift'}, class LaunchDeckSchrift extends St.Widget {
     _init(text, styleClass, {width = 0, lines = 1, ...params} = {}) {
         super._init({style_class: styleClass, layout_manager: new Clutter.FixedLayout(), ...params});
         Object.assign(this, {_text: text, _width: width, _lines: lines, _area: new St.DrawingArea({scale_x: 0.5, scale_y: 0.5})});

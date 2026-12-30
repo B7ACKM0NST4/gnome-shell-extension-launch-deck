@@ -148,7 +148,8 @@ StButton:hover .ld-foot { color: ${c.text}; }
 .ld-ghost { background-color: ${c.surface}; border: 2px solid ${c.accent}; padding: 10px; }
 `;
 
-const cacheDir = () => Gio.File.new_for_path(GLib.build_filenamev([GLib.get_user_cache_dir(), 'launch-deck']));
+// Nicht „launch-deck“: Diesen Ordner leert Launch Deck bis 0.4 beim Abschalten.
+const cacheDir = () => Gio.File.new_for_path(GLib.build_filenamev([GLib.get_user_cache_dir(), 'launch-deck@b7ackm0nst4']));
 
 export function clear() {
     try {

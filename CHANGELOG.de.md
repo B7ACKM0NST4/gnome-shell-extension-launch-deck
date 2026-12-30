@@ -4,6 +4,12 @@
 
 Alle wichtigen Änderungen für Nutzer des Launch Decks, die neueste Version zuerst.
 
+## 0.4.1 – 30.12.2026 (Zorin OS und Ubuntu)
+
+### Geändert
+
+- **Neue Kennung und neuer Dateiname:** Die Extension heißt jetzt `launch-deck@b7ackm0nst4`, der Download `launch-deck.zip`. Deine Einstellungen bleiben erhalten. Beim Update von 0.4 oder älter schaltet die neue Version die alte ab. Den alten Eintrag „Launch Deck“ kannst du danach in der App „Erweiterungen“ entfernen.
+
 ## 0.4 – 30.12.2026 (Zorin OS und Ubuntu)
 
 Getestet unter Zorin OS 18 (GNOME 46, X11) und Ubuntu 26.04 (GNOME 50, Wayland).

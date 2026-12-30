@@ -21,16 +21,16 @@ GNOME Shell 46, 50 oder 51. Für die Installation aus dem Quellcode außerdem `p
 
 ## Installieren
 
-**Mit der ZIP-Datei:** `launch-deck@andi.local.zip` aus dem [neuesten Release](https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck/releases/latest) herunterladen und im Download-Ordner ausführen:
+**Mit der ZIP-Datei:** `launch-deck.zip` aus dem [neuesten Release](https://github.com/B7ACKM0NST4/gnome-shell-extension-launch-deck/releases/latest) herunterladen und im Download-Ordner ausführen:
 
 ```bash
-gnome-extensions install --force launch-deck@andi.local.zip
+gnome-extensions install --force launch-deck.zip
 ```
 
 Ab- und wieder anmelden, dann einschalten:
 
 ```bash
-gnome-extensions enable launch-deck@andi.local
+gnome-extensions enable launch-deck@b7ackm0nst4
 ```
 
 **Aus dem Quellcode:**
@@ -72,7 +72,7 @@ Hat ein Programm in der Extension „Auto Move Windows“ eine feste Arbeitsflä
 Mit der Extension „Grid Workspace Mover“ lassen sich die Arbeitsflächen auch hier mit der Maus verschieben. Einzelne Fenster zieht man ab Version 1.5 mit der Taste, die dort unter „Einzelne Programme verschieben“ eingestellt ist (Standard: `Alt`).
 
 ## Einstellen
-`gnome-extensions prefs launch-deck@andi.local` oder in der App „Erweiterungen“:
+`gnome-extensions prefs launch-deck@b7ackm0nst4` oder in der App „Erweiterungen“:
 - **Allgemein:** Leitung an oder aus, Verlauf hinter den Programmen, über ihnen oder in den Lücken, Tempo und Anzahl der Punkte, Suchleiste und Leitung versetzt oder auf einer Höhe, Krümmung bis 180 Grad, Transparenz an den Seiten, Größe, Gruppen endlos drehen, Scrollrichtung umkehren, wie Unterordner aufgehen und was nach dem Mittelklick darauf geschieht
 - **Animation:** jede Animation in einem eigenen Tab mit ihren Reglern; unter „Allgemein“ die Auswahl für das Öffnen und das Starten, das allgemeine Tempo und ob das Wechseln auf die Animation wartet
 - **Nummern der Arbeitsflächen:** immer 1 bis x der Reihe nach, oder jede Fläche behält beim Verschieben ihre Nummer; mit Knopf zum Zurücksetzen
@@ -114,7 +114,7 @@ Im Projektordner:
 ./scripts/uninstall.sh --settings  # auch Farben und Gruppen löschen
 ```
 
-Ohne Projektordner: `gnome-extensions uninstall launch-deck@andi.local`
+Ohne Projektordner: `gnome-extensions uninstall launch-deck@b7ackm0nst4`
 
 ## Übersetzungen
 
